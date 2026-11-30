@@ -210,16 +210,16 @@ export const BLOG_POSTS_BR: BlogPostBr[] = [
         heading: 'Fintechs especializadas em câmbio e recebimento internacional',
         level: 'h3',
         body: [
-          'Plataformas focadas em quem fatura para o exterior costumam cobrar bem menos que os bancos tradicionais. A TechFX, por exemplo, cobra 0,5% sobre o câmbio comercial, com IOF zero para PJ exportadora de serviços e crédito em até 1 dia útil, mas atende apenas PJ. Para pessoa física, opções como Husky e Remessa Online aceitam CPF. Veja o comparativo completo de taxas no nosso artigo TechFX, Wise, Payoneer e Outras.',
+          'Plataformas focadas em quem fatura para o exterior costumam cobrar bem menos que os bancos tradicionais. A TechFX, por exemplo, cobra 0,5% sobre o câmbio comercial, com IOF zero para PJ exportadora de serviços e crédito em até 1 dia útil, mas atende apenas PJ. Para pessoa física, opções como Husky e Remessa Online aceitam CPF. Veja o comparativo completo de taxas no nosso artigo [TechFX, Wise, Payoneer e Outras](/pt-br/blog/techfx-vs-wise-vs-payoneer-comparativo/).',
         ],
       },
     ],
     affiliateOffer: {
       title: 'Recebendo pagamentos do exterior? Compare sua taxa de câmbio atual',
-      body: 'A TechFX é voltada para PJ brasileira que exporta serviços: 0,5% sobre o câmbio comercial, sem tarifa de conta e com IOF zero para exportação de serviços. Antes de fechar sua próxima conversão pelo banco tradicional, compare a cotação.',
-      ctaText: 'Conhecer a TechFX',
+      body: 'A TechFX é voltada para PJ brasileira que exporta serviços: 0,5% sobre o câmbio comercial, sem tarifa de conta e com IOF zero para exportação de serviços. Cadastrando pelo nosso link de indicação, os seus três primeiros saques saem com taxa de 0,1%. Em um recebimento de US$ 3.000 com o dólar a R$ 5,50, isso são R$ 66 a mais na conta em cada um deles.',
+      ctaText: 'Abrir conta com 0,1% nos 3 primeiros saques',
       url: 'https://app.techfx.com.br/referral/rer1ogkj9myq',
-      disclosure: 'Este é um link de afiliado. Podemos receber uma comissão se você se cadastrar através dele, sem custo adicional para você.',
+      disclosure: 'Link de indicação: quem se cadastra por ele paga 0,1% em vez de 0,5% nos três primeiros saques, e quem indicou também ganha desconto nas próprias taxas da TechFX.',
     },
     relatedCalculators: [
       { label: 'Calculadora CLT x PJ', href: '/pt-br/calculadoras/calculadora-clt-vs-pj' },
@@ -249,13 +249,13 @@ export const BLOG_POSTS_BR: BlogPostBr[] = [
         heading: 'Tabela comparativa de taxas',
         level: 'h2',
         body: [
-          'As taxas abaixo foram verificadas em novembro de 2026, nos sites oficiais das plataformas e em comparativos públicos. Plataformas de câmbio mudam preços com frequência: confirme sempre a cotação exibida no momento da operação, antes de converter.',
+          'As taxas abaixo foram verificadas em novembro de 2026, nos sites oficiais das plataformas e em comparativos públicos. Os números da Wise, da TechFX e da Husky foram conferidos de novo em 30 de novembro de 2026, nos simuladores oficiais de cada uma. Plataformas de câmbio mudam preços com frequência: confirme sempre a cotação exibida no momento da operação, antes de converter.',
         ],
         table: {
           headers: ['Plataforma', 'Custo de conversão', 'Tarifa para receber', 'IOF (PJ exportadora)', 'Prazo para cair em reais', 'Quem pode usar'],
           rows: [
             ['TechFX', '0,5% sobre o câmbio comercial', 'Zero', 'Zero', 'Até 1 dia útil', 'Somente PJ'],
-            ['Wise', 'A partir de 0,4% (varia por moeda)', 'ACH grátis; wire US$ 6,11', 'Confirme na operação', 'Varia', 'PF e PJ (Wise Empresas: R$ 250 de entrada)'],
+            ['Wise', 'Cerca de 0,49% + US$ 0,37 (USD para BRL)', 'ACH grátis; wire US$ 6,11', '0,38% (cobrado na conversão)', 'Varia', 'PF e PJ (Wise Empresas: R$ 250 de entrada)'],
             ['Husky', 'Até 1% (acima de US$ 1.000) ou US$ 10 fixos (até US$ 1.000)', 'Zero', 'Zero (segundo a Husky)', 'Geralmente 1 dia útil', 'PF e PJ'],
             ['Remessa Online', '0,90% a 0,99% (PJ, até R$ 25 mil)', 'R$ 16,90 em recebimentos até R$ 3 mil', 'Até 0,38%', 'Até 2 dias úteis', 'PF e PJ'],
             ['Payoneer', '1% a 4% no saque para o banco', '1% via ACH; até 3,99% por cartão', 'Depende do banco de saque', 'Varia', 'PF e PJ'],
@@ -273,11 +273,11 @@ export const BLOG_POSTS_BR: BlogPostBr[] = [
         table: {
           headers: ['Plataforma e cenário', 'Valor em reais', 'Custo total'],
           rows: [
-            ['Wise, cliente paga via ACH (taxa mínima de 0,4%)', 'R$ 10.756,80', 'R$ 43,20'],
             ['TechFX (0,5%, IOF zero)', 'R$ 10.746,00', 'R$ 54,00'],
-            ['Wise, cliente paga via wire (US$ 6,11 + 0,4%)', 'R$ 10.723,94', 'R$ 76,06'],
+            ['Wise, cliente paga via ACH (US$ 17,62 de tarifas, IOF incluído)', 'R$ 10.704,85', 'R$ 95,15'],
             ['Remessa Online (0,99%, sem IOF)', 'R$ 10.693,08', 'R$ 106,92'],
             ['Husky (1%)', 'R$ 10.692,00', 'R$ 108,00'],
+            ['Wise, cliente paga via wire (US$ 6,11 + tarifas da conversão)', 'R$ 10.672,13', 'R$ 127,87'],
             ['Remessa Online (0,99% + IOF de 0,38%)', 'R$ 10.652,45', 'R$ 147,55'],
             ['Payoneer (1% para receber + 1% no saque)', 'R$ 10.585,08', 'R$ 214,92'],
             ['Payoneer (1% para receber + 4% no saque)', 'R$ 10.264,32', 'R$ 535,68'],
@@ -290,8 +290,9 @@ export const BLOG_POSTS_BR: BlogPostBr[] = [
         heading: 'Como ler esse resultado',
         level: 'h3',
         body: [
-          'No melhor cenário possível da Wise (cliente pagando por ACH e a taxa mínima de 0,4%), ela fica cerca de R$ 11 à frente da TechFX nesse exemplo. Mas três detalhes mudam a conta: o 0,4% é o piso da Wise, e a taxa real varia conforme a moeda e a operação; a Wise Empresas cobra R$ 250 para liberar a conta de PJ; e boa parte dos clientes no exterior paga por wire, cenário em que a TechFX passa à frente.',
-          'Em um ano recebendo US$ 2.000 por mês, a diferença entre a opção mais barata e a Payoneer no pior cenário passa de R$ 5.800. Comparada ao PayPal, passa de R$ 11.900. É por isso que vale gastar dez minutos escolhendo a plataforma certa.',
+          'Para PJ, a TechFX é a mais barata do exemplo: R$ 41 a menos de custo que a Wise no melhor cenário dela (cliente pagando por ACH) e R$ 74 a menos quando o cliente paga por wire. O "a partir de 0,4%" que a Wise anuncia é o piso para todas as moedas. Para converter dólar em real, o simulador da Wise mostrou cerca de 0,49% mais US$ 0,37 de tarifa, e soma 0,38% de IOF na conversão. Além disso, a Wise Empresas cobra R$ 250 para liberar a conta de PJ.',
+          'Para quem recebe como pessoa física, a TechFX não é opção. Nesse caso, a disputa fica entre Wise, Husky e Remessa Online, e no exemplo de US$ 2.000 a Wise via ACH sai na frente das outras duas.',
+          'Em um ano recebendo US$ 2.000 por mês, a diferença entre a opção mais barata (TechFX) e a Payoneer no pior cenário passa de R$ 5.700. Comparada ao PayPal, chega a quase R$ 11.900. É por isso que vale gastar dez minutos escolhendo a plataforma certa.',
         ],
       },
       {
@@ -311,14 +312,14 @@ export const BLOG_POSTS_BR: BlogPostBr[] = [
         heading: 'Wise',
         level: 'h3',
         body: [
-          'Uma das plataformas mais transparentes do mercado: mostra a taxa antes de cada conversão, a partir de 0,4% dependendo da moeda. Recebimentos via ACH são gratuitos, e via wire custam US$ 6,11 por pagamento. Aceita pessoa física, e para PJ a Wise Empresas cobra uma taxa única de R$ 250. Faz sentido para quem recebe em várias moedas ou quer manter saldo em moeda estrangeira.',
+          'Uma das plataformas mais transparentes do mercado: mostra a taxa antes de cada conversão. A tarifa anunciada começa em 0,4%, mas varia por moeda. Para converter dólar em real, o simulador da Wise mostrou US$ 17,62 de tarifas em US$ 2.000 (0,88%), já com 0,38% de IOF. Recebimentos via ACH são gratuitos, e via wire custam US$ 6,11 por pagamento. Aceita pessoa física, e para PJ a Wise Empresas cobra uma taxa única de R$ 250. Faz sentido para quem recebe em várias moedas, quer manter saldo em moeda estrangeira ou usar o cartão no exterior. Veja a comparação direta em [TechFX vs Wise](/pt-br/blog/techfx-vs-wise/).',
         ],
       },
       {
         heading: 'Husky',
         level: 'h3',
         body: [
-          'Cobra até 1% em conversões acima de US$ 1.000, ou US$ 10 fixos em valores menores. Informa IOF zero para recebimentos de exportação de serviços e atende PF e PJ. A maioria das transferências cai em 1 dia útil. É correspondente do Ouribank. É uma boa alternativa para freelancers sem CNPJ.',
+          'Cobra até 1% em conversões acima de US$ 1.000, ou US$ 10 fixos em valores menores. Informa IOF zero para recebimentos de exportação de serviços e atende PF e PJ. A maioria das transferências cai em 1 dia útil. É correspondente do Ouribank. É uma boa alternativa para freelancers sem CNPJ. Veja a comparação direta em [TechFX vs Husky](/pt-br/blog/techfx-vs-husky/).',
         ],
       },
       {
@@ -346,7 +347,7 @@ export const BLOG_POSTS_BR: BlogPostBr[] = [
         heading: 'IOF: o detalhe que mais muda a conta',
         level: 'h2',
         body: [
-          'Receitas de exportação de serviços podem ter IOF zero na conversão para reais, mas isso depende de a operação ser classificada corretamente como exportação de serviços. Algumas plataformas aplicam IOF zero nesses casos (TechFX e Husky informam isso). Outras informam cobrança de até 0,38%. Em um recebimento de US$ 2.000, 0,38% são cerca de R$ 40 por mês, ou quase R$ 500 por ano.',
+          'Receitas de exportação de serviços podem ter IOF zero na conversão para reais, mas isso depende de a operação ser classificada corretamente como exportação de serviços. Algumas plataformas aplicam IOF zero nesses casos (TechFX e Husky informam isso). Outras cobram até 0,38%: o simulador da Wise, por exemplo, inclui 0,38% de IOF na conversão de dólar para real. Em um recebimento de US$ 2.000, 0,38% são cerca de R$ 40 por mês, ou quase R$ 500 por ano.',
           'Antes de escolher, confirme como a plataforma classifica a sua operação, e emita sempre a nota fiscal de exportação de serviço. Se tiver dúvida, fale com o seu contador.',
         ],
       },
@@ -360,10 +361,10 @@ export const BLOG_POSTS_BR: BlogPostBr[] = [
     ],
     affiliateOffer: {
       title: 'Tem PJ e recebe de clientes no exterior?',
-      body: 'A TechFX cobra 0,5% sobre o câmbio comercial, sem tarifa de conta, com IOF zero para PJ exportadora de serviços e crédito em até 1 dia útil. Simule com o valor do seu próximo recebimento e compare com o que você paga hoje.',
-      ctaText: 'Simular na TechFX',
+      body: 'A TechFX cobra 0,5% sobre o câmbio comercial, sem tarifa de conta, com IOF zero para PJ exportadora de serviços e crédito em até 1 dia útil. Cadastrando pelo nosso link de indicação, os seus três primeiros saques saem com taxa de 0,1% em vez de 0,5%.',
+      ctaText: 'Abrir conta com 0,1% nos 3 primeiros saques',
       url: 'https://app.techfx.com.br/referral/rer1ogkj9myq',
-      disclosure: 'Este é um link de afiliado. Podemos receber uma comissão se você se cadastrar através dele, sem custo adicional para você. As taxas de todas as plataformas deste comparativo foram tiradas das fontes públicas de cada uma, independentemente de parceria.',
+      disclosure: 'Link de indicação: quem se cadastra por ele paga 0,1% em vez de 0,5% nos três primeiros saques, e quem indicou também ganha desconto nas próprias taxas da TechFX. As taxas de todas as plataformas deste comparativo foram tiradas das fontes oficiais de cada uma, independentemente da indicação.',
     },
     relatedCalculators: [
       { label: 'Calculadora CLT x PJ', href: '/pt-br/calculadoras/calculadora-clt-vs-pj' },
@@ -431,10 +432,10 @@ export const BLOG_POSTS_BR: BlogPostBr[] = [
     ],
     affiliateOffer: {
       title: 'Pronto para receber seu próximo pagamento em dólar de forma mais eficiente?',
-      body: 'A TechFX foi pensada para brasileiros que recebem em dólar de clientes no exterior, com cotação visível antes de cada conversão.',
-      ctaText: 'Criar conta na TechFX',
+      body: 'A TechFX foi pensada para PJ brasileira que recebe de clientes no exterior: 0,5% sobre o câmbio comercial, IOF zero para exportação de serviços e cotação visível antes de cada conversão. Cadastrando pelo nosso link de indicação, os seus três primeiros saques saem com taxa de 0,1%.',
+      ctaText: 'Abrir conta com 0,1% nos 3 primeiros saques',
       url: 'https://app.techfx.com.br/referral/rer1ogkj9myq',
-      disclosure: 'Este é um link de afiliado. Podemos receber uma comissão se você se cadastrar através dele, sem custo adicional para você.',
+      disclosure: 'Link de indicação: quem se cadastra por ele paga 0,1% em vez de 0,5% nos três primeiros saques, e quem indicou também ganha desconto nas próprias taxas da TechFX.',
     },
     relatedCalculators: [
       { label: 'Calculadora CLT x PJ', href: '/pt-br/calculadoras/calculadora-clt-vs-pj' },
@@ -1385,6 +1386,221 @@ export const BLOG_POSTS_BR: BlogPostBr[] = [
     relatedCalculators: [
       { label: 'Calculadora Tabela Price', href: '/pt-br/calculadoras/tabela-price-calculadora' },
       { label: 'Calculadora de Juros Compostos', href: '/pt-br/calculadoras/calculadora-de-juros-compostos' },
+      { label: 'Calculadora de Orçamento Mensal', href: '/pt-br/calculadoras/calculadora-de-orcamento-mensal' },
+    ],
+  },
+  {
+    slug: 'techfx-vs-wise',
+    title: 'TechFX vs Wise: Qual Sai Mais Barato para Receber em Dólar como PJ (2026)',
+    metaDescription:
+      'TechFX ou Wise para receber do exterior? Fizemos a conta com as tarifas oficiais das duas: quanto cai em reais em US$ 1.000, US$ 3.000 e US$ 5.000, IOF, prazo e quando cada uma vale mais a pena.',
+    publishDate: '2026-11-30',
+    category: 'Renda Internacional',
+    image: { src: '/blog/techfx-vs-wise.svg', alt: 'TechFX vs Wise: comparação de tarifas para receber em dólar como PJ no Brasil' },
+    intro:
+      'Atualizado em 30 de novembro de 2026. TechFX e Wise estão entre as opções mais citadas por quem presta serviço para o exterior e quer fugir do spread dos bancos. As duas usam o câmbio comercial e mostram a tarifa antes da conversão, mas cobram de jeitos diferentes, e a maior diferença está no IOF. Abaixo estão as tarifas tiradas dos sites e simuladores oficiais de cada uma, a conta completa para três valores de recebimento e os casos em que cada uma faz mais sentido.',
+    sections: [
+      {
+        heading: 'Resposta rápida',
+        level: 'h2',
+        body: [
+          'Se você tem PJ e vai converter os dólares para reais, a TechFX sai mais barata em todos os cenários que simulamos: 0,5% de custo total, contra cerca de 0,87% a 0,90% na Wise quando o cliente paga por ACH. A maior parte da diferença é o IOF. A TechFX aplica IOF zero para PJ exportadora de serviços, e o simulador da Wise inclui 0,38% de IOF na conversão de dólar para real.',
+          'A Wise é a melhor escolha em outros casos: se você recebe como pessoa física (a TechFX só atende PJ), se quer manter saldo em várias moedas ou se precisa de um cartão para gastar no exterior.',
+        ],
+      },
+      {
+        heading: 'As tarifas de cada uma',
+        level: 'h2',
+        body: [
+          'Valores consultados em 30 de novembro de 2026 na página de preços e no simulador da TechFX, e nas páginas de tarifas e no simulador da Wise, no cenário de conversão de saldo em dólar para uma conta bancária em reais.',
+        ],
+        table: {
+          headers: ['Item', 'TechFX', 'Wise'],
+          rows: [
+            ['Custo da conversão', '0,5% sobre o câmbio comercial', 'Cerca de 0,49% do valor + US$ 0,37'],
+            ['IOF na conversão para reais', 'Zero para PJ exportadora de serviços', '0,38%'],
+            ['Custo total em US$ 3.000 (cliente paga por ACH)', 'US$ 15,00 (0,50%)', 'US$ 26,24 (0,87%)'],
+            ['Tarifa para receber por ACH', 'Zero', 'Zero'],
+            ['Tarifa para receber por wire', 'Zero de tarifa fixa por operação', 'US$ 6,11 por pagamento'],
+            ['Abertura de conta', 'Sem tarifa de conta', 'Conta pessoal grátis; Wise Empresas cobra R$ 250 uma vez'],
+            ['Quem pode usar', 'Somente PJ', 'PF e PJ'],
+            ['Moedas para receber', 'USD, EUR, CAD, GBP e AUD', 'Dados de conta locais em 9 moedas, incluindo USD, EUR e GBP, e outras por Swift'],
+            ['Prazo para cair em reais', 'Até 1 dia útil; saques fechados entre 9h10 e 16h caem no mesmo dia', 'Informado no simulador antes de cada conversão'],
+          ],
+          caption: 'Fontes: techfx.com.br/precos, wise.com/br/pricing e simuladores oficiais das duas, consultados em 30/11/2026. Na Wise, a tarifa percentual varia com o valor e o momento: confirme no simulador antes de converter.',
+        },
+      },
+      {
+        heading: 'Quanto cai na conta: US$ 1.000, US$ 3.000 e US$ 5.000',
+        level: 'h2',
+        body: [
+          'Para comparar, usamos o mesmo dólar comercial nas duas: R$ 5,50. A cotação muda a cada minuto, mas a diferença percentual entre as plataformas se mantém. Na Wise, os custos são os do simulador oficial para cada valor, já com o IOF. Não entram os impostos sobre a sua receita, como o Simples Nacional, que são iguais nas duas.',
+        ],
+        table: {
+          headers: ['Valor recebido', 'Na cotação comercial', 'TechFX', 'Wise (cliente paga por ACH)', 'Wise (cliente paga por wire)'],
+          rows: [
+            ['US$ 1.000', 'R$ 5.500,00', 'R$ 5.472,50', 'R$ 5.450,50', 'R$ 5.417,23'],
+            ['US$ 3.000', 'R$ 16.500,00', 'R$ 16.417,50', 'R$ 16.355,68', 'R$ 16.322,35'],
+            ['US$ 5.000', 'R$ 27.500,00', 'R$ 27.362,50', 'R$ 27.260,75', 'R$ 27.227,47'],
+          ],
+          caption: 'Dólar comercial de referência: R$ 5,50. Custos da Wise conforme o simulador oficial em 30/11/2026.',
+        },
+      },
+      {
+        heading: 'O que isso significa em um ano',
+        level: 'h3',
+        body: [
+          'Recebendo US$ 3.000 por mês, a TechFX deixa R$ 61,82 a mais por mês na conta do que a Wise via ACH, ou R$ 741,84 em um ano. Se o seu cliente paga por wire, a diferença sobe para R$ 95,15 por mês, ou R$ 1.141,80 por ano.',
+        ],
+      },
+      {
+        heading: 'Por que a Wise sai mais cara para PJ que converte para reais',
+        level: 'h2',
+        body: [
+          'A Wise anuncia tarifas "a partir de 0,4%", mas esse é o piso considerando todas as moedas. Para converter dólar em real, o simulador mostrou uma tarifa fixa de US$ 0,37 mais cerca de 0,49% do valor. Em cima disso entra o IOF de 0,38%. Em US$ 3.000, são US$ 14,94 de tarifa da Wise e US$ 11,30 de IOF.',
+          'A TechFX cobra 0,5% como custo único, aplicado na cotação. Com o dólar comercial a R$ 5,5266, por exemplo, o simulador dela mostrou cotação final de R$ 5,4990, o chamado VET. Como a TechFX informa IOF zero para PJ que exporta serviços, não há mais nada a descontar.',
+          'O IOF zero vale para recebimentos classificados como exportação de serviços. Confirme com o seu contador se a sua operação se encaixa, e emita a nota fiscal de exportação para cada recebimento.',
+        ],
+      },
+      {
+        heading: 'Quando a Wise é a melhor escolha',
+        level: 'h2',
+        body: [
+          'Você recebe como pessoa física. A TechFX só atende PJ, então a comparação certa passa a ser entre Wise, Husky e Remessa Online.',
+          'Você quer manter dinheiro em moeda estrangeira. A Wise funciona como conta em várias moedas, com cartão de débito para gastar no exterior. Na TechFX, o saldo em moeda estrangeira pode ficar na conta por até 6 meses, à espera da conversão.',
+          'Você recebe em moedas que a TechFX não aceita. A TechFX trabalha com USD, EUR, CAD, GBP e AUD. A Wise oferece dados de conta locais em nove moedas e recebe outras por Swift.',
+          'Você também envia dinheiro para fora com frequência. A Wise nasceu como plataforma de remessas internacionais, e o envio é parte central do produto.',
+        ],
+      },
+      {
+        heading: 'Quando a TechFX é a melhor escolha',
+        level: 'h2',
+        body: [
+          'Você tem PJ, presta serviço para o exterior e converte o dinheiro para reais. É o cenário em que o IOF zero e o custo único de 0,5% fazem diferença em todo recebimento.',
+          'Você precisa do dinheiro rápido. Saques fechados em dia útil entre 9h10 e 16h caem na conta da PJ no mesmo dia, e, segundo a TechFX, a maioria dos pagamentos do exterior chega à plataforma em até duas horas.',
+          'Você quer automatizar. Dá para definir uma cotação-alvo, e a conversão acontece sozinha quando o dólar chega nela, ou agendar saques.',
+          'A sua contabilidade pede contrato de câmbio. A TechFX envia o contrato de câmbio de cada operação. As operações são feitas pelo Banco Travelex, do qual a TechFX é correspondente, e ficam registradas no Banco Central.',
+        ],
+      },
+      {
+        heading: 'Como fizemos a conta',
+        level: 'h2',
+        body: [
+          'TechFX: valor em dólar × cotação comercial × 0,995. Wise: valor em dólar menos as tarifas e o IOF mostrados no simulador oficial, multiplicado pela mesma cotação comercial. No cenário por wire, descontamos antes a tarifa de US$ 6,11 que a Wise cobra para receber transferências wire em dólar.',
+          'Tarifas mudam. Antes de escolher, simule o seu valor nos dois sites, no mesmo horário, e compare quanto cai em reais. Veja também [TechFX vs Husky](/pt-br/blog/techfx-vs-husky/) e o [comparativo com Payoneer, Husky, Remessa Online e PayPal](/pt-br/blog/techfx-vs-wise-vs-payoneer-comparativo/).',
+        ],
+      },
+    ],
+    affiliateOffer: {
+      title: 'Tem PJ e recebe em dólar?',
+      body: 'Pelo nosso link de indicação, os seus três primeiros saques na TechFX saem com taxa de 0,1% em vez de 0,5%. Em US$ 3.000 com o dólar a R$ 5,50, cada um desses saques deixa R$ 16.483,50 na conta, contra R$ 16.417,50 com a taxa normal.',
+      ctaText: 'Abrir conta com 0,1% nos 3 primeiros saques',
+      url: 'https://app.techfx.com.br/referral/rer1ogkj9myq',
+      disclosure: 'Link de indicação: quem se cadastra por ele paga 0,1% em vez de 0,5% nos três primeiros saques, e quem indicou também ganha desconto nas próprias taxas da TechFX. As tarifas da TechFX e da Wise neste artigo foram tiradas das fontes oficiais de cada uma, independentemente da indicação.',
+    },
+    relatedCalculators: [
+      { label: 'Calculadora CLT x PJ', href: '/pt-br/calculadoras/calculadora-clt-vs-pj' },
+      { label: 'Calculadora de Orçamento Mensal', href: '/pt-br/calculadoras/calculadora-de-orcamento-mensal' },
+    ],
+  },
+  {
+    slug: 'techfx-vs-husky',
+    title: 'TechFX vs Husky: Qual Escolher para Receber do Exterior em 2026',
+    metaDescription:
+      'TechFX ou Husky? Comparamos as tarifas oficiais das duas para receber em dólar: quanto cai em reais em US$ 500, US$ 1.000, US$ 3.000 e US$ 5.000, IOF, prazo e quem pode usar cada uma.',
+    publishDate: '2026-11-30',
+    category: 'Renda Internacional',
+    image: { src: '/blog/techfx-vs-husky.svg', alt: 'TechFX vs Husky: comparação de tarifas para receber pagamentos do exterior no Brasil' },
+    intro:
+      'Atualizado em 30 de novembro de 2026. TechFX e Husky são parecidas no essencial: as duas usam o câmbio comercial, informam IOF zero para quem exporta serviços e creditam em reais em até 1 dia útil. A diferença está no preço e em quem pode usar cada uma. Abaixo estão as tarifas dos sites oficiais, a conta para quatro valores de recebimento e o perfil para o qual cada uma faz mais sentido.',
+    sections: [
+      {
+        heading: 'Resposta rápida',
+        level: 'h2',
+        body: [
+          'Se você tem PJ, a TechFX sai mais barata: 0,5% sobre o câmbio comercial, contra até 1% na Husky para valores acima de US$ 1.000 e US$ 10 fixos até US$ 1.000. Em um recebimento de US$ 3.000, a diferença é de R$ 82,50 com o dólar a R$ 5,50.',
+          'Se você recebe como pessoa física, a Husky é a escolha entre as duas, porque a TechFX só atende PJ. A Husky também aceita mais moedas: 14, contra 5 na TechFX.',
+        ],
+      },
+      {
+        heading: 'As tarifas lado a lado',
+        level: 'h2',
+        body: ['Valores das páginas de preços e dos simuladores oficiais, consultados em 30 de novembro de 2026.'],
+        table: {
+          headers: ['Item', 'TechFX', 'Husky'],
+          rows: [
+            ['Custo da conversão', '0,5% sobre o câmbio comercial', 'Até US$ 1.000: US$ 10 fixos. Acima: no máximo 1%'],
+            ['Cotação usada', 'Comercial', 'Comercial'],
+            ['IOF para exportação de serviços', 'Zero (para PJ)', 'Zero, segundo a Husky'],
+            ['Outras tarifas da plataforma', 'Nenhuma', 'Nenhuma'],
+            ['Prazo para cair em reais', 'Até 1 dia útil; saques fechados entre 9h10 e 16h caem no mesmo dia', '1 dia útil'],
+            ['Quem pode usar', 'Somente PJ', 'PF e PJ'],
+            ['Moedas para receber', 'USD, EUR, CAD, GBP e AUD', '14, entre elas USD, EUR, GBP, CAD, AUD, CHF e JPY'],
+            ['Quem executa o câmbio', 'Banco Travelex (a TechFX é correspondente)', 'Ouribank (a Husky, do grupo Nomad, é correspondente)'],
+          ],
+          caption: 'Fontes: techfx.com.br/precos e husky.io/quanto-custa, consultados em 30/11/2026.',
+        },
+      },
+      {
+        heading: 'Quanto cai na conta em cada uma',
+        level: 'h2',
+        body: [
+          'Usamos o mesmo dólar comercial nas duas: R$ 5,50. Na Husky, aplicamos a tarifa fixa de US$ 10 até US$ 1.000 e a tarifa máxima publicada, de 1%, acima disso. Não entram os impostos sobre a sua receita, que são iguais nas duas.',
+        ],
+        table: {
+          headers: ['Valor recebido', 'Na cotação comercial', 'TechFX', 'Husky', 'Diferença a favor da TechFX'],
+          rows: [
+            ['US$ 500', 'R$ 2.750,00', 'R$ 2.736,25', 'R$ 2.695,00', 'R$ 41,25'],
+            ['US$ 1.000', 'R$ 5.500,00', 'R$ 5.472,50', 'R$ 5.445,00', 'R$ 27,50'],
+            ['US$ 3.000', 'R$ 16.500,00', 'R$ 16.417,50', 'R$ 16.335,00', 'R$ 82,50'],
+            ['US$ 5.000', 'R$ 27.500,00', 'R$ 27.362,50', 'R$ 27.225,00', 'R$ 137,50'],
+          ],
+          caption: 'Dólar comercial de referência: R$ 5,50. Tarifas publicadas pelas duas plataformas em 30/11/2026.',
+        },
+      },
+      {
+        heading: 'Repare nos valores pequenos',
+        level: 'h3',
+        body: [
+          'Os US$ 10 fixos da Husky pesam mais em recebimentos pequenos: em US$ 500, equivalem a 2% do valor, quatro vezes o custo da TechFX. Em um ano recebendo US$ 3.000 por mês, a TechFX deixa R$ 990 a mais na conta.',
+        ],
+      },
+      {
+        heading: 'Quando a Husky faz mais sentido',
+        level: 'h2',
+        body: [
+          'Você não tem CNPJ. A Husky atende pessoa física, e a TechFX não.',
+          'Você recebe em moedas como franco suíço, iene ou coroa sueca, que a TechFX não aceita.',
+          'A Husky te oferece uma tarifa menor que 1%. Ela publica 1% como teto para valores acima de US$ 1.000. Se a sua tarifa for menor, refaça a conta: abaixo de 0,5%, a Husky passa à frente.',
+        ],
+      },
+      {
+        heading: 'Quando a TechFX faz mais sentido',
+        level: 'h2',
+        body: [
+          'Você tem PJ, exporta serviços e converte cada pagamento para reais. Com 0,5% fixo, a TechFX custa metade da tarifa máxima da Husky acima de US$ 1.000, e bem menos que os US$ 10 fixos em valores pequenos.',
+          'Você quer o dinheiro no mesmo dia. Saques fechados em dia útil entre 9h10 e 16h caem na conta da PJ no mesmo dia.',
+          'Você quer automatizar. A TechFX permite definir uma cotação-alvo para converter sozinha, agendar saques e manter o saldo em moeda estrangeira por até 6 meses antes de converter.',
+        ],
+      },
+      {
+        heading: 'Como fizemos a conta',
+        level: 'h2',
+        body: [
+          'TechFX: valor em dólar × cotação comercial × 0,995. Husky: até US$ 1.000, (valor − US$ 10) × cotação; acima de US$ 1.000, valor × cotação × 0,99. Conferimos a regra no simulador oficial da Husky: US$ 1.000 com o dólar a R$ 5,5412 resultaram em R$ 5.485,74, o que corresponde a 1% de custo e nenhum IOF para serviços de computação.',
+          'Tarifas mudam. Antes de escolher, simule o seu valor nos dois sites, no mesmo horário, e compare quanto cai em reais. Veja também [TechFX vs Wise](/pt-br/blog/techfx-vs-wise/) e o [comparativo com Wise, Payoneer, Remessa Online e PayPal](/pt-br/blog/techfx-vs-wise-vs-payoneer-comparativo/).',
+        ],
+      },
+    ],
+    affiliateOffer: {
+      title: 'Tem PJ e recebe do exterior?',
+      body: 'Pelo nosso link de indicação, os seus três primeiros saques na TechFX saem com taxa de 0,1% em vez de 0,5%. Em US$ 3.000 com o dólar a R$ 5,50, cada um desses saques deixa R$ 16.483,50 na conta, contra R$ 16.417,50 com a taxa normal.',
+      ctaText: 'Abrir conta com 0,1% nos 3 primeiros saques',
+      url: 'https://app.techfx.com.br/referral/rer1ogkj9myq',
+      disclosure: 'Link de indicação: quem se cadastra por ele paga 0,1% em vez de 0,5% nos três primeiros saques, e quem indicou também ganha desconto nas próprias taxas da TechFX. As tarifas da TechFX e da Husky neste artigo foram tiradas das fontes oficiais de cada uma, independentemente da indicação.',
+    },
+    relatedCalculators: [
+      { label: 'Calculadora CLT x PJ', href: '/pt-br/calculadoras/calculadora-clt-vs-pj' },
       { label: 'Calculadora de Orçamento Mensal', href: '/pt-br/calculadoras/calculadora-de-orcamento-mensal' },
     ],
   },

@@ -1,6 +1,7 @@
 ---
 import BaseLayoutPtBr from '../../../layouts/BaseLayoutPtBr.astro';
 import { BLOG_POSTS_BR } from '../../../data/blog-posts-pt-br';
+import { inlineLinks } from '../../../lib/inline-links';
 
 export function getStaticPaths() {
   return BLOG_POSTS_BR.map((post) => ({
@@ -59,7 +60,7 @@ const articleJsonLd = {
           {section.level === 'h2'
             ? <h2>{section.heading}</h2>
             : <h3>{section.heading}</h3>}
-          {section.body.map((p: string) => <p>{p}</p>)}
+          {section.body.map((p: string) => <p set:html={inlineLinks(p)} />)}
           {section.table && (
             <div class="blog-table-wrap">
               <table class="blog-table">
