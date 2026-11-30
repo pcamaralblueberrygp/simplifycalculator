@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import EmbedGallery from '../components/EmbedGallery.astro';
+import { CALCULATORS } from '../data/calculators';
+
+const items = CALCULATORS.map((c) => ({
+  title: c.title,
+  shortTitle: c.shortTitle,
+  category: c.category,
+  description: c.metaDescription,
+  embedUrl: `https://simplifycalculator.com/embed/${c.slug}/`,
+  calcUrl: `https://simplifycalculator.com/calculators/${c.slug}/`,
+}));
+const demo = items.find((i) => i.calcUrl.includes('/mortgage-calculator/')) ?? items[0];
+---
+
+<BaseLayout
+  title="Free Financial Calculators for Your Website"
+  description={`Embed any of our ${items.length} free financial calculators on your blog or website: mortgage, loan, compound interest, retirement and more. Copy one snippet, no signup, no ads inside.`}
+  path="/free-calculators-for-your-website/"
+>
+  <EmbedGallery lang="en" items={items} demo={demo} />
+</BaseLayout>

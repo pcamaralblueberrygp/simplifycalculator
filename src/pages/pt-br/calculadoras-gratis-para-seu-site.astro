@@ -1,0 +1,23 @@
+---
+import BaseLayoutPtBr from '../../layouts/BaseLayoutPtBr.astro';
+import EmbedGallery from '../../components/EmbedGallery.astro';
+import { CALCULATORS_BR } from '../../data/calculators-pt-br';
+
+const items = CALCULATORS_BR.map((c) => ({
+  title: c.title,
+  shortTitle: c.shortTitle,
+  category: c.category,
+  description: c.metaDescription,
+  embedUrl: `https://simplifycalculator.com/pt-br/embed/${c.slug}/`,
+  calcUrl: `https://simplifycalculator.com/pt-br/calculadoras/${c.slug}/`,
+}));
+const demo = items.find((i) => i.calcUrl.includes('calculadora-clt-vs-pj')) ?? items[0];
+---
+
+<BaseLayoutPtBr
+  title="Calculadoras Financeiras Grátis para o Seu Site"
+  description={`Coloque qualquer uma das nossas ${items.length} calculadoras financeiras no seu blog ou site: CLT x PJ, salário líquido, financiamento, juros compostos e mais. Grátis, sem cadastro e sem anúncios.`}
+  path="/pt-br/calculadoras-gratis-para-seu-site/"
+>
+  <EmbedGallery lang="pt-BR" items={items} demo={demo} />
+</BaseLayoutPtBr>

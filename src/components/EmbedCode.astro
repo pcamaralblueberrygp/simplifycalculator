@@ -1,4 +1,5 @@
 ---
+import { embedSnippet } from '../lib/embed-snippet';
 // "Add this calculator to your site" box shown on every calculator page.
 // The snippet puts the credit link in the host page itself (a link inside the
 // iframe would not count as a link from that site).
@@ -12,14 +13,7 @@ interface Props {
 const { title, embedUrl, calcUrl, lang } = Astro.props as Props;
 const pt = lang === 'pt-BR';
 
-const resizer =
-  "<script>window.addEventListener('message',function(e){if(e.origin!=='https://simplifycalculator.com'||!e.data||!e.data.scHeight)return;" +
-  "document.querySelectorAll('iframe[data-simplifycalculator]').forEach(function(f){if(f.contentWindow===e.source)f.style.height=e.data.scHeight+'px';});});</script>";
-
-const snippet =
-  `<iframe data-simplifycalculator src="${embedUrl}" title="${title}" width="100%" height="640" loading="lazy" style="border:0;max-width:760px;width:100%"></iframe>\n` +
-  `<p style="font-size:13px;margin:4px 0 0">${pt ? `${title} por` : `${title} by`} <a href="${calcUrl}">SimplifyCalculator</a></p>\n` +
-  resizer;
+const snippet = embedSnippet(title, embedUrl, calcUrl, lang);
 
 const t = pt
   ? {
@@ -29,6 +23,8 @@ const t = pt
       copy: 'Copiar código',
       copied: 'Copiado!',
       note: 'Grátis, sem cadastro e sem anúncios dentro da calculadora. Só pedimos que mantenha o link de crédito.',
+      more: 'Ver todas as calculadoras para o seu site',
+      moreHref: '/pt-br/calculadoras-gratis-para-seu-site/',
     }
   : {
       label: 'For your website',
@@ -37,6 +33,8 @@ const t = pt
       copy: 'Copy code',
       copied: 'Copied!',
       note: 'Free, no signup, and no ads inside the calculator. We only ask that you keep the credit link.',
+      more: 'See all calculators for your website',
+      moreHref: '/free-calculators-for-your-website/',
     };
 ---
 
@@ -46,7 +44,7 @@ const t = pt
   <p>{t.body}</p>
   <textarea class="embed-code" readonly rows="5" aria-label={t.heading}>{snippet}</textarea>
   <button type="button" class="embed-copy" data-copied={t.copied}>{t.copy}</button>
-  <p class="embed-note">{t.note}</p>
+  <p class="embed-note">{t.note} <a href={t.moreHref}>{t.more}</a></p>
 </div>
 
 <script>

@@ -1,0 +1,12 @@
+# Only the /embed/ pages may be shown inside other sites' iframes.
+/*
+  Content-Security-Policy: frame-ancestors 'self'
+  X-Frame-Options: SAMEORIGIN
+
+/embed/*
+  ! Content-Security-Policy
+  ! X-Frame-Options
+
+/pt-br/embed/*
+  ! Content-Security-Policy
+  ! X-Frame-Options

@@ -1,0 +1,155 @@
+---
+// Page body for "free calculators for your website": rules, a live demo and
+// every calculator with its ready-to-copy embed snippet, grouped by category.
+import { embedSnippet } from '../lib/embed-snippet';
+
+interface Item {
+  title: string;
+  shortTitle: string;
+  category: string;
+  description: string;
+  embedUrl: string;
+  calcUrl: string;
+}
+interface Props {
+  lang: 'en' | 'pt-BR';
+  items: Item[];
+  demo: Item;
+}
+
+const { lang, items, demo } = Astro.props as Props;
+const pt = lang === 'pt-BR';
+
+const groups = new Map<string, Item[]>();
+for (const item of items) {
+  if (!groups.has(item.category)) groups.set(item.category, []);
+  groups.get(item.category)!.push(item);
+}
+
+const t = pt
+  ? {
+      eyebrow: 'Para blogs e sites',
+      h1: 'Calculadoras financeiras grátis para o seu site',
+      intro: `Coloque qualquer uma das nossas ${items.length} calculadoras no seu blog, site ou portal, de graça e sem cadastro. Você copia um código, cola no HTML da página e a calculadora aparece pronta, ajustada à largura do seu layout.`,
+      howTitle: 'Como funciona',
+      how: [
+        'Escolha a calculadora na lista abaixo e clique em "Copiar código".',
+        'Cole o código no HTML da página, no ponto onde a calculadora deve aparecer. No WordPress, use um bloco "HTML personalizado".',
+        'Pronto. A calculadora roda nos nossos servidores, então fórmulas e taxas são atualizadas sem você precisar mexer em nada.',
+      ],
+      rulesTitle: 'Regras de uso',
+      rules: [
+        'Uso gratuito em qualquer site, inclusive comercial.',
+        'Mantenha a linha de crédito com o link para o SimplifyCalculator logo abaixo da calculadora.',
+        'Não há anúncios, cookies de rastreamento nem coleta de dados dentro da calculadora incorporada.',
+        'O código das calculadoras não é licenciado para cópia: incorpore pelo iframe, sem copiar, modificar ou hospedar a calculadora no seu servidor.',
+      ],
+      demoTitle: 'Veja como fica',
+      listTitle: 'Todas as calculadoras',
+      copy: 'Copiar código',
+      copied: 'Copiado!',
+      preview: 'Ver calculadora',
+      questions: 'Dúvidas ou quer uma calculadora que ainda não temos? Escreva para',
+    }
+  : {
+      eyebrow: 'For blogs and websites',
+      h1: 'Free financial calculators for your website',
+      intro: `Add any of our ${items.length} calculators to your blog, website or portal, for free and with no signup. Copy one snippet, paste it into your page’s HTML, and the calculator shows up ready to use, sized to your layout.`,
+      howTitle: 'How it works',
+      how: [
+        'Pick a calculator from the list below and click "Copy code".',
+        'Paste the code into your page’s HTML where the calculator should appear. In WordPress, use a "Custom HTML" block.',
+        'Done. The calculator runs on our servers, so formulas and rates stay up to date without any work on your side.',
+      ],
+      rulesTitle: 'Terms of use',
+      rules: [
+        'Free to use on any website, including commercial sites.',
+        'Keep the credit line with the link to SimplifyCalculator right below the calculator.',
+        'No ads, tracking cookies or data collection inside the embedded calculator.',
+        'The calculator code is not licensed for copying: embed it through the iframe, without copying, modifying or self-hosting the calculator.',
+      ],
+      demoTitle: 'See how it looks',
+      listTitle: 'All calculators',
+      copy: 'Copy code',
+      copied: 'Copied!',
+      preview: 'View calculator',
+      questions: 'Questions, or need a calculator we don’t have yet? Write to',
+    };
+---
+
+<div class="lp-header">
+  <div class="container" style="max-width: 860px">
+    <div class="eyebrow">{t.eyebrow}</div>
+    <h1>{t.h1}</h1>
+    <p class="lp-intro">{t.intro}</p>
+  </div>
+</div>
+
+<div class="lp-body">
+  <div class="container" style="max-width: 860px">
+    <h2>{t.howTitle}</h2>
+    <ol class="eg-steps">{t.how.map((s) => <li>{s}</li>)}</ol>
+
+    <h2>{t.rulesTitle}</h2>
+    <ul class="lp-tips">{t.rules.map((r) => <li>{r}</li>)}</ul>
+
+    <h2>{t.demoTitle}</h2>
+    <div class="eg-demo">
+      <Fragment set:html={embedSnippet(demo.title, demo.embedUrl, demo.calcUrl, lang)} />
+    </div>
+
+    <h2>{t.listTitle}</h2>
+    {[...groups.entries()].map(([category, list]) => (
+      <>
+        <h3 class="eg-cat">{category}</h3>
+        <div class="eg-list">
+          {list.map((item) => (
+            <div class="eg-item">
+              <div class="eg-item-head">
+                <strong>{item.shortTitle}</strong>
+                <a href={item.calcUrl}>{t.preview}</a>
+              </div>
+              <p>{item.description}</p>
+              <textarea class="eg-code" readonly rows="3" aria-label={`${t.copy}: ${item.title}`}>{embedSnippet(item.title, item.embedUrl, item.calcUrl, lang)}</textarea>
+              <button type="button" class="eg-copy" data-copied={t.copied}>{t.copy}</button>
+            </div>
+          ))}
+        </div>
+      </>
+    ))}
+
+    <p style="margin-top: 32px">{t.questions} <a href="mailto:contact@simplifycalculator.com">contact@simplifycalculator.com</a>.</p>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('.eg-copy').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const box = btn.previousElementSibling as HTMLTextAreaElement;
+      const original = btn.textContent;
+      try {
+        await navigator.clipboard.writeText(box.value);
+      } catch {
+        box.select();
+        document.execCommand('copy');
+      }
+      btn.textContent = btn.dataset.copied ?? original;
+      setTimeout(() => (btn.textContent = original), 2000);
+    });
+  });
+</script>
+
+<style>
+  .eg-steps { padding-left: 20px; }
+  .eg-steps li { margin-bottom: 8px; }
+  .eg-demo { margin: 12px 0 8px; }
+  .eg-cat { margin-top: 28px; }
+  .eg-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+  .eg-item { border: 1px solid var(--border-input); border-radius: 10px; padding: 14px; background: #fff; display: flex; flex-direction: column; }
+  .eg-item-head { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+  .eg-item-head a { font-size: 13px; white-space: nowrap; }
+  .eg-item p { font-size: 13.5px; color: var(--text-muted); margin: 6px 0 10px; flex: 1; }
+  .eg-code { width: 100%; font-family: 'Space Mono', monospace; font-size: 11px; line-height: 1.4; color: var(--ink); background: var(--bg-soft); border: 1px solid var(--border-input); border-radius: 6px; padding: 6px 8px; resize: none; margin-bottom: 8px; }
+  .eg-copy { align-self: flex-start; background: var(--blue); color: #fff; font-family: 'IBM Plex Sans', sans-serif; font-weight: 600; font-size: 13px; border: none; border-radius: 8px; padding: 8px 14px; cursor: pointer; }
+  .eg-copy:hover { background: #1a52c0; }
+</style>
