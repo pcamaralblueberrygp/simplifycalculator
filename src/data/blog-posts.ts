@@ -1208,6 +1208,82 @@ export const BLOG_POSTS: BlogPost[] = [
       { label: 'Home Affordability Calculator', href: '/calculators/home-affordability-calculator' },
     ],
   },
+  {
+    slug: 'annualized-return-vs-total-return',
+    title: 'An 80% Gain Can Mean Just 7.6% a Year: How to Calculate Your Real Investment Return',
+    metaDescription:
+      'A big total gain can hide a mediocre yearly return. Learn to annualize returns, avoid the average-return trap, and count dividends and deposits correctly.',
+    publishDate: '2026-12-01',
+    category: 'Investing',
+    image: {
+      src: '/blog/annualized-return-vs-total-return.svg',
+      alt: 'SimplifyCalculator banner on annualized return vs total return, showing an 80% total stock gain over 8 years shrinking to a 7.6% compound annual growth rate (CAGR)',
+    },
+    intro:
+      "\"I'm up 80% on that stock\" sounds like a win, and it might be. But it might also be worse than a plain index fund, depending on one detail the number leaves out: how long it took. Total return tells you how much your money grew. It doesn't tell you how fast, and speed is what you need to compare one investment with another, with a savings account, or with your own goals. Here's how to turn any gain into a return you can actually compare, and the three common mistakes that make investors think they're doing better than they are.",
+    sections: [
+      {
+        heading: 'Total return vs. annualized return',
+        level: 'h2',
+        body: [
+          "Total return is the simple one: what you have now, minus what you put in, divided by what you put in. Buy $10,000 of a stock, sell it later for $18,000, and your total return is 80%. It's accurate, but it has no time attached. An 80% gain in two years is outstanding. An 80% gain in fifteen years is weak.",
+          "Annualized return, also called the compound annual growth rate or CAGR, answers a different question: what steady yearly rate would have turned your starting amount into your ending amount over the same period? That's the number that lets you put a stock you held for eight years next to a bond fund you held for three and compare them fairly.",
+        ],
+      },
+      {
+        heading: 'The formula, with a worked example',
+        level: 'h3',
+        body: [
+          "The formula is: annualized return = (ending value ÷ starting value)^(1 ÷ years) − 1. For the $10,000 that became $18,000 over eight years, that's 1.8 raised to the power of 1/8, minus 1, which comes to about 7.6% a year.",
+          "Now compare it. A broad stock index that compounded at 10% a year over the same eight years would have grown $10,000 to about $21,400, a 114% total return. Your 80% gain, which felt like a big win, actually trailed the market by more than $3,000. It still beat a 4.5% savings account handily, but the total-return figure alone would never have told you either of those things.",
+        ],
+      },
+      {
+        heading: 'Mistake 1: averaging yearly returns',
+        level: 'h2',
+        body: [
+          "The most common error is adding up yearly returns and dividing by the number of years. Suppose an investment gains 50% one year and loses 50% the next. The average is 0%, which sounds like breaking even. In reality, $10,000 became $15,000 and then $7,500. You lost 25% of your money. A gain of 25% followed by a loss of 20% averages 2.5% a year, yet leaves you exactly where you started.",
+          "The gap between the simple average and the real compound return is sometimes called volatility drag, and it grows with how much an investment swings. Take five years of returns: +20%, −10%, +15%, −5%, and +10%. The simple average is 6%. The actual annualized return is about 5.4%, because each loss is taken from a larger or smaller base than the gain before it. When a fund advertises an \"average annual return,\" check whether it means the arithmetic average or the compound one. Only the second describes what happened to real money.",
+        ],
+      },
+      {
+        heading: 'Mistake 2: forgetting dividends (or counting them wrong)',
+        level: 'h2',
+        body: [
+          "Price charts show price return, not total return. If you bought a stock at $50, it now trades at $65 four years later, and it paid $2 a share in dividends each year, the price return is 30%, about 6.8% a year. Add the $8 of dividends you collected and the total return is 46%, about 9.9% a year. For dividend-heavy stocks and funds, ignoring payouts can understate performance by several points a year.",
+          "The opposite mistake happens too. If your dividends were reinvested automatically, they're already inside your ending balance. Adding them again counts the same dollars twice. Decide whether you're measuring a position with reinvestment or without, and count each dollar exactly once.",
+        ],
+      },
+      {
+        heading: 'Mistake 3: counting your own deposits as growth',
+        level: 'h2',
+        body: [
+          "A 401(k) or brokerage account that went from $20,000 to $35,000 in three years didn't necessarily earn 75%. If you contributed $10,000 along the way, only $5,000 of that increase is investment growth. The rest is just your own money moving from your checking account into the investment account.",
+          "When money goes in at different times, the precise answer requires a money-weighted calculation (the internal rate of return), which most brokerages show on their performance pages. For a quick estimate, divide the true gain by the average amount you had invested. If your balance averaged about $25,000, a $5,000 gain is roughly 20% over three years, or about 6.3% a year. That's a respectable result, and a far more honest one than 75%.",
+        ],
+      },
+      {
+        heading: "Don't annualize short periods",
+        level: 'h3',
+        body: [
+          "Annualizing works in both directions, and it can mislead over short windows. A 5% gain in two months, annualized, becomes about 34% a year, because the formula assumes you'd repeat that two-month result six times in a row. You almost certainly won't. As a rule of thumb, don't annualize anything held for less than a year; report the actual return for the actual period instead.",
+        ],
+      },
+      {
+        heading: 'Make the comparison honest',
+        level: 'h2',
+        body: [
+          "Once you have an annualized number, compare it with something meaningful: the index fund you could have bought instead, the rate on a high-yield savings account, or the return your retirement plan assumes. Then subtract inflation. A 7.6% annualized return during years of 3% inflation is about a 4.5% real return, which is what actually increased your purchasing power. Fees and taxes come out of that as well.",
+          "To run your own numbers, enter your purchase price, sale price, and dividends per share in the Stock Return Calculator to get your true total return, including income. Then put your starting value, ending value, and years held into the ROI Calculator to convert it into an annualized figure you can compare with any other investment, and use the Compound Interest Calculator to see what your annualized rate would grow to if you kept earning it for another ten or twenty years.",
+        ],
+      },
+    ],
+    relatedCalculators: [
+      { label: 'Stock Return Calculator', href: '/calculators/stock-return-calculator' },
+      { label: 'ROI Calculator', href: '/calculators/roi-calculator' },
+      { label: 'Compound Interest Calculator', href: '/calculators/compound-interest-calculator' },
+    ],
+  },
 ];
 
 export function getBlogPostBySlug(slug: string): BlogPost | undefined {
