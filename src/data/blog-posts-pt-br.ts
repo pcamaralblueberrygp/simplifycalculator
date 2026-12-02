@@ -1604,6 +1604,97 @@ export const BLOG_POSTS_BR: BlogPostBr[] = [
       { label: 'Calculadora de Orçamento Mensal', href: '/pt-br/calculadoras/calculadora-de-orcamento-mensal' },
     ],
   },
+  {
+    slug: 'portabilidade-de-credito-como-reduzir-juros-trocando-de-banco',
+    title: 'Portabilidade de Crédito: Como Levar Sua Dívida para um Banco Mais Barato (e Quando a Troca Compensa)',
+    metaDescription:
+      'Portabilidade de crédito é grátis e garantida pelo Banco Central. Veja o passo a passo, a conta da economia em empréstimo e financiamento e quando não vale.',
+    publishDate: '2026-12-02',
+    category: 'Dívidas',
+    image: {
+      src: '/blog/portabilidade-de-credito-como-reduzir-juros-trocando-de-banco.svg',
+      alt: 'Banner azul-marinho sobre portabilidade de crédito, mostrando como transferir um empréstimo ou financiamento imobiliário para outro banco com juros menores e calcular a economia nas parcelas',
+    },
+    intro:
+      'Quem pegou um empréstimo ou financiamento quando os juros estavam mais altos, ou quando o próprio histórico de crédito era pior, quase sempre está pagando mais do que precisaria hoje. A portabilidade de crédito existe justamente para isso: ela permite levar o saldo devedor para outra instituição que cobre uma taxa menor, sem pagar tarifa pela transferência e sem precisar da autorização do banco atual. Mesmo assim, pouca gente usa, em parte por desconhecimento e em parte porque não sabe fazer a conta para saber se a troca vale a pena. Este guia explica como a portabilidade funciona pelas regras do Banco Central, mostra a economia em dois exemplos reais e aponta as armadilhas que podem transformar uma boa ideia em uma dívida mais cara.',
+    sections: [
+      {
+        heading: 'O que a regra do Banco Central garante',
+        level: 'h2',
+        body: [
+          'A portabilidade de crédito é regulada pela Resolução CMN nº 4.292/2013. Ela vale para praticamente todas as operações de crédito de pessoa física: empréstimo pessoal, consignado, financiamento de veículo e financiamento imobiliário. O princípio é simples: a instituição nova paga a sua dívida diretamente à instituição antiga, e você passa a dever à nova, com uma taxa melhor. O dinheiro não passa pela sua conta, e as informações trafegam por um sistema interbancário, o que reduz a burocracia.',
+          'Três garantias importam na prática. A primeira é que o banco de origem não pode cobrar tarifa nem impedir a transferência. A segunda é que o novo contrato não pode ter valor maior que o saldo devedor nem prazo maior que o prazo que falta no contrato original. Ou seja, portabilidade de verdade sempre reduz a taxa, nunca estica a dívida. A terceira é que o banco atual tem o direito de fazer uma contraproposta para não perder o cliente, e é aí que muita gente consegue a redução sem nem precisar mudar de instituição.',
+        ],
+      },
+      {
+        heading: 'Portabilidade não é refinanciamento',
+        level: 'h3',
+        body: [
+          'É comum o banco oferecer "portabilidade com troco": ele quita sua dívida antiga e libera um valor extra na conta. Isso já não é portabilidade pura, e sim uma portabilidade combinada com um novo empréstimo, que pode ter prazo maior e taxa diferente. O troco parece vantagem, mas aumenta o saldo devedor e reinicia parte do prazo. Se o objetivo é pagar menos juros, peça a portabilidade sem troco e compare as duas propostas lado a lado.',
+        ],
+      },
+      {
+        heading: 'Exemplo 1: empréstimo pessoal de R$ 20 mil',
+        level: 'h2',
+        body: [
+          'Imagine um saldo devedor de R$ 20.000 em um empréstimo pessoal, com 24 parcelas restantes a 4,5% ao mês. Pela Tabela Price, a parcela é de cerca de R$ 1.380. Se outro banco aceitar a portabilidade a 2,5% ao mês, mantendo as mesmas 24 parcelas, a nova prestação cai para aproximadamente R$ 1.118. São R$ 262 a menos por mês e cerca de R$ 6.270 de economia até o fim do contrato.',
+          'Taxas como essas não são raras. Quem contratou crédito pessoal em um momento de aperto, com score baixo ou em uma financeira, costuma pagar bem acima da média de mercado que o Banco Central divulga nas estatísticas de taxas de juros por instituição. Depois de alguns meses pagando em dia e com o nome limpo, o perfil de risco melhora, e é exatamente essa melhora que a portabilidade permite capturar.',
+        ],
+        table: {
+          headers: ['Cenário', 'Taxa mensal', 'Parcela (24 meses)', 'Total pago'],
+          rows: [
+            ['Contrato atual', '4,5%', 'R$ 1.379,75', 'R$ 33.114'],
+            ['Após portabilidade', '2,5%', 'R$ 1.118,27', 'R$ 26.838'],
+            ['Diferença', '-2 p.p.', 'R$ 261,48', 'R$ 6.276'],
+          ],
+          caption: 'Saldo devedor de R$ 20.000, sistema Price, prazo remanescente mantido. Valores aproximados.',
+        },
+      },
+      {
+        heading: 'Exemplo 2: financiamento imobiliário de R$ 300 mil',
+        level: 'h2',
+        body: [
+          'No crédito imobiliário, diferenças pequenas na taxa viram valores grandes por causa do prazo. Considere um saldo de R$ 300.000 com 240 meses restantes no sistema SAC. A 11,5% ao ano (cerca de 0,91% ao mês), o total de juros até o fim é de aproximadamente R$ 329 mil. A 10% ao ano (cerca de 0,80% ao mês), cai para perto de R$ 288 mil. A economia passa de R$ 41 mil, e a primeira parcela já fica cerca de R$ 340 menor.',
+          'Aqui, porém, a troca tem custos que no empréstimo pessoal não existem. O novo banco normalmente cobra a avaliação do imóvel, e é preciso averbar a nova alienação fiduciária na matrícula, no cartório de registro de imóveis. Não há ITBI, porque o imóvel não muda de dono, mas os custos de cartório e avaliação podem somar alguns milhares de reais, dependendo do estado e do valor do imóvel. Também vale comparar os seguros obrigatórios (MIP e DFI), que mudam de banco para banco e entram no CET.',
+        ],
+      },
+      {
+        heading: 'A conta do ponto de equilíbrio',
+        level: 'h3',
+        body: [
+          'Para saber se a portabilidade imobiliária compensa, divida os custos da troca pela redução mensal da parcela. Se avaliação e cartório custarem R$ 4.000 e a parcela cair R$ 340, o investimento se paga em cerca de 12 meses. Se você pretende quitar ou vender o imóvel antes disso, a troca não vale. Se ainda faltam 20 anos, ela vale com folga. Em empréstimos pessoais e consignados, em que não há custo de cartório, qualquer redução real de taxa já compensa.',
+        ],
+      },
+      {
+        heading: 'Passo a passo para pedir a portabilidade',
+        level: 'h2',
+        body: [
+          'Comece levantando suas dívidas no Registrato, o sistema gratuito do Banco Central que lista todos os empréstimos e financiamentos no seu CPF. Em seguida, peça ao banco atual o saldo devedor atualizado, a taxa contratada e o número do contrato. Com esses dados, solicite propostas em duas ou três instituições e exija que cada uma informe o CET, o Custo Efetivo Total, que inclui juros, seguros, tarifas e impostos. Comparar só a taxa nominal é o erro mais comum, como explicamos no artigo sobre [CET](/pt-br/blog/cet-custo-efetivo-total-como-comparar-financiamentos/).',
+          'Escolhida a melhor proposta, você formaliza o pedido no banco novo, que se comunica com o antigo. O banco de origem então pode apresentar uma contraproposta. Se você aceitar, a portabilidade é cancelada e o contrato continua no mesmo lugar, com a taxa menor. Se recusar, a nova instituição quita a dívida e o contrato antigo é encerrado. Continue pagando as parcelas do contrato original até receber a confirmação da liquidação, para não ficar em atraso durante a transição.',
+        ],
+      },
+      {
+        heading: 'Quando a portabilidade não resolve',
+        level: 'h2',
+        body: [
+          'Se a dívida está no rotativo do cartão ou no cheque especial, a portabilidade não é o melhor caminho: o ideal é trocar essa dívida por um crédito pessoal ou consignado mais barato e quitar o saldo de uma vez. Também não resolve se a parcela atual já não cabe no orçamento, porque a portabilidade pura mantém o prazo e reduz a prestação só na proporção da queda dos juros. Nesse caso, o problema é de fluxo de caixa, e uma renegociação de prazo pode ser necessária, sabendo que ela aumenta o total pago.',
+          'Por fim, desconfie de quem liga oferecendo portabilidade de consignado com "dinheiro na hora". Golpes e vendas casadas nesse segmento são frequentes. Só aceite propostas que você mesmo pediu, confira o CET e o prazo no contrato e nunca forneça senhas ou códigos recebidos por SMS.',
+        ],
+      },
+      {
+        heading: 'Simule antes de negociar',
+        level: 'h2',
+        body: [
+          'Chegar ao banco sabendo quanto a parcela deveria cair dá poder de negociação. Use a Calculadora de Financiamento para refazer o empréstimo com a nova taxa e o prazo restante, a Calculadora de Financiamento Imobiliário para comparar o SAC com as duas taxas e a Calculadora de Quitação de Dívidas para ver quanto tempo e juros você economiza ao direcionar a diferença das parcelas para outras dívidas.',
+        ],
+      },
+    ],
+    relatedCalculators: [
+      { label: 'Calculadora de Financiamento', href: '/pt-br/calculadoras/calculadora-de-financiamento' },
+      { label: 'Calculadora de Financiamento Imobiliário', href: '/pt-br/calculadoras/calculadora-de-financiamento-imobiliario' },
+      { label: 'Calculadora de Quitação de Dívidas', href: '/pt-br/calculadoras/calculadora-de-quitacao-de-dividas' },
+    ],
+  },
 ];
 
 export function getBlogPostBrBySlug(slug: string): BlogPostBr | undefined {
