@@ -1284,6 +1284,83 @@ export const BLOG_POSTS: BlogPost[] = [
       { label: 'Compound Interest Calculator', href: '/calculators/compound-interest-calculator' },
     ],
   },
+  {
+    slug: 'how-much-of-a-raise-you-actually-take-home',
+    title: 'Your $5,000 Raise Is Really About $117 a Paycheck: How to Calculate What a Raise Actually Adds',
+    metaDescription:
+      'A $5,000 raise rarely means $5,000 more to spend. See how taxes, FICA, 401(k) and inflation shrink a raise, and how to calculate your real take-home gain.',
+    publishDate: '2026-12-03',
+    category: 'Income',
+    image: {
+      src: '/blog/how-much-of-a-raise-you-actually-take-home.svg',
+      alt: 'Banner showing a $5,000 gross salary raise shrinking to about $117 more per biweekly paycheck after federal tax, FICA, state tax and 401(k) deductions',
+    },
+    intro:
+      "A raise is quoted in gross annual dollars, but you live on net biweekly dollars. That gap is why so many people get a $5,000 raise, look at their next paycheck, and wonder where the money went. The raise is real, but by the time federal tax, payroll tax, state tax, retirement contributions, and inflation take their share, the amount that changes your day-to-day budget is often closer to half. Knowing that number before you plan around a raise, or before you accept one, keeps you from spending money you will never actually see.",
+    sections: [
+      {
+        heading: 'Why gross and net raises are different numbers',
+        level: 'h2',
+        body: [
+          "Your base salary is already covered by the lowest tax brackets, the standard deduction, and whatever else reduces your taxable income. A raise sits on top of all that, so every extra dollar is taxed at your marginal rate, the rate on your highest slice of income, not your average rate. If your overall tax bill works out to 12% of your salary, the raise might still be taxed at 22% federally, plus payroll and state taxes.",
+          "That is the core mistake people make: they apply their average take-home percentage to the raise. If you normally keep 75% of your gross pay, it is tempting to assume you will keep 75% of the raise too. In practice the raise is taxed more heavily than the rest of your income, so the share you keep is lower.",
+        ],
+      },
+      {
+        heading: 'A worked example: $80,000 to $85,000',
+        level: 'h2',
+        body: [
+          "Take a single filer earning $80,000 who gets a $5,000 raise, contributes 6% to a 401(k), lives in a state with a 5% flat income tax, and is paid every two weeks. After the standard deduction and the 401(k) contribution, this person's taxable income sits in the 22% federal bracket both before and after the raise, so the whole raise is taxed at 22% federally.",
+          "Here is where the $5,000 goes. The 401(k) takes 6%, or $300, which is still your money but no longer in your paycheck. That leaves $4,700 of taxable income. Federal income tax at 22% takes $1,034. FICA, which is 6.2% Social Security plus 1.45% Medicare, applies to the full $5,000 because 401(k) contributions do not reduce it, so that is $382.50. State tax at 5% of $4,700 is another $235. What remains is about $3,049 a year.",
+          "Divided across 26 paychecks, that is roughly $117 more per check. In other words, about 61% of the raise shows up as spendable cash, another 6% goes into retirement savings, and the remaining third goes to taxes. Your own split will differ with your bracket, state, and deductions, but the pattern holds for most salaried workers.",
+        ],
+      },
+      {
+        heading: 'Then subtract inflation',
+        level: 'h3',
+        body: [
+          "A raise also has to cover the rising cost of what you already buy. With 3% inflation, someone earning $80,000 needs about $2,400 more just to keep the same purchasing power. Only the part of the raise above that is a real improvement in your standard of living: about $2,600 before tax, or roughly $1,600 a year after tax at the same 61% keep rate, which is about $61 per paycheck.",
+          "This is why a 3% cost-of-living adjustment in a 3% inflation year is not a raise at all in real terms; it just stops you from falling behind. When you evaluate a raise, compare the percentage with recent inflation first. A 6.25% raise in a 3% inflation year is a real gain of a little over 3%, not 6%.",
+        ],
+      },
+      {
+        heading: "The bracket myth: a raise can't shrink your paycheck",
+        level: 'h2',
+        body: [
+          "Some people worry that a raise will push them into a higher bracket and leave them with less money. Under US federal income tax brackets that cannot happen. Only the dollars above each threshold are taxed at the higher rate; your existing income is taxed exactly as before. Crossing from the 12% to the 22% bracket means the dollars past the line are taxed at 22%, and every one of those dollars still leaves you with 78 cents before other taxes.",
+          "There is a real exception, though, and it is not the brackets. Some benefits phase out or stop entirely at certain income levels, such as health insurance premium subsidies, the Earned Income Tax Credit, childcare assistance, or Medicaid eligibility. If you are near one of those limits, a small raise can cost you more in lost benefits than it adds in pay. That is worth checking before you accept a modest raise or extra hours, but it is a benefit cliff, not a tax bracket problem.",
+        ],
+      },
+      {
+        heading: 'Other things that change what reaches your paycheck',
+        level: 'h2',
+        body: [
+          "Percentage-based deductions grow with your pay. Retirement contributions set as a percentage, some disability insurance premiums, and certain union dues rise automatically with a raise. That is often good, since more money goes into your 401(k), but it means your paycheck grows less than a simple tax estimate suggests.",
+          "Benefit costs can quietly offset a raise. Raises often take effect at the start of the year, the same time employers reset health insurance premiums. If your premium rises by $60 a month, that cancels about $28 of every biweekly paycheck, nearly a quarter of the $117 gain in the example above. Compare your first paycheck after the change with your last one before it, line by line, so you know which effect you are seeing.",
+        ],
+      },
+      {
+        heading: 'Hourly workers: convert first, then net it out',
+        level: 'h3',
+        body: [
+          "For hourly workers, the easiest mistake is underestimating a raise. A $1 per hour increase at 40 hours a week is $2,080 a year before tax, and a $2.50 raise is $5,200, more than the salaried example above. Convert the hourly change into an annual figure first, then run it through the same tax math. If your hours vary, use your average over the past few months rather than a full-time 40-hour week, or you will overestimate the gain.",
+        ],
+      },
+      {
+        heading: 'How to use the number once you have it',
+        level: 'h2',
+        body: [
+          "Plan your budget around the net per-paycheck figure, not the headline raise. If the raise adds $117 per paycheck, decide where that $117 goes before it arrives; otherwise it tends to disappear into everyday spending within a few months. One common approach is to send part of it straight to savings or debt payoff, for example by increasing your 401(k) contribution by a percentage point, which costs you less than a point of take-home pay because it is pre-tax.",
+          "When negotiating, ask in gross terms, because that is how employers set pay, but judge the offer in net terms. A $3,000 raise with a cheaper health plan can be worth more than a $4,000 raise with higher premiums. Run both versions through the Paycheck Calculator to see the per-check difference, use the Hourly to Salary Calculator if your raise is quoted per hour, and check the Inflation Calculator to see how much of the increase simply keeps you even.",
+        ],
+      },
+    ],
+    relatedCalculators: [
+      { label: 'Paycheck Calculator', href: '/calculators/paycheck-calculator' },
+      { label: 'Hourly to Salary Calculator', href: '/calculators/hourly-to-salary-calculator' },
+      { label: 'Inflation Calculator', href: '/calculators/inflation-calculator' },
+    ],
+  },
 ];
 
 export function getBlogPostBySlug(slug: string): BlogPost | undefined {
