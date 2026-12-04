@@ -1695,6 +1695,101 @@ export const BLOG_POSTS_BR: BlogPostBr[] = [
       { label: 'Calculadora de Quitação de Dívidas', href: '/pt-br/calculadoras/calculadora-de-quitacao-de-dividas' },
     ],
   },
+  {
+    slug: 'ipva-iptu-material-escolar-como-planejar-despesas-de-janeiro',
+    title: 'IPVA, IPTU e Material Escolar: Como Atravessar Janeiro Sem Entrar no Vermelho (e Quando Vale Pagar à Vista)',
+    metaDescription:
+      'IPVA, IPTU, matrícula e a fatura do Natal chegam juntos em janeiro. Veja quanto reservar, quando o desconto à vista vale mais que parcelar e como usar o 13º.',
+    publishDate: '2026-12-04',
+    category: 'Planejamento',
+    image: {
+      src: '/blog/ipva-iptu-material-escolar-como-planejar-despesas-de-janeiro.svg',
+      alt: 'Banner azul-marinho sobre o planejamento das despesas de início de ano, com IPVA, IPTU, matrícula e material escolar, comparando o desconto do pagamento à vista com o parcelamento dos impostos',
+    },
+    intro:
+      'Janeiro é o mês mais caro do ano para boa parte das famílias brasileiras. No mesmo período chegam o IPVA, o IPTU, a matrícula e o material escolar, o licenciamento do carro e a fatura do cartão com as compras de Natal, justamente quando o 13º salário já foi gasto e as férias pesaram no orçamento. O resultado é conhecido: cheque especial, rotativo ou parcelamentos que se arrastam até o meio do ano. A boa notícia é que nenhuma dessas despesas é surpresa. Este guia mostra como estimar o tamanho do seu "pacote de janeiro", faz a conta de quando o desconto à vista dos impostos compensa mais do que parcelar e explica onde guardar o dinheiro até lá.',
+    sections: [
+      {
+        heading: 'Monte a lista do seu pacote de janeiro',
+        level: 'h2',
+        body: [
+          'O primeiro passo é transformar a sensação de aperto em números. O IPVA é calculado sobre o valor venal do veículo, que na maioria dos estados segue a Tabela FIPE, multiplicado pela alíquota estadual. Em São Paulo, por exemplo, a alíquota para carros de passeio é de 4%, então um carro avaliado em R$ 60 mil gera um IPVA de R$ 2.400. O IPTU depende do município e vem no carnê enviado pela prefeitura no início do ano, mas o valor do ano anterior corrigido pela inflação é uma boa estimativa.',
+          'Some a isso a matrícula e a primeira mensalidade escolar, a lista de material, uniformes, o licenciamento anual do veículo e, principalmente, a fatura do cartão que vence em janeiro com as compras de dezembro. Muita gente esquece este último item, e ele costuma ser o maior de todos. Uma família com um carro, um imóvel próprio e um filho na escola facilmente chega a R$ 6.000 ou mais em despesas concentradas entre janeiro e fevereiro.',
+        ],
+        table: {
+          headers: ['Despesa', 'Base de cálculo', 'Valor no exemplo'],
+          rows: [
+            ['IPVA', '4% de um carro de R$ 60 mil', 'R$ 2.400'],
+            ['IPTU', 'Carnê da prefeitura', 'R$ 1.800'],
+            ['Matrícula e material escolar', 'Escola e lista do ano', 'R$ 1.500'],
+            ['Licenciamento e taxas', 'Detran do estado', 'R$ 300'],
+            ['Total', '', 'R$ 6.000'],
+          ],
+          caption: 'Exemplo ilustrativo, sem contar a fatura do cartão de dezembro. Valores reais variam por estado, município e escola.',
+        },
+      },
+      {
+        heading: 'Desconto à vista ou parcelamento: a taxa escondida',
+        level: 'h2',
+        body: [
+          'Estados e prefeituras costumam oferecer duas opções: pagar tudo em janeiro com desconto ou dividir em parcelas sem desconto. Parece uma escolha de conforto, mas na verdade é uma decisão financeira. Abrir mão do desconto equivale a pegar um empréstimo do governo, e esse empréstimo tem uma taxa de juros implícita que pode ser calculada. Se essa taxa for maior do que o rendimento líquido do seu dinheiro aplicado, pagar à vista é melhor. Se for menor, vale parcelar e deixar o dinheiro rendendo.',
+          'O detalhe que muda tudo é o número de parcelas. O mesmo desconto de 3% significa uma taxa altíssima quando a alternativa são poucas parcelas e uma taxa modesta quando o parcelamento é longo, porque o "empréstimo" dura mais tempo.',
+        ],
+      },
+      {
+        heading: 'IPVA: o desconto quase sempre ganha',
+        level: 'h3',
+        body: [
+          'Voltando ao IPVA de R$ 2.400 com 3% de desconto à vista, você pagaria R$ 2.328 em janeiro. Se a alternativa fossem três parcelas mensais de R$ 800, a primeira delas também em janeiro, a taxa implícita do parcelamento seria de cerca de 3,1% ao mês. Em cinco parcelas de R$ 480, ainda seria em torno de 1,5% ao mês. Nenhuma aplicação conservadora rende isso: um CDB ou o Tesouro Selic a 100% do CDI, com o CDI perto de 1% ao mês, entrega algo como 0,75% a 0,8% ao mês depois do Imposto de Renda de 22,5% cobrado em resgates de até 180 dias.',
+          'Conclusão: se você tem o dinheiro, pague o IPVA à vista. Os percentuais de desconto e o número de parcelas mudam a cada ano e de estado para estado, por isso confira o calendário da Secretaria da Fazenda do seu estado assim que ele for publicado, normalmente em dezembro.',
+        ],
+      },
+      {
+        heading: 'IPTU em 10 parcelas: a conta fica apertada',
+        level: 'h3',
+        body: [
+          'Com o IPTU a história pode ser diferente. Um IPTU de R$ 1.800 com 3% de desconto sai por R$ 1.746 à vista, contra dez parcelas de R$ 180. Como o pagamento se espalha por quase o ano inteiro, a taxa implícita cai para cerca de 0,68% ao mês, ou aproximadamente 8,5% ao ano. Isso é próximo, e às vezes abaixo, do que o dinheiro rende líquido em uma aplicação de liquidez diária com a Selic em dois dígitos.',
+          'Na prática, parcelar o IPTU em dez vezes e manter o dinheiro aplicado empata ou ganha por pouco, desde que você realmente deixe o valor guardado e não o use para outra coisa. Se o desconto da sua cidade for maior que 3% ou o parcelamento for mais curto, a vantagem volta para o pagamento à vista. Refaça a conta com os números do seu carnê: o que decide é a taxa implícita comparada com o rendimento líquido que você consegue.',
+        ],
+      },
+      {
+        heading: 'Material escolar e matrícula: direitos que reduzem a conta',
+        level: 'h2',
+        body: [
+          'A Lei nº 12.886/2013 proíbe as escolas particulares de exigir na lista de material itens de uso coletivo, como papel higiênico, produtos de limpeza ou resmas de papel para a secretaria. Esses custos já devem estar embutidos na mensalidade. Vale conferir a lista item por item e questionar o que não for de uso individual do aluno. Pesquisar preços, reaproveitar material do ano anterior e comprar em grupo com outras famílias também reduzem bastante o valor final.',
+          'Já a Lei nº 9.870/1999 obriga a escola a divulgar o valor da anuidade com pelo menos 45 dias de antecedência do prazo final de matrícula. Isso dá tempo para comparar, negociar desconto por pagamento antecipado ou semestral e incluir o valor correto no planejamento, em vez de descobrir o reajuste só na hora de pagar.',
+        ],
+      },
+      {
+        heading: 'Use o 13º com estratégia e crie uma provisão mensal',
+        level: 'h2',
+        body: [
+          'Para quem tem carteira assinada, a segunda parcela do 13º, paga até 20 de dezembro, é a fonte mais natural para cobrir o pacote de janeiro. O ideal é separar esse valor assim que ele cair, em uma aplicação de liquidez diária, antes que as compras de fim de ano o consumam. Se o 13º não cobrir tudo, priorize o que tem maior taxa implícita, ou seja, pague à vista o IPVA e deixe para parcelar o IPTU.',
+          'Para os anos seguintes, a solução definitiva é a provisão mensal: divida o total anual dessas despesas por 12 e guarde esse valor todo mês, separado da reserva de emergência. No exemplo de R$ 6.000, são R$ 500 por mês. Aplicado em um investimento que rende cerca de 0,8% ao mês líquido, esse dinheiro ainda gera cerca de R$ 270 de juros ao longo de 12 meses, que ajudam a cobrir o reajuste do IPTU e da escola. Despesas previsíveis não devem sair da reserva de emergência, que existe para o que não dá para prever.',
+        ],
+      },
+      {
+        heading: 'O que evitar em janeiro',
+        level: 'h2',
+        body: [
+          'Pagar o IPVA no cartão de crédito parcelado por meio de empresas credenciadas pode parecer prático, mas essas operações costumam ter juros e taxas de serviço que tornam o imposto bem mais caro. O mesmo vale para usar o cheque especial ou deixar parte da fatura no rotativo para "fechar o mês": são as linhas de crédito mais caras do país, com juros que passam com folga de 100% ao ano. Se for inevitável financiar alguma despesa, compare o CET e prefira um empréstimo pessoal ou consignado com prazo curto.',
+          'Também tenha cuidado com o atraso. IPVA e IPTU em atraso geram multa e juros pela Selic, e o IPVA não pago impede o licenciamento do veículo. Se o dinheiro não fecha, é melhor escolher o parcelamento oficial desde o início do que pagar à vista um imposto e atrasar outro.',
+        ],
+      },
+      {
+        heading: 'Simule o seu janeiro antes que ele chegue',
+        level: 'h2',
+        body: [
+          'Coloque o pacote de janeiro dentro do seu orçamento na Calculadora de Orçamento Mensal para ver quanto precisa separar por mês, use a Calculadora de Poupança para projetar o rendimento da provisão até a data dos pagamentos e, se já existe saldo no cartão, a Calculadora de Cartão de Crédito mostra quanto custa cada mês de rotativo. Fazer essa conta em dezembro é o que separa um janeiro tranquilo de seis meses pagando juros.',
+        ],
+      },
+    ],
+    relatedCalculators: [
+      { label: 'Calculadora de Orçamento Mensal', href: '/pt-br/calculadoras/calculadora-de-orcamento-mensal' },
+      { label: 'Calculadora de Poupança', href: '/pt-br/calculadoras/calculadora-de-poupanca' },
+      { label: 'Calculadora de Cartão de Crédito', href: '/pt-br/calculadoras/calculadora-de-cartao-de-credito' },
+    ],
+  },
 ];
 
 export function getBlogPostBrBySlug(slug: string): BlogPostBr | undefined {
