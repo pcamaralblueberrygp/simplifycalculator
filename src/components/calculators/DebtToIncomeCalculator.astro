@@ -36,6 +36,17 @@
       <p><strong>Total Monthly Debt Payments:</strong> $${fmt(totalDebt)}</p>
       <p><strong>Debt-to-Income Ratio:</strong> <span style="color:${color}">${dti.toFixed(1)}%</span></p>
       <p><strong>Assessment:</strong> <span style="color:${color}">${assessment}</span></p>
+      <p><strong>How much debt is too much for your income:</strong></p>
+      <p>At 36% (the usual comfortable limit): up to $${fmt(income * 0.36)} a month in debt payments${totalDebt > income * 0.36 ? ` (you are $${fmt(totalDebt - income * 0.36)} over)` : ` (you have $${fmt(income * 0.36 - totalDebt)} of room)`}.</p>
+      <p>At 43% (the usual maximum for a qualified mortgage): up to $${fmt(income * 0.43)} a month.</p>
+      <div class="calc-steps">
+        <div class="calc-steps-title">Show the work</div>
+        <ol>
+          <li>Add the monthly debt payments: $${fmt(totalDebt)}</li>
+          <li>DTI = debt payments ÷ gross income × 100 = $${fmt(totalDebt)} ÷ $${fmt(income)} × 100 = ${dti.toFixed(1)}%</li>
+          <li>Limit at 36%: $${fmt(income)} × 0.36 = $${fmt(income * 0.36)}; at 43%: $${fmt(income)} × 0.43 = $${fmt(income * 0.43)}</li>
+        </ol>
+      </div>
       <p><small>Most conventional lenders prefer a DTI below 36%. FHA loans allow up to 43-50%.</small></p>
     `;
   });

@@ -1,50 +1,146 @@
 ---
-// Simple interest: I = P * r * t
+// Simple interest: I = P × r × t. Solves for any one of I, P, r or t and shows
+// the work with the user's own numbers.
 ---
 <form class="calc-form" id="calc-form">
   <div class="field">
+    <label for="solve">Solve for</label>
+    <select id="solve">
+      <option value="interest">Interest earned (I) and total</option>
+      <option value="rate">Annual interest rate (r)</option>
+      <option value="years">Time (t)</option>
+      <option value="principal">Principal (P)</option>
+    </select>
+  </div>
+  <div class="field" data-for="principal">
     <label for="principal">Principal ($)</label>
-    <input type="number" id="principal" min="0" step="0.01" value="10000" required />
+    <input type="number" id="principal" min="0" step="0.01" value="10000" />
   </div>
-  <div class="field">
+  <div class="field" data-for="rate">
     <label for="rate">Annual interest rate (%)</label>
-    <input type="number" id="rate" min="0" step="0.01" value="5" required />
+    <input type="number" id="rate" min="0" step="0.001" value="5" />
   </div>
-  <div class="field">
+  <div class="field" data-for="years">
     <label for="years">Time period (years)</label>
-    <input type="number" id="years" min="0" step="0.1" value="3" required />
+    <input type="number" id="years" min="0" step="0.01" value="3" />
+    <p class="hint">For months, divide by 12: 18 months = 1.5 years.</p>
   </div>
-  <button type="submit">Calculate interest</button>
+  <div class="field" data-for="interest" hidden>
+    <label for="interest">Interest earned ($)</label>
+    <input type="number" id="interest" min="0" step="0.01" value="625" />
+  </div>
+  <button type="submit">Calculate</button>
 </form>
 
 <div class="result-box" id="result-box">
-  <div class="headline" id="r-total"></div>
-  <div class="row"><span>Principal</span><span id="r-principal"></span></div>
-  <div class="row"><span>Interest earned</span><span id="r-interest"></span></div>
+  <div class="headline" id="r-headline"></div>
+  <div class="row"><span>Principal (P)</span><span id="r-principal"></span></div>
+  <div class="row"><span>Annual rate (r)</span><span id="r-rate"></span></div>
+  <div class="row"><span>Time (t)</span><span id="r-years"></span></div>
+  <div class="row"><span>Interest earned (I)</span><span id="r-interest"></span></div>
+  <div class="row"><span>Total (P + I)</span><span id="r-total"></span></div>
+  <div class="calc-steps">
+    <div class="calc-steps-title">Show the work</div>
+    <ol id="r-steps"></ol>
+  </div>
 </div>
 
 <script>
-  const fmt = (n: number) =>
+  const money = (n: number) =>
     new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(n);
+  const num = (n: number, max = 6) =>
+    new Intl.NumberFormat('en-US', { maximumFractionDigits: max }).format(n);
+  const pct = (r: number) => `${num(r * 100, 4)}%`;
+  const yrs = (t: number) => `${num(t, 4)} ${t === 1 ? 'year' : 'years'}`;
 
-  const form = document.getElementById('calc-form') as HTMLFormElement;
-  const resultBox = document.getElementById('result-box') as HTMLDivElement;
+  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  const form = $<HTMLFormElement>('calc-form');
+  const solve = $<HTMLSelectElement>('solve');
+  const resultBox = $<HTMLDivElement>('result-box');
 
-  form?.addEventListener('submit', (e) => {
+  // Hide the field being solved for; show the other three.
+  const syncFields = () => {
+    form.querySelectorAll<HTMLDivElement>('.field[data-for]').forEach((f) => {
+      f.hidden = f.dataset.for === solve.value;
+    });
+    resultBox.classList.remove('visible');
+  };
+  // All calculator scripts share one bundle: only run on this calculator's page.
+  if (solve && form) {
+  solve.addEventListener('change', syncFields);
+  syncFields();
+
+  const val = (id: string) => parseFloat($<HTMLInputElement>(id).value);
+
+  form.addEventListener('submit', (e) => {
     e.preventDefault();
-    const principal = parseFloat(
-      (document.getElementById('principal') as HTMLInputElement).value
-    );
-    const rate = parseFloat((document.getElementById('rate') as HTMLInputElement).value) / 100;
-    const years = parseFloat((document.getElementById('years') as HTMLInputElement).value);
+    const mode = solve.value;
+    let P = val('principal');
+    let r = val('rate') / 100;
+    let t = val('years');
+    let I = val('interest');
+    const steps: string[] = [];
+    let headline = '';
+    let error = '';
 
-    const interest = principal * rate * years;
-    const total = principal + interest;
+    if (mode === 'interest') {
+      if ([P, r, t].some((x) => !(x >= 0))) error = 'Enter the principal, rate and time.';
+      else {
+        I = P * r * t;
+        steps.push('Formula: <code>I = P × r × t</code>');
+        steps.push(`Write the rate as a decimal: <code>${pct(r)} ÷ 100 = ${num(r)}</code>`);
+        steps.push(`<code>I = ${money(P)} × ${num(r)} × ${num(t)} = ${money(I)}</code>`);
+        steps.push(`Total: <code>P + I = ${money(P)} + ${money(I)} = ${money(P + I)}</code>`);
+        headline = `${money(I)} interest · ${money(P + I)} total`;
+      }
+    } else if (mode === 'rate') {
+      if (!(P > 0) || !(t > 0) || !(I >= 0)) error = 'Enter a principal and time above zero, and the interest earned.';
+      else {
+        r = I / (P * t);
+        steps.push('Start from <code>I = P × r × t</code> and solve for r: <code>r = I ÷ (P × t)</code>');
+        steps.push(`<code>P × t = ${money(P)} × ${num(t)} = ${money(P * t)}</code>`);
+        steps.push(`<code>r = ${money(I)} ÷ ${money(P * t)} = ${num(r)}</code>`);
+        steps.push(`As a percent: <code>${num(r)} × 100 = ${pct(r)}</code> per year`);
+        headline = `${pct(r)} per year`;
+      }
+    } else if (mode === 'years') {
+      if (!(P > 0) || !(r > 0) || !(I >= 0)) error = 'Enter a principal and rate above zero, and the interest earned.';
+      else {
+        t = I / (P * r);
+        steps.push('Start from <code>I = P × r × t</code> and solve for t: <code>t = I ÷ (P × r)</code>');
+        steps.push(`Rate as a decimal: <code>${pct(r)} = ${num(r)}</code>, so <code>P × r = ${money(P)} × ${num(r)} = ${money(P * r)}</code> of interest per year`);
+        steps.push(`<code>t = ${money(I)} ÷ ${money(P * r)} = ${num(t, 4)}</code> years`);
+        if (Math.abs(t * 12 - Math.round(t * 12)) < 1e-9 && t % 1 !== 0) {
+          steps.push(`In months: <code>${num(t, 4)} × 12 = ${num(t * 12, 2)}</code> months`);
+        }
+        headline = yrs(t);
+      }
+    } else {
+      if (!(r > 0) || !(t > 0) || !(I >= 0)) error = 'Enter a rate and time above zero, and the interest earned.';
+      else {
+        P = I / (r * t);
+        steps.push('Start from <code>I = P × r × t</code> and solve for P: <code>P = I ÷ (r × t)</code>');
+        steps.push(`Rate as a decimal: <code>${pct(r)} = ${num(r)}</code>, so <code>r × t = ${num(r)} × ${num(t)} = ${num(r * t)}</code>`);
+        steps.push(`<code>P = ${money(I)} ÷ ${num(r * t)} = ${money(P)}</code>`);
+        headline = `${money(P)} principal`;
+      }
+    }
 
-    (document.getElementById('r-total') as HTMLDivElement).textContent =
-      fmt(total) + ' total';
-    (document.getElementById('r-principal') as HTMLSpanElement).textContent = fmt(principal);
-    (document.getElementById('r-interest') as HTMLSpanElement).textContent = fmt(interest);
+    const list = $<HTMLOListElement>('r-steps');
+    if (error) {
+      $<HTMLDivElement>('r-headline').textContent = error;
+      ['r-principal', 'r-rate', 'r-years', 'r-interest', 'r-total'].forEach((id) => ($(id).textContent = '—'));
+      list.innerHTML = '';
+    } else {
+      $<HTMLDivElement>('r-headline').textContent = headline;
+      $('r-principal').textContent = money(P);
+      $('r-rate').textContent = pct(r);
+      $('r-years').textContent = yrs(t);
+      $('r-interest').textContent = money(I);
+      $('r-total').textContent = money(P + I);
+      list.innerHTML = steps.map((s) => `<li>${s}</li>`).join('');
+    }
     resultBox.classList.add('visible');
   });
+  }
 </script>

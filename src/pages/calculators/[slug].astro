@@ -29,7 +29,7 @@ const faqJsonLd = {
 ---
 
 <BaseLayout
-  title={calc.title}
+  title={calc.seoTitle ?? calc.title}
   description={calc.metaDescription}
   path={`/calculators/${calc.slug}`}
 >

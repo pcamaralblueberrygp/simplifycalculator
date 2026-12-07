@@ -51,6 +51,8 @@ export interface FormulaSource {
 export interface Calculator {
   slug: string;
   title: string;
+  /** Optional longer <title> for search results; the H1 keeps `title`. */
+  seoTitle?: string;
   shortTitle: string;
   category: string;
   metaDescription: string;
@@ -182,10 +184,11 @@ export const CALCULATORS: Calculator[] = [
   {
     slug: 'simple-interest-calculator',
     title: 'Simple Interest Calculator',
+    seoTitle: 'Simple Interest Calculator: Solve for Interest, Rate, Time or Principal',
     shortTitle: 'Simple Interest',
     category: 'Investing',
     metaDescription:
-      'Calculate simple interest earned or owed on a principal amount over a fixed time period.',
+      'Free simple interest calculator that solves I = P × r × t for interest, rate, time or principal, and shows the work step by step with your numbers.',
     intro:
       'Calculate interest that accrues on a fixed principal at a constant rate, without compounding — common for short-term loans, certain bonds, and basic interest problems.',
     formulaExplanation:
@@ -253,10 +256,11 @@ export const CALCULATORS: Calculator[] = [
   {
     slug: 'savings-goal-calculator',
     title: 'Savings Goal Calculator',
+    seoTitle: 'Savings Goal Calculator: How Much to Save Each Month (With Steps)',
     shortTitle: 'Savings Goal',
     category: 'Savings',
     metaDescription:
-      'Find out how much you need to save each month to reach a specific savings goal by a target date.',
+      'Find out how much you need to save each month to reach a savings goal by a target date, in months or years, with or without interest. Shows the work step by step.',
     intro:
       'Find the monthly contribution required to reach a specific savings target by a future date, based on your current savings and an expected annual return.',
     formulaExplanation:
@@ -430,10 +434,11 @@ export const CALCULATORS: Calculator[] = [
   {
     slug: 'budget-calculator',
     title: 'Monthly Budget Calculator',
+    seoTitle: 'Monthly Budget Calculator: Dollars, Percents or Fractions of Income',
     shortTitle: 'Monthly Budget',
     category: 'Budgeting',
     metaDescription:
-      'Plan your monthly budget by entering your income and expenses. See exactly how much you have left over — or where you are overspending.',
+      'Plan your monthly budget with expenses in dollars, percents (30%) or fractions of income (3/5). See exactly how much is left over, with the work shown step by step.',
     intro:
       'A monthly budget calculator helps you allocate your take-home income across fixed expenses (rent, loan payments), variable spending (groceries, utilities), and savings goals. Seeing the numbers in one place makes it easier to spot where money is leaking and make intentional trade-offs.',
     formulaExplanation:
@@ -611,6 +616,7 @@ export const CALCULATORS: Calculator[] = [
   {
     slug: 'savings-interest-calculator',
     title: 'Savings Account Interest Calculator',
+    seoTitle: 'Savings Account Interest Calculator: How to Calculate Interest on Savings',
     shortTitle: 'Savings Interest',
     category: 'Savings',
     metaDescription:
@@ -858,14 +864,16 @@ export const CALCULATORS: Calculator[] = [
   {
     slug: 'debt-to-income-ratio-calculator',
     title: 'Debt-to-Income Ratio Calculator',
+    seoTitle: 'Debt-to-Income Ratio Calculator: How Much Debt Is Too Much?',
     shortTitle: 'DTI Ratio',
     category: 'Personal Finance',
-    metaDescription: 'Calculate your debt-to-income (DTI) ratio to see if you qualify for a mortgage or loan. Understand what lenders look for and how to improve your DTI.',
+    metaDescription: 'How much debt is too much? Calculate your debt-to-income (DTI) ratio and see the most you can pay in debt each month at the 36% and 43% limits lenders use.',
     intro: 'Your debt-to-income (DTI) ratio is the percentage of your gross monthly income that goes toward debt payments. It is the single most important number lenders look at when deciding whether to approve a mortgage, auto loan, or personal loan — and at what interest rate.',
     formulaExplanation: 'DTI (%) = Total Monthly Debt Payments / Gross Monthly Income × 100. Lenders use two versions: the front-end ratio (housing costs only ÷ income) and the back-end ratio (all debt payments ÷ income). The back-end ratio is what most lenders emphasize. Conventional mortgages typically require a back-end DTI below 36-43%; FHA loans can allow up to 50%.',
     formulaSource: { label: 'CFPB: Debt-to-income ratio', url: 'https://www.consumerfinance.gov/ask-cfpb/what-is-a-debt-to-income-ratio-en-1791/' },
     example: 'Example: $1,500 mortgage + $400 car + $300 student loan + $100 credit card minimums = $2,300 monthly debt on a $6,000 gross income = 38.3% DTI. This falls in the "acceptable" range but a lender may want it closer to 36%.',
     faqs: [
+      { q: 'How much debt is too much?', a: 'Lenders measure it with your debt-to-income ratio. Up to 36% of your gross monthly income going to debt payments is generally considered healthy, 43% is the usual maximum for a qualified mortgage, and above 50% most lenders will decline new credit. On a $6,000 gross monthly income, that means up to $2,160 a month in debt payments is comfortable and $2,580 is the ceiling for most mortgages.' },
       { q: 'Does DTI affect my credit score?', a: 'Not directly — credit bureaus do not track your income, so DTI is not part of your credit score calculation. However, lenders pull both your credit report and calculate your DTI independently during the underwriting process.' },
       { q: 'How can I improve my DTI quickly?', a: 'The two levers are: (1) reduce debt — pay down balances and close installment loans, with the biggest DTI impact coming from eliminating a payment entirely rather than reducing it; and (2) increase income — a raise, second job, or freelance income lowers the ratio immediately.' },
     ],

@@ -1,5 +1,6 @@
 ---
-// Required monthly contribution to hit a savings goal by a target date.
+// Required monthly contribution to hit a savings goal by a target date, with
+// the work shown step by step.
 ---
 <form class="calc-form" id="calc-form">
   <div class="field">
@@ -13,10 +14,17 @@
   <div class="field">
     <label for="rate">Expected annual return (%)</label>
     <input type="number" id="rate" min="0" step="0.01" value="4" required />
+    <p class="hint">Use 0 for a plain savings plan with no interest.</p>
   </div>
   <div class="field">
-    <label for="months">Time until goal (months)</label>
-    <input type="number" id="months" min="1" step="1" value="60" required />
+    <label for="time">Time until goal</label>
+    <div style="display: flex; gap: 8px">
+      <input type="number" id="time" min="1" step="1" value="60" required style="flex: 2" />
+      <select id="unit" aria-label="Time unit" style="flex: 1">
+        <option value="months">months</option>
+        <option value="years">years</option>
+      </select>
+    </div>
   </div>
   <button type="submit">Calculate required savings</button>
 </form>
@@ -25,40 +33,71 @@
   <div class="headline" id="r-monthly"></div>
   <div class="row"><span>Total you'll contribute</span><span id="r-contributed"></span></div>
   <div class="row"><span>Growth from interest</span><span id="r-growth"></span></div>
+  <div class="calc-steps">
+    <div class="calc-steps-title">Show the work</div>
+    <ol id="r-steps"></ol>
+  </div>
 </div>
 
 <script>
-  const fmt = (n: number) =>
+  const money = (n: number) =>
     new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(n);
+  const num = (n: number, max = 6) =>
+    new Intl.NumberFormat('en-US', { maximumFractionDigits: max }).format(n);
 
-  const form = document.getElementById('calc-form') as HTMLFormElement;
-  const resultBox = document.getElementById('result-box') as HTMLDivElement;
+  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  const form = $<HTMLFormElement>('calc-form');
+  const resultBox = $<HTMLDivElement>('result-box');
 
-  form?.addEventListener('submit', (e) => {
+  // All calculator scripts share one bundle: only run on this calculator's page.
+  if ($('unit')) form?.addEventListener('submit', (e) => {
     e.preventDefault();
-    const goal = parseFloat((document.getElementById('goal') as HTMLInputElement).value);
-    const current = parseFloat(
-      (document.getElementById('current') as HTMLInputElement).value || '0'
-    );
-    const annualRate = parseFloat((document.getElementById('rate') as HTMLInputElement).value);
-    const months = parseInt((document.getElementById('months') as HTMLInputElement).value, 10);
+    const goal = parseFloat($<HTMLInputElement>('goal').value);
+    const current = parseFloat($<HTMLInputElement>('current').value || '0');
+    const annualRate = parseFloat($<HTMLInputElement>('rate').value || '0');
+    const time = parseFloat($<HTMLInputElement>('time').value);
+    const inYears = $<HTMLSelectElement>('unit').value === 'years';
+    const months = Math.round(inYears ? time * 12 : time);
+    const steps: string[] = [];
+
+    if (!(goal > 0) || !(months >= 1)) {
+      $('r-monthly').textContent = 'Enter a goal and a time of at least one month.';
+      $('r-contributed').textContent = '—';
+      $('r-growth').textContent = '—';
+      $('r-steps').innerHTML = '';
+      resultBox.classList.add('visible');
+      return;
+    }
+
+    if (inYears) steps.push(`Convert the time to months: <code>${num(time)} years × 12 = ${months} months</code>`);
 
     const r = annualRate / 100 / 12;
     let pmt: number;
     if (r === 0) {
       pmt = (goal - current) / months;
+      steps.push('With no interest: <code>monthly deposit = (goal − current savings) ÷ months</code>');
+      steps.push(`<code>(${money(goal)} − ${money(current)}) ÷ ${months} = ${money(goal - current)} ÷ ${months} = ${money(Math.max(pmt, 0))}</code>`);
     } else {
-      const futureValueOfCurrent = current * Math.pow(1 + r, months);
-      pmt = ((goal - futureValueOfCurrent) * r) / (Math.pow(1 + r, months) - 1);
+      const growth = Math.pow(1 + r, months);
+      const fvCurrent = current * growth;
+      pmt = ((goal - fvCurrent) * r) / (growth - 1);
+      steps.push(`Monthly rate: <code>r = ${num(annualRate)}% ÷ 12 = ${num(r)}</code>`);
+      steps.push(`Growth factor: <code>(1 + r)^n = (1 + ${num(r)})^${months} = ${num(growth)}</code>`);
+      if (current > 0) {
+        steps.push(`What your current savings grow to: <code>${money(current)} × ${num(growth)} = ${money(fvCurrent)}</code>`);
+      }
+      steps.push(`Monthly deposit: <code>PMT = (goal − ${current > 0 ? 'grown savings' : '0'}) × r ÷ ((1 + r)^n − 1)</code>`);
+      steps.push(`<code>(${money(goal)} − ${money(fvCurrent)}) × ${num(r)} ÷ (${num(growth)} − 1) = ${money(Math.max(pmt, 0))}</code>`);
     }
     pmt = Math.max(pmt, 0);
     const contributed = current + pmt * months;
-    const growth = goal - contributed;
+    const growthAmount = goal - contributed;
+    steps.push(`Any monthly deposit of at least ${money(pmt)} reaches ${money(goal)} in ${months} months.`);
 
-    (document.getElementById('r-monthly') as HTMLDivElement).textContent =
-      fmt(pmt) + ' / month needed';
-    (document.getElementById('r-contributed') as HTMLSpanElement).textContent = fmt(contributed);
-    (document.getElementById('r-growth') as HTMLSpanElement).textContent = fmt(growth);
+    $('r-monthly').textContent = money(pmt) + ' / month needed';
+    $('r-contributed').textContent = money(contributed);
+    $('r-growth').textContent = money(Math.max(growthAmount, 0));
+    $('r-steps').innerHTML = steps.map((s) => `<li>${s}</li>`).join('');
     resultBox.classList.add('visible');
   });
 </script>

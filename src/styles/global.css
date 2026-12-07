@@ -828,3 +828,19 @@ table.schedule td:first-child { text-align: left; }
   .site-nav .nav-links { display: none; }
   .calc-grid { grid-template-columns: 1fr 1fr; }
 }
+
+/* "Show the work": step-by-step solution under a calculator result. */
+.calc-steps { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border-result); }
+.calc-steps-title {
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-weight: 600;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-faint);
+  margin-bottom: 6px;
+}
+.calc-steps ol { margin: 0; padding-left: 20px; }
+.calc-steps li { font-size: 14.5px; color: var(--text-body); margin-bottom: 5px; line-height: 1.5; }
+.calc-steps li code { font-family: 'Space Mono', monospace; font-size: 13px; background: none; color: var(--ink); }
+.calc-form .field[hidden] { display: none; }

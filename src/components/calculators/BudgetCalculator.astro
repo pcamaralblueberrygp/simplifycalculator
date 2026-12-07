@@ -1,41 +1,106 @@
 ---
+// Monthly budget. Each expense accepts dollars (1400), a percent of income
+// (30%) or a fraction of income (3/5), and the result shows the work.
+const expenses = [
+  ['housing', 'Housing (rent/mortgage)', '1400'],
+  ['transport', 'Transportation', '450'],
+  ['food', 'Groceries & Dining', '600'],
+  ['utilities', 'Utilities', '200'],
+  ['insurance', 'Insurance', '150'],
+  ['entertainment', 'Entertainment & Subscriptions', '150'],
+  ['savings', 'Savings & Investments', '300'],
+  ['other', 'Other', '0'],
+];
 ---
 <div class="calc-widget">
   <form id="budget-form" novalidate>
     <fieldset>
       <legend>Monthly Income</legend>
-      <label>Take-Home Income ($) <input type="number" id="income" min="0" step="1" value="5000" /></label>
+      <label>Take-Home Income ($) <input type="text" inputmode="decimal" id="income" value="5000" /></label>
     </fieldset>
     <fieldset>
       <legend>Monthly Expenses</legend>
-      <label>Housing (rent/mortgage) ($) <input type="number" id="housing" min="0" step="1" value="1400" /></label>
-      <label>Transportation ($) <input type="number" id="transport" min="0" step="1" value="450" /></label>
-      <label>Groceries &amp; Dining ($) <input type="number" id="food" min="0" step="1" value="600" /></label>
-      <label>Utilities ($) <input type="number" id="utilities" min="0" step="1" value="200" /></label>
-      <label>Insurance ($) <input type="number" id="insurance" min="0" step="1" value="150" /></label>
-      <label>Entertainment &amp; Subscriptions ($) <input type="number" id="entertainment" min="0" step="1" value="150" /></label>
-      <label>Savings &amp; Investments ($) <input type="number" id="savings" min="0" step="1" value="300" /></label>
-      <label>Other ($) <input type="number" id="other" min="0" step="1" value="0" /></label>
+      <p class="budget-hint">Enter dollars (1400), a percent of income (30%) or a fraction of income (3/5).</p>
+      {expenses.map(([id, label, value]) => (
+        <label>{label} <input type="text" inputmode="decimal" id={id} data-label={label} value={value} /></label>
+      ))}
     </fieldset>
     <button type="submit">Calculate</button>
   </form>
   <div id="budget-result" class="result-box" hidden></div>
 </div>
 
+<style>
+  .budget-hint { font-size: 13px; color: var(--text-muted); margin: 0 0 4px; }
+</style>
+
 <script>
+  const money = (n: number) =>
+    '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+  /** Parses "1,400", "$1400", "30%" or "3/5" (the last two as a share of income). */
+  function parseAmount(raw: string, income: number): { value: number; note: string | null; bad: boolean } {
+    const s = raw.trim().replace(/[$,\s]/g, '');
+    if (!s) return { value: 0, note: null, bad: false };
+    let m = s.match(/^(\d+(?:\.\d+)?)%$/);
+    if (m) {
+      const p = parseFloat(m[1]);
+      const v = (income * p) / 100;
+      return { value: v, note: `${p}% of ${money(income)} = ${money(income)} × ${p / 100} = ${money(v)}`, bad: false };
+    }
+    m = s.match(/^(\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)$/);
+    if (m && parseFloat(m[2]) > 0) {
+      const a = parseFloat(m[1]);
+      const b = parseFloat(m[2]);
+      const v = (income * a) / b;
+      return { value: v, note: `${a}/${b} of ${money(income)} = ${money(income)} × ${a} ÷ ${b} = ${money(v)}`, bad: false };
+    }
+    const v = parseFloat(s);
+    return Number.isFinite(v) && v >= 0 ? { value: v, note: null, bad: false } : { value: 0, note: null, bad: true };
+  }
+
   document.getElementById('budget-form')?.addEventListener('submit', (e) => {
     e.preventDefault();
-    const get = (id: string) => parseFloat((document.getElementById(id) as HTMLInputElement).value) || 0;
-    const income = get('income');
-    const expenses = ['housing','transport','food','utilities','insurance','entertainment','savings','other'].reduce((s, id) => s + get(id), 0);
-    const surplus = income - expenses;
-    const pct = income > 0 ? ((surplus / income) * 100).toFixed(1) : '0.0';
     const box = document.getElementById('budget-result')!;
     box.hidden = false;
+    const income = parseAmount((document.getElementById('income') as HTMLInputElement).value, 0).value;
+    if (!(income > 0)) {
+      box.innerHTML = '<p style="color:red">Enter your monthly take-home income in dollars.</p>';
+      return;
+    }
+
+    const items = [...document.querySelectorAll<HTMLInputElement>('#budget-form input[data-label]')].map((input) => ({
+      label: input.dataset.label!,
+      ...parseAmount(input.value, income),
+    }));
+    const bad = items.filter((i) => i.bad).map((i) => i.label);
+    if (bad.length) {
+      box.innerHTML = `<p style="color:red">Check these fields: ${bad.join(', ')}. Use a number, a percent like 30% or a fraction like 3/5.</p>`;
+      return;
+    }
+
+    const used = items.filter((i) => i.value > 0);
+    const expenses = used.reduce((s, i) => s + i.value, 0);
+    const surplus = income - expenses;
+    const pct = ((surplus / income) * 100).toFixed(1);
+
+    const steps: string[] = [];
+    used.filter((i) => i.note).forEach((i) => steps.push(`${i.label}: ${i.note}`));
+    steps.push(
+      used.length
+        ? `Total expenses: ${used.map((i) => money(i.value)).join(' + ')} = ${money(expenses)}`
+        : 'Total expenses: $0.00',
+    );
+    steps.push(`Left over: ${money(income)} − ${money(expenses)} = ${surplus < 0 ? '−' : ''}${money(Math.abs(surplus))}`);
+
     box.innerHTML = `
-      <p><strong>Total Expenses:</strong> $${expenses.toLocaleString('en-US', {minimumFractionDigits:2,maximumFractionDigits:2})}</p>
-      <p><strong>Monthly ${surplus >= 0 ? 'Surplus' : 'Shortfall'}:</strong> <span style="color:${surplus >= 0 ? 'green' : 'red'}">$${Math.abs(surplus).toLocaleString('en-US', {minimumFractionDigits:2,maximumFractionDigits:2})}</span></p>
+      <p><strong>Total Expenses:</strong> ${money(expenses)}</p>
+      <p><strong>Monthly ${surplus >= 0 ? 'Surplus (left for other expenses)' : 'Shortfall'}:</strong> <span style="color:${surplus >= 0 ? 'green' : 'red'}">${money(Math.abs(surplus))}</span></p>
       <p><strong>Savings Rate:</strong> ${pct}% of income${surplus < 0 ? ' (spending more than you earn)' : ''}</p>
+      <div class="calc-steps">
+        <div class="calc-steps-title">Show the work</div>
+        <ol>${steps.map((s) => `<li>${s.replace(/&/g, '&amp;')}</li>`).join('')}</ol>
+      </div>
     `;
   });
 </script>
