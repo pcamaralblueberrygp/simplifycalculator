@@ -1361,6 +1361,321 @@ export const BLOG_POSTS: BlogPost[] = [
       { label: 'Inflation Calculator', href: '/calculators/inflation-calculator' },
     ],
   },
+  {
+    slug: 'simple-interest-word-problems-find-rate-time-principal',
+    title: 'Simple Interest Word Problems: How to Find the Interest, Rate, Time or Principal',
+    metaDescription:
+      'Every simple interest word problem uses I = P × r × t. Learn how to rearrange it to find the interest, rate, time or principal, with worked examples and the common traps.',
+    publishDate: '2026-12-07',
+    category: 'Interest',
+    image: {
+      src: '/blog/simple-interest-word-problems-find-rate-time-principal.svg',
+      alt: 'The simple interest formula I = P × r × t rearranged four ways to solve for interest, rate, time or principal',
+    },
+    intro:
+      "Simple interest word problems look different on the surface, a bond, a savings account, a loan from a relative, but almost all of them are the same equation with one piece missing. Once you can spot which of the four values the question is asking for, the rest is one line of algebra. This guide walks through each case with its own worked example, then covers the traps that cause most wrong answers.",
+    sections: [
+      {
+        heading: 'The one formula behind every problem',
+        level: 'h2',
+        body: [
+          "Simple interest is I = P × r × t. I is the interest earned or owed in dollars. P is the principal, the amount invested or borrowed. r is the annual interest rate written as a decimal, so 5% becomes 0.05. t is the time in years.",
+          "A word problem gives you three of these and asks for the fourth. Start every problem by writing down the four letters and filling in what you know. Whatever is left blank is what you solve for, and the four rearrangements below cover every case.",
+        ],
+      },
+      {
+        heading: 'Finding the interest: I = P × r × t',
+        level: 'h2',
+        body: [
+          "Example: you deposit $8,000 in an account paying 4.5% simple interest for 3 years. How much interest do you earn, and what is the total?",
+          "Write the rate as a decimal, 0.045, and multiply: I = $8,000 × 0.045 × 3 = $1,080. The total at the end is principal plus interest, $8,000 + $1,080 = $9,080. If the question asks for the amount or balance rather than the interest, it wants the $9,080.",
+        ],
+      },
+      {
+        heading: 'Finding the rate: r = I ÷ (P × t)',
+        level: 'h2',
+        body: [
+          "Example: a $3,200 loan to a family member is repaid after 2 years with $288 of interest. What annual rate was charged?",
+          "First multiply principal by time: $3,200 × 2 = $6,400. Then divide the interest by that: r = $288 ÷ $6,400 = 0.045. Multiply by 100 to turn the decimal into a percent: 4.5% per year. Forgetting that last step is the most common error in rate problems; an answer of 0.045% would mean you earned less than three dollars.",
+        ],
+      },
+      {
+        heading: 'Finding the time: t = I ÷ (P × r)',
+        level: 'h2',
+        body: [
+          "Example: you invest $4,000 at 3% simple interest. How long until you have earned $480?",
+          "P × r is the interest earned in one year: $4,000 × 0.03 = $120. Divide the target interest by that: t = $480 ÷ $120 = 4 years. Thinking of P × r as 'interest per year' makes time problems almost mental math.",
+          "When the answer is not a whole number, convert the fraction of a year to months. Example: $1,500 at 6% earns $90 a year, so $45 of interest takes $45 ÷ $90 = 0.5 years, which is 0.5 × 12 = 6 months.",
+        ],
+      },
+      {
+        heading: 'Finding the principal: P = I ÷ (r × t)',
+        level: 'h2',
+        body: [
+          "Example: how much would you need to invest at 5% simple interest to earn $900 in 3 years?",
+          "Multiply rate by time first: 0.05 × 3 = 0.15. That means each dollar invested earns 15 cents over the whole period. Divide the interest you want by that: P = $900 ÷ 0.15 = $6,000. Check it by plugging back in: $6,000 × 0.05 × 3 = $900.",
+        ],
+      },
+      {
+        heading: 'When the problem gives the total, not the interest',
+        level: 'h3',
+        body: [
+          "Some problems give the final balance instead of the interest: 'an account grew to $5,750 after 3 years at 5% simple interest; what was the original deposit?' Here the total is A = P × (1 + r × t), so P = A ÷ (1 + r × t).",
+          "Work it out: 1 + 0.05 × 3 = 1.15, and $5,750 ÷ 1.15 = $5,000. The interest was the difference, $750. If you plug $5,750 straight into P = I ÷ (r × t), you get $38,333, which is clearly wrong, so always ask whether a dollar figure in the question is the interest or the total.",
+        ],
+      },
+      {
+        heading: 'The traps that cause most wrong answers',
+        level: 'h2',
+        body: [
+          "Time not in years. The formula uses years because the rate is annual. Convert months by dividing by 12, so 18 months is 1.5 years and 9 months is 0.75 years. For days, divide by 365; some banks and textbooks use 360, so follow whatever the problem states.",
+          "Percent not converted. 6% is 0.06 in the formula, not 6. When solving for the rate, convert the decimal back to a percent at the end.",
+          "Mixing up simple and compound interest. Simple interest is only ever calculated on the original principal, so the interest is the same every year. If a problem mentions interest compounding monthly or annually, or interest earning interest, it is a compound interest problem and I = P × r × t will undercount it.",
+        ],
+      },
+      {
+        heading: 'Check your answer with the calculator',
+        level: 'h2',
+        body: [
+          "The [Simple Interest Calculator](/calculators/simple-interest-calculator/) can solve for any of the four values. Pick what you are solving for, enter the other three, and it shows each step of the work with your own numbers, so you can compare it line by line with your solution. For problems where interest compounds, use the [Compound Interest Calculator](/calculators/compound-interest-calculator/) instead.",
+        ],
+      },
+    ],
+    relatedCalculators: [
+      { label: 'Simple Interest Calculator', href: '/calculators/simple-interest-calculator' },
+      { label: 'Compound Interest Calculator', href: '/calculators/compound-interest-calculator' },
+      { label: 'Savings Account Interest Calculator', href: '/calculators/savings-interest-calculator' },
+    ],
+  },
+  {
+    slug: 'budget-word-problems-fractions-percents-of-income',
+    title: 'Budget Word Problems: How to Work With Fractions and Percents of Income',
+    metaDescription:
+      'How to solve budget word problems where expenses are fractions (3/5) or percents (30%) of income: how much is left, the fraction-of-the-remainder trap, and working backwards.',
+    publishDate: '2026-12-07',
+    category: 'Budgeting',
+    image: {
+      src: '/blog/budget-word-problems-fractions-percents-of-income.svg',
+      alt: 'A monthly income split into fractions and percents for rent, groceries and savings, with the amount left over',
+    },
+    intro:
+      "Budget problems mix three kinds of numbers: plain dollar amounts, fractions of income like 2/5, and percents like 30%. The arithmetic is not hard, but the wording hides small traps, especially 'of the remainder', that turn a correct method into a wrong answer. Here is a dependable way to solve them, with a worked example for each type.",
+    sections: [
+      {
+        heading: 'Step one: turn every expense into dollars',
+        level: 'h2',
+        body: [
+          "Before adding anything, convert each expense to dollars. A fraction of income is income × fraction: 2/5 of $4,500 is $4,500 × 2 ÷ 5 = $1,800. A percent of income is income × percent ÷ 100: 30% of $3,600 is $1,080. Dollar amounts stay as they are.",
+          "Then add the expenses and subtract the total from income. Converting first means you never have to add a fraction to a percent to a dollar amount, which is where mixed problems usually go wrong.",
+        ],
+      },
+      {
+        heading: 'Fractions of income',
+        level: 'h2',
+        body: [
+          "Example: Marcus takes home $4,500 a month. He budgets 2/5 of his income for rent and 1/6 for groceries. How much is left for everything else?",
+          "Rent is 2/5 × $4,500 = $1,800. Groceries are 1/6 × $4,500 = $750. Together that is $2,550, so $4,500 − $2,550 = $1,950 is left.",
+          "You can also add the fractions first. With a common denominator of 30, 2/5 is 12/30 and 1/6 is 5/30, so 17/30 of income is spent and 13/30 is left. 13/30 × $4,500 = $1,950, the same answer. This route is faster when a problem asks what fraction of income is left rather than how many dollars.",
+        ],
+      },
+      {
+        heading: 'Percents of income',
+        level: 'h2',
+        body: [
+          "Example: Priya's take-home pay is $3,600. She sets aside 30% for housing, 15% for transportation and 10% for savings. How much does she have for other expenses?",
+          "Housing is $1,080, transportation is $540 and savings is $360, a total of $1,980. That leaves $1,620. As a check, the three percents add up to 55%, so 45% is left, and 45% of $3,600 is $1,620.",
+          "Notice that savings counts as an expense in a budget problem. Money set aside is not available for other spending, even though you still own it.",
+        ],
+      },
+      {
+        heading: "The trap: 'of the remainder'",
+        level: 'h2',
+        body: [
+          "Compare these two sentences. 'Dana spends 1/4 of her $4,200 income on rent and 1/3 of her income on food.' And: 'Dana spends 1/4 of her $4,200 income on rent and 1/3 of the remainder on food.' They look almost identical, but the answers differ by $350.",
+          "In the first, food is 1/3 × $4,200 = $1,400, so rent of $1,050 plus food leaves $1,750. In the second, you first take out rent: $4,200 − $1,050 = $3,150 remains. Food is 1/3 of that, $1,050, and $3,150 − $1,050 = $2,100 is left. Whenever you see 'remainder', 'what is left' or 'the rest', the fraction applies to the smaller amount, not to the full income.",
+        ],
+      },
+      {
+        heading: 'Mixed dollars, fractions and percents',
+        level: 'h3',
+        body: [
+          "Example: Leo earns $2,800 a month. Rent is $950, groceries are 1/5 of his income and utilities are 12%. How much is left?",
+          "Convert each one: rent $950, groceries $2,800 ÷ 5 = $560, utilities 12% of $2,800 = $336. The total is $1,846, leaving $954. Converting everything to dollars first is what keeps this kind of problem simple.",
+        ],
+      },
+      {
+        heading: 'Working backwards to find income',
+        level: 'h2',
+        body: [
+          "Some problems give an expense and its share, and ask for the income. 'Rent is $1,200, which is 30% of Ana's monthly income. What is her income?' Divide the dollars by the share: $1,200 ÷ 0.30 = $4,000.",
+          "The same works with fractions. If groceries of $600 are 1/6 of income, income is $600 ÷ (1/6) = $600 × 6 = $3,600. Check by multiplying back: 1/6 of $3,600 is $600.",
+        ],
+      },
+      {
+        heading: 'From word problem to your own budget',
+        level: 'h2',
+        body: [
+          "Real budgets use the same math. The 50/30/20 guideline splits take-home pay into 50% needs, 30% wants and 20% savings; on $5,000 a month that is $2,500, $1,500 and $1,000. A common housing guideline is to keep rent near 30% of income, which is exactly the working-backwards calculation above: on $4,000 a month, that is $1,200.",
+          "The [Monthly Budget Calculator](/calculators/budget-calculator/) accepts all three formats in each field. Type 1400, 30% or 3/5 and it converts each to dollars, adds them up and shows the work step by step, so you can use it to check a homework answer or to plan your own month.",
+        ],
+      },
+    ],
+    relatedCalculators: [
+      { label: 'Monthly Budget Calculator', href: '/calculators/budget-calculator' },
+      { label: 'Paycheck Calculator', href: '/calculators/paycheck-calculator' },
+      { label: 'Savings Goal Calculator', href: '/calculators/savings-goal-calculator' },
+    ],
+  },
+  {
+    slug: 'how-much-to-save-each-month-for-a-goal',
+    title: 'How Much Should You Save Each Month to Reach a Goal? The Formula, With Examples',
+    metaDescription:
+      'Divide the gap by the months left, or use the savings formula when your money earns interest. Worked examples for goals with and without interest and existing savings.',
+    publishDate: '2026-12-07',
+    category: 'Saving',
+    image: {
+      src: '/blog/how-much-to-save-each-month-for-a-goal.svg',
+      alt: 'A savings goal of $20,000 in 3 years broken into a required monthly deposit of about $524 at 4% interest',
+    },
+    intro:
+      "Whether it is a down payment, a car or a trip, every savings goal comes down to one number: how much to put away each month. Without interest, that is a single division. With interest, there is a standard formula that lowers the monthly amount because your deposits earn money while they wait. Here are both methods, with worked examples you can adapt to your own goal.",
+    sections: [
+      {
+        heading: 'Without interest: divide the gap by the months',
+        level: 'h2',
+        body: [
+          "Monthly savings = (goal − what you already have) ÷ months until the deadline.",
+          "Example: you want $9,000 for a used car in 18 months and have saved nothing yet. $9,000 ÷ 18 = $500 a month. If you already have $1,800 set aside, the gap is $7,200, and $7,200 ÷ 18 = $400 a month.",
+          "If the deadline is given in years, convert to months first. $12,000 in 2 years is $12,000 ÷ 24 = $500 a month. Dividing by 2 instead of 24 is the most common mistake in these problems.",
+        ],
+      },
+      {
+        heading: 'With interest: the savings formula',
+        level: 'h2',
+        body: [
+          "When your savings earn interest, you need a little less each month, because earlier deposits grow. The monthly deposit is PMT = (G − S × (1 + r)^n) × r ÷ ((1 + r)^n − 1), where G is the goal, S is what you have now, r is the monthly rate (annual rate ÷ 12, as a decimal) and n is the number of months.",
+          "It looks heavy, but it is three steps: find the monthly rate, find the growth factor (1 + r)^n, then plug in.",
+        ],
+      },
+      {
+        heading: 'Worked example: $20,000 in 3 years at 4%',
+        level: 'h3',
+        body: [
+          "Monthly rate: 4% ÷ 12 = 0.04 ÷ 12 ≈ 0.003333. Number of months: 36. Growth factor: (1.003333)^36 ≈ 1.1273.",
+          "With nothing saved yet: PMT = $20,000 × 0.003333 ÷ (1.1273 − 1) ≈ $523.81 a month. Compare that with $20,000 ÷ 36 = $555.56 without interest. Over 36 months you deposit about $18,857 and interest supplies the other $1,143.",
+          "With $5,000 already saved: that $5,000 grows to $5,000 × 1.1273 ≈ $5,636 by the deadline, so the deposits only need to cover $20,000 − $5,636 = $14,364. PMT ≈ $14,364 × 0.003333 ÷ 0.1273 ≈ $376.19 a month.",
+        ],
+      },
+      {
+        heading: 'How much difference interest really makes',
+        level: 'h2',
+        body: [
+          "For short goals, not much. In the example above, 4% interest cuts the monthly deposit by about $32, under 6%. For a goal 1 or 2 years away, the plain division is close enough for planning, and it builds in a small cushion.",
+          "Interest matters more as the timeline stretches. Over 5 years at 4%, a $30,000 goal with $4,000 already saved needs about $378.83 a month, and interest contributes around $3,270 of the total. The longer the goal, the more it is worth keeping the money in a high-yield savings account rather than checking.",
+        ],
+      },
+      {
+        heading: 'Weekly, biweekly and working backwards',
+        level: 'h2',
+        body: [
+          "To save per paycheck, use the matching period. $500 a month is about $115 a week ($500 × 12 ÷ 52) or about $231 every two weeks ($500 × 12 ÷ 26). Dividing the monthly amount by 4 or 2 slightly overstates it, because a year has 52 weeks, not 48.",
+          "To find how long a goal will take, flip the division: months = gap ÷ monthly deposit. Saving $300 a month toward $7,200 takes $7,200 ÷ $300 = 24 months. To find what a fixed deposit will reach, multiply: $250 a month for 30 months is $7,500 before interest.",
+        ],
+      },
+      {
+        heading: 'Make the number realistic',
+        level: 'h2',
+        body: [
+          "For goals more than a few years out, raise the target for inflation. A $30,000 car today will likely cost more in five years; adding 2 to 3% a year to the price keeps the plan honest. The [Inflation Calculator](/calculators/inflation-calculator/) shows the adjusted figure.",
+          "Then compare the required deposit with your budget. If it does not fit, the three levers are a later deadline, a smaller goal or a higher savings rate elsewhere in your budget. The [Savings Goal Calculator](/calculators/savings-goal-calculator/) takes the deadline in months or years, handles existing savings and interest, and shows every step of the formula with your numbers.",
+        ],
+      },
+    ],
+    relatedCalculators: [
+      { label: 'Savings Goal Calculator', href: '/calculators/savings-goal-calculator' },
+      { label: 'Savings Account Interest Calculator', href: '/calculators/savings-interest-calculator' },
+      { label: 'Emergency Fund Calculator', href: '/calculators/emergency-fund-calculator' },
+    ],
+  },
+  {
+    slug: 'how-to-calculate-net-worth-assets-minus-liabilities',
+    title: 'How to Calculate Net Worth: Assets Minus Liabilities, With Worked Examples',
+    metaDescription:
+      'Net worth is what you own minus what you owe. See what counts as an asset or a liability, worked examples including a negative net worth, and the mistakes that distort it.',
+    publishDate: '2026-12-07',
+    category: 'Net Worth',
+    image: {
+      src: '/blog/how-to-calculate-net-worth-assets-minus-liabilities.svg',
+      alt: 'Net worth shown as total assets of $435,500 minus total liabilities of $280,500, equal to $155,000',
+    },
+    intro:
+      "Net worth is the single number that sums up your finances: everything you own minus everything you owe. Income tells you how much flows in, but net worth tells you how much you have kept. The formula is simple subtraction; the skill is in deciding what to count and at what value. Here is how to do it, with full worked examples.",
+    sections: [
+      {
+        heading: 'The formula',
+        level: 'h2',
+        body: [
+          "Net worth = total assets − total liabilities. Assets are things you own that have a cash value. Liabilities are debts you owe. If assets are larger, net worth is positive; if debts are larger, it is negative.",
+          "A quick example: a family with total assets of $240,000 and total liabilities of $180,000 has a net worth of $240,000 − $180,000 = $60,000. Most problems are this subtraction, preceded by adding up each side.",
+        ],
+      },
+      {
+        heading: 'What counts as an asset',
+        level: 'h2',
+        body: [
+          "Cash and accounts: checking, savings, money market and certificates of deposit. Investments: brokerage accounts, retirement accounts such as a 401(k) or IRA, and any bonds or stocks you hold. Property: your home and any other real estate, at what it would sell for today. Vehicles, at current resale value, not what you paid.",
+          "Leave out things you cannot easily sell for a meaningful amount, such as furniture and clothing, unless they have real resale value like jewelry or collectibles. Also leave out your income: a salary is money you will earn, not something you own today.",
+        ],
+      },
+      {
+        heading: 'What counts as a liability',
+        level: 'h2',
+        body: [
+          "The remaining balance on every debt: mortgage, home equity loan, car loan, student loans, personal loans, medical debt and credit card balances. Use the payoff balance, not the monthly payment and not the original loan amount.",
+          "Monthly bills like rent, utilities and subscriptions are not liabilities for net worth purposes. They are expenses that come out of income; a liability is a balance you already owe.",
+        ],
+      },
+      {
+        heading: 'Worked example: a household with a mortgage',
+        level: 'h2',
+        body: [
+          "Assets: a home worth $320,000, retirement accounts of $85,000, a car worth $18,000 and $12,500 in checking and savings. Total assets: $320,000 + $85,000 + $18,000 + $12,500 = $435,500.",
+          "Liabilities: a mortgage balance of $245,000, student loans of $22,400, a car loan of $11,200 and a credit card balance of $1,900. Total liabilities: $245,000 + $22,400 + $11,200 + $1,900 = $280,500.",
+          "Net worth: $435,500 − $280,500 = $155,000. Notice that the home contributes $75,000 of it, the difference between its value and the mortgage. That difference is your home equity, and it is the part of the house that actually counts toward net worth.",
+        ],
+      },
+      {
+        heading: 'Worked example: a negative net worth',
+        level: 'h3',
+        body: [
+          "A recent graduate has $3,200 in savings and a car worth $6,500, so assets total $9,700. They owe $38,000 in student loans and $1,100 on a credit card, so liabilities total $39,100. Net worth: $9,700 − $39,100 = −$29,400.",
+          "That is common early in a career and is not a sign of failure. What matters is the direction: paying $500 a month off the loans while adding $200 a month to savings improves net worth by roughly $700 a month, before interest, regardless of the starting point.",
+        ],
+      },
+      {
+        heading: 'Mistakes that distort the number',
+        level: 'h2',
+        body: [
+          "Using purchase prices. A car bought for $30,000 three years ago may be worth $19,000 today. Use what you could sell it for now. The same goes for a home: use a realistic market value, and remember that selling usually costs 6 to 10% in fees and commissions.",
+          "Forgetting taxes on retirement accounts. A $100,000 traditional 401(k) will be taxed when withdrawn, so it is worth less to you than $100,000 in a Roth account or a savings account. Many people list it at full value but keep that in mind when comparing.",
+          "Counting only some debts. Small balances on store cards, buy now pay later plans and money owed to family all count. Leaving them out makes net worth look better than it is.",
+        ],
+      },
+      {
+        heading: 'Track it over time',
+        level: 'h2',
+        body: [
+          "A single net worth figure is a snapshot; the trend is what tells you whether your plan works. Recalculate on the same date each quarter or year using the same valuation rules. Net worth rises when you save, when investments grow and when you pay down debt, and falls when assets lose value or you borrow to spend.",
+          "The [Net Worth Calculator](/calculators/net-worth-calculator/) lists the common assets and liabilities so nothing gets missed and does the totals for you. To speed up the debt side, the [Debt Payoff Calculator](/calculators/debt-payoff-calculator/) shows how extra payments shorten each balance.",
+        ],
+      },
+    ],
+    relatedCalculators: [
+      { label: 'Net Worth Calculator', href: '/calculators/net-worth-calculator' },
+      { label: 'Debt Payoff Calculator', href: '/calculators/debt-payoff-calculator' },
+      { label: 'Debt-to-Income Ratio Calculator', href: '/calculators/debt-to-income-ratio-calculator' },
+    ],
+  },
 ];
 
 export function getBlogPostBySlug(slug: string): BlogPost | undefined {
