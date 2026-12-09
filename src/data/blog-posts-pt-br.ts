@@ -1790,6 +1790,111 @@ export const BLOG_POSTS_BR: BlogPostBr[] = [
       { label: 'Calculadora de Cartão de Crédito', href: '/pt-br/calculadoras/calculadora-de-cartao-de-credito' },
     ],
   },
+  {
+    slug: 'ferias-clt-como-calcular-terco-abono-pecuniario',
+    title: 'Férias CLT em 2026: Como Calcular o Terço, Quanto Rende Vender 10 Dias e Por que o Salário Seguinte Vem Menor',
+    metaDescription:
+      'Aprenda a calcular as férias CLT com o terço constitucional, veja quanto rende vender 10 dias, como INSS e IR incidem e por que o salário seguinte vem menor.',
+    publishDate: '2026-12-09',
+    category: 'Renda',
+    image: {
+      src: '/blog/ferias-clt-como-calcular-terco-abono-pecuniario.svg',
+      alt: 'Banner azul-marinho explicando o cálculo das férias CLT, com o terço constitucional, a venda de 10 dias pelo abono pecuniário e o impacto no salário líquido do mês seguinte',
+    },
+    intro:
+      'Dezembro e janeiro concentram boa parte das férias dos trabalhadores com carteira assinada, e com elas vêm duas surpresas recorrentes: o valor que cai na conta antes da viagem parece generoso, mas o contracheque do mês seguinte chega bem menor do que o normal. Somam-se a isso dúvidas práticas, como se vale a pena vender 10 dias, quanto de imposto incide e o que acontece se a empresa atrasar o pagamento. Este guia explica, com base na CLT e em exemplos numéricos com as tabelas de 2026, como as férias são calculadas, quanto você realmente ganha com o abono pecuniário e como organizar o orçamento para não terminar as férias no cheque especial.',
+    sections: [
+      {
+        heading: 'Quem tem direito e quantos dias',
+        level: 'h2',
+        body: [
+          'Pelo artigo 130 da CLT, a cada 12 meses de trabalho (o período aquisitivo) o empregado ganha direito a 30 dias corridos de férias, que a empresa precisa conceder nos 12 meses seguintes (o período concessivo). O número de dias, porém, cai conforme as faltas injustificadas no período aquisitivo. Atestados médicos, licenças legais e outras ausências previstas no artigo 131 não contam como falta.',
+          'A data das férias é definida pelo empregador, que precisa avisar por escrito com pelo menos 30 dias de antecedência. Desde a Reforma Trabalhista de 2017, as férias podem ser divididas em até três períodos, desde que o empregado concorde, um deles tenha no mínimo 14 dias corridos e os demais pelo menos 5 dias cada. Também é proibido começar as férias nos dois dias que antecedem um feriado ou o descanso semanal remunerado.',
+        ],
+        table: {
+          headers: ['Faltas injustificadas no período aquisitivo', 'Dias de férias'],
+          rows: [
+            ['Até 5', '30 dias'],
+            ['De 6 a 14', '24 dias'],
+            ['De 15 a 23', '18 dias'],
+            ['De 24 a 32', '12 dias'],
+            ['Mais de 32', 'Perde o direito naquele período'],
+          ],
+          caption: 'Proporção prevista no artigo 130 da CLT.',
+        },
+      },
+      {
+        heading: 'Como calcular o valor bruto das férias',
+        level: 'h2',
+        body: [
+          'O cálculo parte da remuneração mensal, que inclui o salário fixo e a média das parcelas variáveis habituais, como horas extras, adicional noturno e comissões dos últimos 12 meses. Sobre o valor correspondente aos dias de descanso, a Constituição (artigo 7º, inciso XVII) garante um acréscimo de um terço. Para 30 dias de férias, a conta é simples: salário mais um terço do salário.',
+          'Para um salário de R$ 3.000, as férias de 30 dias somam R$ 3.000 de salário mais R$ 1.000 de terço constitucional, totalizando R$ 4.000 brutos. Pelo artigo 145 da CLT, esse valor deve ser pago até dois dias antes do início das férias, e não junto com a folha do mês.',
+        ],
+      },
+      {
+        heading: 'INSS e Imposto de Renda nas férias',
+        level: 'h3',
+        body: [
+          'O valor das férias gozadas e o terço entram no salário de contribuição do INSS, com as mesmas faixas progressivas de 2026 e o mesmo teto de R$ 8.475,55. Nos R$ 4.000 do exemplo, o desconto seria de cerca de R$ 368,60: 7,5% sobre os primeiros R$ 1.621,00, 9% sobre a fatia até R$ 2.902,84 e 12% sobre o restante. Na prática, a folha distribui a contribuição entre as competências dos dias de férias e os dias trabalhados de cada mês, sempre respeitando o teto.',
+          'O Imposto de Renda é retido em separado do salário mensal, no mês do pagamento, usando a tabela progressiva mensal e as mesmas deduções (INSS, dependentes ou desconto simplificado). Como as férias seguem a tabela mensal, a folha também deve considerar a redução criada pela Lei 15.270/2025 para quem ganha até R$ 7.350. Vale conferir no recibo de férias se a retenção bate com essas regras, porque erros de parametrização em sistemas de folha são comuns no primeiro ano de uma lei nova.',
+        ],
+      },
+      {
+        heading: 'Vender 10 dias compensa? A conta do abono pecuniário',
+        level: 'h2',
+        body: [
+          'O artigo 143 da CLT permite converter um terço das férias, ou seja, 10 dos 30 dias, em dinheiro. É o chamado abono pecuniário, e é um direito do empregado: a empresa não pode recusar se o pedido for feito por escrito até 15 dias antes do fim do período aquisitivo. Depois desse prazo, a venda depende de acordo com o empregador.',
+          'O ponto que pouca gente entende é de onde vem o ganho. Quem vende 10 dias recebe, na data das férias, os mesmos R$ 4.000 brutos do exemplo, só que divididos de outra forma: R$ 2.666,67 pelos 20 dias de descanso com seu terço e R$ 1.333,33 pelo abono dos 10 dias vendidos com seu terço. O dinheiro extra aparece depois, porque você trabalha esses 10 dias e recebe o salário por eles normalmente, cerca de R$ 1.000 a mais no exemplo.',
+        ],
+        table: {
+          headers: ['Item', '30 dias de férias', '20 dias + venda de 10'],
+          rows: [
+            ['Férias + terço (tributável)', 'R$ 4.000,00', 'R$ 2.666,67'],
+            ['Abono + terço do abono (isento)', '—', 'R$ 1.333,33'],
+            ['Salário pelos 10 dias trabalhados', '—', 'R$ 1.000,00'],
+            ['Total bruto no ciclo', 'R$ 4.000,00', 'R$ 5.000,00'],
+          ],
+          caption: 'Exemplo com salário de R$ 3.000, sem verbas variáveis.',
+        },
+      },
+      {
+        heading: 'A vantagem tributária do abono',
+        level: 'h3',
+        body: [
+          'Além dos R$ 1.000 a mais, o abono pecuniário e o terço que incide sobre ele não sofrem desconto de INSS, por expressa previsão do artigo 28, parágrafo 9º, da Lei 8.212/1991, e a Receita Federal reconhece que também são isentos de Imposto de Renda. Como a parcela tributável das férias diminui, o desconto de INSS no pagamento cai junto: no exemplo, a base passa de R$ 4.000 para R$ 2.666,67. Para quem está em faixas mais altas de IR, a economia fica ainda mais evidente.',
+          'A decisão, portanto, não é só financeira. Vender 10 dias rende o equivalente a um terço de salário a mais, mas reduz o descanso. Faz sentido quando o objetivo é quitar uma dívida cara, como rotativo do cartão ou cheque especial, ou reforçar a reserva de emergência. Se a motivação é apenas consumo, vale pesar se os 10 dias de folga não valem mais do que o dinheiro.',
+        ],
+      },
+      {
+        heading: 'Por que o salário seguinte vem menor',
+        level: 'h2',
+        body: [
+          'Como as férias são pagas adiantadas, o contracheque do mês em que elas acontecem traz apenas os dias efetivamente trabalhados. Quem sai de férias no dia 5 de janeiro por 30 dias, por exemplo, recebe as férias no início de janeiro, mas a folha de janeiro, paga no começo de fevereiro, terá só quatro dias de salário. Muita gente gasta o valor das férias como se fosse um bônus e se assusta com o próximo pagamento.',
+          'A regra prática é tratar o pagamento de férias como o salário do mês das férias, e não como renda extra. Separe do valor recebido o equivalente ao seu salário líquido normal em uma aplicação de liquidez diária, como o Tesouro Selic ou um CDB com liquidez diária de banco coberto pelo FGC, e use apenas o terço e o eventual abono para a viagem. Quem tem a primeira parcela do 13º a receber pode pedir, por escrito e no mês de janeiro, que ela seja paga junto com as férias, conforme a Lei 4.749/1965, o que ajuda a reforçar o caixa.',
+        ],
+      },
+      {
+        heading: 'Atrasos, férias vencidas e rescisão',
+        level: 'h2',
+        body: [
+          'Se a empresa não conceder as férias dentro do período concessivo, o artigo 137 da CLT manda pagá-las em dobro. Já a antiga regra que também dobrava as férias pagas com atraso (Súmula 450 do TST) foi derrubada pelo Supremo Tribunal Federal em 2022, no julgamento da ADPF 501. O atraso continua sendo irregular e pode gerar multa administrativa, mas não gera mais a dobra automática.',
+          'Na rescisão, o trabalhador recebe as férias vencidas e as proporcionais, sempre com o terço, à razão de 1/12 por mês trabalhado (frações de 15 dias ou mais contam como mês inteiro). Isso vale inclusive para quem pede demissão. Só a dispensa por justa causa retira o direito às férias proporcionais, mantendo as vencidas.',
+        ],
+      },
+      {
+        heading: 'Simule antes de marcar as férias',
+        level: 'h2',
+        body: [
+          'Use a Calculadora de Salário Líquido CLT para estimar os descontos sobre o seu salário e projetar o contracheque do mês de retorno, e a Calculadora de Orçamento Mensal para distribuir o valor das férias entre o mês de descanso, a viagem e o mês seguinte. Se a ideia é vender 10 dias para quitar dívidas, a Calculadora de Quitação de Dívidas mostra quantos meses e quanto de juros você economiza ao usar o abono para abater o saldo mais caro.',
+        ],
+      },
+    ],
+    relatedCalculators: [
+      { label: 'Calculadora de Salário Líquido CLT', href: '/pt-br/calculadoras/calculadora-de-salario-liquido' },
+      { label: 'Calculadora de Orçamento Mensal', href: '/pt-br/calculadoras/calculadora-de-orcamento-mensal' },
+      { label: 'Calculadora de Quitação de Dívidas', href: '/pt-br/calculadoras/calculadora-de-quitacao-de-dividas' },
+    ],
+  },
 ];
 
 export function getBlogPostBrBySlug(slug: string): BlogPostBr | undefined {
