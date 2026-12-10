@@ -1676,6 +1676,83 @@ export const BLOG_POSTS: BlogPost[] = [
       { label: 'Debt-to-Income Ratio Calculator', href: '/calculators/debt-to-income-ratio-calculator' },
     ],
   },
+  {
+    slug: 'break-even-point-small-business-how-many-sales',
+    title: 'How Many Sales Before Your Side Business Earns a Dollar? Break-Even Math With Real Numbers',
+    metaDescription:
+      'Learn to calculate the break-even point for a small business or side hustle: contribution margin, hidden fees, paying yourself, and why discounts cost more.',
+    publishDate: '2026-12-10',
+    category: 'Business',
+    image: {
+      src: '/blog/break-even-point-small-business-how-many-sales.svg',
+      alt: 'Break-even analysis banner for a small online candle shop showing $760 in monthly fixed costs, a $14.07 contribution margin per sale, and a break-even point of 55 sales a month',
+    },
+    intro:
+      "Most side businesses do not fail because nobody buys. They fail because the owner never worked out how many sales it takes to cover the bills, so a month with 40 orders feels like success while the business is quietly losing money. The break-even point answers that question with one division, but only if you feed it honest numbers: every per-order fee, every monthly subscription, and the pay you expect for your own time. Here is how to do it properly, using a small online candle shop as the worked example.",
+    sections: [
+      {
+        heading: 'The formula, and the number that actually matters',
+        level: 'h2',
+        body: [
+          "Break-even units = fixed costs ÷ (price − variable cost per unit). The part in parentheses is the contribution margin: what each sale leaves behind after paying for itself, available to cover your fixed costs. Once fixed costs are covered, every additional sale contributes its full margin to profit.",
+          "The formula is trivial. The hard part is sorting costs into the right bucket. A variable cost rises with every unit you sell: materials, packaging, shipping you absorb, payment processing, and marketplace commissions. A fixed cost is paid whether you sell zero units or five hundred: platform subscriptions, insurance, studio rent, software, and a set monthly advertising budget. Anything you misclassify, or simply forget, moves the answer.",
+        ],
+      },
+      {
+        heading: 'Worked example: a $28 candle',
+        level: 'h2',
+        body: [
+          "Say you sell hand-poured candles online for $28. Materials (wax, jar, wick, fragrance) cost $7.50, packaging and labels $1.50, and you offer free shipping that costs you about $2.00 per order on average. Payment processing takes 2.9% plus $0.30, which is $1.11, and the marketplace takes a 6.5% commission, another $1.82. Total variable cost: $13.93. Contribution margin: $14.07 per candle, or about 50% of the price.",
+          "Monthly fixed costs: $39 for the shop platform, $45 for product liability insurance, $350 for a shared studio space, $26 for design and bookkeeping software, and a $300 ad budget. That is $760 a month. Break-even = $760 ÷ $14.07 = just over 54, so you need 55 candles a month, about $1,540 in sales, just to reach zero.",
+          "Notice that the two percentage fees add up to almost $3 per candle. Many sellers budget for materials and shipping but forget fees, which in this example would understate variable cost by about 21% and make break-even look like 45 candles instead of 55.",
+        ],
+      },
+      {
+        heading: 'Break-even is not the goal: add your own pay',
+        level: 'h2',
+        body: [
+          "Covering costs while working unpaid is not a business; it is an expensive hobby. The fix is to treat the pay you want as a fixed cost. If you want $1,500 a month for your time, your target becomes ($760 + $1,500) ÷ $14.07 = 160.6, or 161 candles a month.",
+          "Then check the hours. If each candle takes 20 minutes to pour, cure, label, and pack, 161 candles is about 54 hours of production. $1,500 for 54 hours is roughly $28 an hour, before counting the time spent photographing products, answering messages, and doing the books. If that hourly figure is below what you could earn elsewhere, the business needs a higher price or a faster process, not more sales.",
+        ],
+      },
+      {
+        heading: 'Why a 10% discount costs far more than 10%',
+        level: 'h3',
+        body: [
+          "Run a 10% off sale and the price drops to $25.20. Your materials, packaging, and shipping cost exactly the same, and the percentage fees shrink only slightly, so variable cost falls to about $13.67. The margin drops from $14.07 to $11.53, an 18% cut. Break-even rises from 55 to 66 candles, and the target that pays you $1,500 jumps from 161 to 196 candles. A 10% discount means you need about 20% more sales just to stand still.",
+          "The same leverage works in your favor. Raise the price 10% to $30.80 and the margin grows to about $16.61. Break-even falls to 46 candles, and the $1,500 target needs 137 instead of 161. You could lose 15% of your customers to the price increase and still earn the same. That asymmetry is why small sellers are usually better off testing a higher price than running frequent sales.",
+        ],
+      },
+      {
+        heading: 'Margin of safety: how close to the edge are you?',
+        level: 'h2',
+        body: [
+          "Once you know break-even, compare it with what you actually sell. The margin of safety is (current sales − break-even sales) ÷ current sales. If the shop sells 80 candles in a typical month, the margin of safety is (80 − 55) ÷ 80, about 31%: sales could fall by almost a third before the business starts losing money, even if you are still well short of paying yourself.",
+          "Seasonal businesses should run this month by month rather than on an annual average. A candle shop might sell 200 units in November and 30 in July. The year can be profitable overall while the slow months lose money, and you need cash set aside to carry the fixed costs through them.",
+        ],
+      },
+      {
+        heading: 'Startup costs and payback period',
+        level: 'h3',
+        body: [
+          "One-time costs such as equipment, initial inventory, and a logo do not belong in monthly fixed costs, but they still need to be earned back. Divide them by monthly profit to get a payback period. At 80 candles a month, the shop earns 80 × $14.07 − $760, about $366 a month before paying the owner. If startup costs were $1,800, it takes roughly five months of typical sales to recover them.",
+        ],
+      },
+      {
+        heading: 'Costs that do not stay fixed',
+        level: 'h2',
+        body: [
+          "Fixed costs are only fixed within a range. If demand doubles, you may need a larger studio, a second pair of hands, or a paid tier of your shop software. These step costs mean break-even should be recalculated whenever you plan to grow, not just once at launch. The same goes for supplier price increases: a $1 rise in material costs cuts the margin by 7% and pushes break-even from 55 to 59 candles.",
+          "Keep the inputs in one place and rerun the numbers each quarter. Use the Break-Even Calculator for the unit target, the Freelance Rate Calculator to sanity-check what your hours are worth, and the ROI Calculator to judge whether a larger investment, such as new equipment, earns back its cost.",
+        ],
+      },
+    ],
+    relatedCalculators: [
+      { label: 'Break-Even Calculator', href: '/calculators/break-even-calculator' },
+      { label: 'Freelance Rate Calculator', href: '/calculators/freelance-rate-calculator' },
+      { label: 'ROI Calculator', href: '/calculators/roi-calculator' },
+    ],
+  },
 ];
 
 export function getBlogPostBySlug(slug: string): BlogPost | undefined {
