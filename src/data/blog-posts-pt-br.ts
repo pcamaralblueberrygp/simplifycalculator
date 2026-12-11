@@ -1895,6 +1895,94 @@ export const BLOG_POSTS_BR: BlogPostBr[] = [
       { label: 'Calculadora de Quitação de Dívidas', href: '/pt-br/calculadoras/calculadora-de-quitacao-de-dividas' },
     ],
   },
+  {
+    slug: 'consorcio-ou-financiamento-de-carro-qual-sai-mais-barato',
+    title: 'Consórcio ou Financiamento de Carro: A Conta que Mostra Qual Sai Mais Barato (e Para Quem)',
+    metaDescription:
+      'Compare consórcio e financiamento de carro com números reais: taxa de administração, juros, IOF, lance e espera. Veja quando cada opção compensa em 2026.',
+    publishDate: '2026-12-11',
+    category: 'Planejamento',
+    image: {
+      src: '/blog/consorcio-ou-financiamento-de-carro-qual-sai-mais-barato.svg',
+      alt: 'Banner azul-marinho comparando consórcio e financiamento de carro, com destaque para taxa de administração, juros do CDC, lance e tempo de espera até a contemplação',
+    },
+    intro:
+      'Quem decide trocar de carro costuma ouvir duas promessas opostas: o vendedor de consórcio diz que ali "não tem juros", e o gerente do banco garante que o financiamento entrega o carro hoje. As duas frases são verdadeiras e, ao mesmo tempo, incompletas. O consórcio cobra taxa de administração e fundo de reserva, e o financiamento cobra juros, IOF e tarifas. O que decide a melhor escolha não é o rótulo, mas três variáveis: quanto custa o dinheiro em cada modalidade, quanto tempo você pode esperar pelo carro e o que você faria com a parcela enquanto espera. Este guia faz essa conta com um exemplo de R$ 80 mil e mostra para quem cada opção faz sentido.',
+    sections: [
+      {
+        heading: 'Como cada modalidade funciona',
+        level: 'h2',
+        body: [
+          'O financiamento de veículo, quase sempre na forma de CDC (Crédito Direto ao Consumidor), é um empréstimo: o banco paga o carro à vista para a concessionária, você recebe o veículo na hora e devolve o valor em parcelas fixas calculadas pela Tabela Price, com o carro alienado fiduciariamente ao banco até a quitação. O custo vem dos juros mensais, do IOF (0,38% fixo mais 0,0082% ao dia para pessoa física, limitado a pouco mais de 3% do valor financiado) e de tarifas como a de cadastro, tudo somado no CET (Custo Efetivo Total) que o banco é obrigado a informar.',
+          'O consórcio, regulado pela Lei 11.795/2008 e fiscalizado pelo Banco Central, é uma poupança coletiva. Um grupo de pessoas paga parcelas mensais para um fundo comum, e todo mês uma ou mais delas são contempladas com uma carta de crédito, por sorteio ou por lance. Não há juros, mas a administradora cobra uma taxa de administração sobre o valor da carta, geralmente entre 12% e 20% no prazo total em grupos de automóveis, além de fundo de reserva (comumente 1% a 3%) e, em muitos casos, seguro prestamista.',
+        ],
+      },
+      {
+        heading: 'O exemplo: um carro de R$ 80 mil',
+        level: 'h2',
+        body: [
+          'No financiamento, suponha entrada de 20% (R$ 16 mil) e R$ 64 mil financiados em 48 meses a 1,7% ao mês, taxa usada apenas como ilustração, próxima do que bancos praticam para veículos usados ou seminovos com bom cadastro. A parcela pela Tabela Price fica em cerca de R$ 1.961, e o total pago chega a aproximadamente R$ 94.140, ou seja, cerca de R$ 30 mil de juros, antes de IOF e tarifas.',
+          'No consórcio, considere uma carta de R$ 80 mil em 60 meses, com taxa de administração de 15% e fundo de reserva de 2%. O total a pagar é R$ 93.600, em parcelas de R$ 1.560 sem considerar a correção anual da carta. O custo extra em relação ao preço do carro é de R$ 13.600, menos da metade dos juros do financiamento. O detalhe é que ninguém garante quando o carro chega.',
+        ],
+        table: {
+          headers: ['Item', 'Financiamento (CDC)', 'Consórcio'],
+          rows: [
+            ['Valor do bem', 'R$ 80.000', 'R$ 80.000'],
+            ['Entrada', 'R$ 16.000', 'Não exige'],
+            ['Prazo', '48 meses', '60 meses'],
+            ['Parcela inicial', '≈ R$ 1.961', '≈ R$ 1.560'],
+            ['Custo além do bem', '≈ R$ 30.140 de juros + IOF e tarifas', 'R$ 13.600 (taxa + fundo de reserva)'],
+            ['Quando você recebe o carro', 'Na assinatura', 'Entre o mês 1 e o mês 60'],
+          ],
+          caption: 'Valores ilustrativos: juros de 1,7% ao mês no CDC; taxa de administração de 15% e fundo de reserva de 2% no consórcio.',
+        },
+      },
+      {
+        heading: 'O custo do consórcio depende do mês em que você é contemplado',
+        level: 'h3',
+        body: [
+          'Para quem é sorteado logo no primeiro mês, o consórcio funciona como um crédito muito barato: receber R$ 80 mil e devolver 60 parcelas de R$ 1.560 equivale a uma taxa de cerca de 0,53% ao mês, algo como 6,6% ao ano, bem abaixo de qualquer financiamento de veículo. Já para quem é contemplado no último mês, a lógica se inverte: a pessoa pagou R$ 13.600 a mais para receber, no fim, um valor que poderia ter juntado sozinha. Num grupo em que todos têm a mesma chance no sorteio, metade dos participantes só recebe o crédito depois da metade do prazo.',
+          'É por isso que o lance pesa tanto. Ofertar um lance, ou seja, antecipar parcelas para ser contemplado mais cedo, transforma o consórcio em algo próximo de um financiamento barato com entrada. Muitas administradoras permitem o lance embutido, que usa parte da própria carta (frequentemente até 25% a 30%) para dar o lance. Ele não exige dinheiro do bolso, mas reduz o crédito disponível: com uma carta de R$ 80 mil e lance embutido de 25%, sobram R$ 60 mil para o carro, e a diferença precisa vir de recursos próprios.',
+        ],
+      },
+      {
+        heading: 'A terceira opção: juntar o dinheiro e comprar à vista',
+        level: 'h2',
+        body: [
+          'A comparação justa do consórcio não é só com o financiamento, mas também com o caminho de poupar a mesma parcela por conta própria. Se você aplicar R$ 1.560 por mês num investimento de liquidez diária, como o Tesouro Selic ou um CDB que pague 100% do CDI, e obtiver um rendimento líquido de 0,4% ao mês acima da inflação do preço do carro, atinge o equivalente a R$ 80 mil de hoje em cerca de 47 meses. Isso é mais rápido do que o prazo total do consórcio, sem taxa de administração e com o dinheiro disponível a qualquer momento.',
+          'A desvantagem é a disciplina: o consórcio obriga o pagamento todo mês, e muitas pessoas o usam justamente como poupança forçada. Se você sabe que não conseguiria manter o aporte numa aplicação que pode ser resgatada com um clique, a taxa de administração pode ser o preço aceitável por esse compromisso. Mas é um preço, e vale conhecê-lo antes de assinar.',
+        ],
+      },
+      {
+        heading: 'Armadilhas que encarecem as duas modalidades',
+        level: 'h2',
+        body: [
+          'No consórcio, a carta de crédito é corrigida periodicamente, normalmente pela tabela de preço do fabricante ou por um índice de inflação previsto em contrato, e as parcelas sobem junto. Isso preserva o poder de compra da carta, mas aperta o orçamento de quem planejou com a parcela inicial. Quem desiste também deve saber que, pela Lei 11.795/2008, a devolução das parcelas pagas ao consorciado excluído acontece apenas quando ele é sorteado para restituição ou no encerramento do grupo, descontadas a taxa de administração e eventual multa contratual. Além disso, mesmo contemplado, você só recebe o carro após a análise de crédito da administradora, que pode exigir garantias.',
+          'No financiamento, os vilões costumam ser a taxa de juros aceita sem pesquisa e os itens embutidos na parcela, como seguros e serviços adicionais. Compare propostas sempre pelo CET, e não pela taxa nominal, e lembre-se de que a portabilidade de crédito permite levar o contrato para outro banco se as condições melhorarem. Amortizar antecipadamente também reduz os juros proporcionalmente, um direito garantido pelo Código de Defesa do Consumidor.',
+        ],
+      },
+      {
+        heading: 'Para quem cada opção faz sentido',
+        level: 'h3',
+        body: [
+          'O financiamento compensa quando o carro é necessário agora, por exemplo para trabalhar, quando você tem uma entrada robusta que reduz o saldo financiado e quando consegue uma taxa competitiva. Prazo curto e entrada alta são as duas alavancas que mais derrubam o custo total.',
+          'O consórcio compensa quando a troca de carro pode esperar, quando você tem recursos para ofertar um lance e antecipar a contemplação, ou quando valoriza a disciplina da parcela obrigatória. Já se você consegue poupar com regularidade e não tem pressa, juntar o dinheiro e negociar à vista costuma ser a opção mais barata de todas, inclusive porque o pagamento à vista abre espaço para desconto na concessionária.',
+        ],
+      },
+      {
+        heading: 'Faça a sua simulação',
+        level: 'h2',
+        body: [
+          'Use a Calculadora de Financiamento para ver a parcela e os juros totais da proposta que o banco ofereceu, e a Calculadora de Tabela Price para conferir a evolução do saldo devedor mês a mês. Para medir a alternativa de poupar a parcela e comprar à vista, a Calculadora de Juros Compostos mostra em quantos meses o aporte mensal chega ao valor do carro. Com os três números lado a lado, a escolha deixa de ser uma questão de discurso de vendas e vira uma conta.',
+        ],
+      },
+    ],
+    relatedCalculators: [
+      { label: 'Calculadora de Financiamento', href: '/pt-br/calculadoras/calculadora-de-financiamento' },
+      { label: 'Calculadora de Tabela Price', href: '/pt-br/calculadoras/tabela-price-calculadora' },
+      { label: 'Calculadora de Juros Compostos', href: '/pt-br/calculadoras/calculadora-de-juros-compostos' },
+    ],
+  },
 ];
 
 export function getBlogPostBrBySlug(slug: string): BlogPostBr | undefined {
