@@ -215,7 +215,7 @@ export const CALCULATORS: Calculator[] = [
     ],
     workedExamples: [
       { q: 'Devon invested $2,500 in a bond. After 5 years, he earned $625 in simple interest. What was the annual interest rate?', a: 'Rearrange I = P × r × t to r = I ÷ (P × t). r = $625 ÷ ($2,500 × 5) = $625 ÷ $12,500 = 0.05, so the annual rate is 5%.' },
-      { q: 'Christopher deposits $1,500 in a simple interest account that pays 4.3% per year. How much interest does he earn in 3 years?', a: 'I = P × r × t = $1,500 × 0.043 × 3 = $193.50. His balance after 3 years is $1,500 + $193.50 = $1,693.50.' },
+      { q: 'Christopher deposits $1,500 in a simple interest account that pays 4.3% interest annually. After 15 years, how much total money would be in the account?', a: 'First find the interest: I = P × r × t = $1,500 × 0.043 × 15 = $967.50. Then add it to the deposit: $1,500 + $967.50 = $2,467.50 in the account after 15 years. (In one step: A = P × (1 + r × t) = $1,500 × (1 + 0.645) = $1,500 × 1.645 = $2,467.50.)' },
       { q: 'How long does it take $4,000 to earn $480 in simple interest at 3% per year?', a: 'Rearrange to t = I ÷ (P × r) = $480 ÷ ($4,000 × 0.03) = $480 ÷ $120 = 4 years.' },
     ],
     calcType: 'simpleInterest',
