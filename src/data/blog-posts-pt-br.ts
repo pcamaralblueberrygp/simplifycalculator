@@ -1983,6 +1983,92 @@ export const BLOG_POSTS_BR: BlogPostBr[] = [
       { label: 'Calculadora de Juros Compostos', href: '/pt-br/calculadoras/calculadora-de-juros-compostos' },
     ],
   },
+  {
+    slug: 'quanto-investir-por-mes-para-juntar-1-milhao',
+    title: 'Quanto Investir por Mês para Juntar R$ 1 Milhão: A Conta com Inflação, Imposto de Renda e o Custo de Começar Tarde',
+    metaDescription:
+      'Quanto aplicar por mês para chegar a R$ 1 milhão em 10, 20, 30 ou 40 anos, já descontando inflação e IR da renda fixa. Tabelas e simulações para 2027.',
+    publishDate: '2026-12-16',
+    category: 'Investimentos',
+    image: {
+      src: '/blog/quanto-investir-por-mes-para-juntar-1-milhao.svg',
+      alt: 'Banner azul-marinho sobre quanto investir por mês para juntar um milhão de reais, destacando aporte mensal, juros compostos, rentabilidade real acima do IPCA e prazo de 10 a 40 anos',
+    },
+    intro:
+      'Juntar R$ 1 milhão é a meta financeira mais citada por quem começa a investir, mas a maioria das simulações que circulam por aí erra de um jeito que faz o objetivo parecer mais fácil do que é: usa a taxa nominal do investimento e ignora a inflação e o imposto de renda. Um milhão daqui a 20 anos, com o IPCA rodando perto de 4% ao ano, compra menos da metade do que compra hoje. Este guia refaz a conta do jeito certo, em reais de hoje, mostra quanto é preciso aportar por mês em cada prazo, quanto do resultado vem dos juros e quanto vem do seu bolso, e quanto custa, em dinheiro, adiar o começo em dez anos.',
+    sections: [
+      {
+        heading: 'O erro mais comum: esquecer que o milhão do futuro vale menos',
+        level: 'h2',
+        body: [
+          'Imagine uma aplicação que rende 0,8% ao mês, algo como 10% ao ano. Pela fórmula dos juros compostos, quem aplica cerca de R$ 1.390 por mês durante 20 anos chega a R$ 1 milhão no extrato. O problema é que esse milhão é nominal. Se a inflação média for de 4% ao ano no período, o poder de compra desse valor equivale a cerca de R$ 456 mil em dinheiro de hoje. A pessoa atinge a meta no papel e descobre que o padrão de vida que ela imaginava custa o dobro.',
+          'A forma correta de planejar é trabalhar com a rentabilidade real, ou seja, o quanto o investimento rende acima da inflação, já depois do imposto. Assim, todos os valores da simulação, inclusive a meta e o aporte, ficam em reais de hoje. Na prática, isso significa que você deve reajustar o aporte todo ano pela inflação: se hoje investe R$ 2.500, no ano seguinte, com IPCA de 4%, passa a investir R$ 2.600. Esse reajuste costuma acompanhar os aumentos salariais, o que torna o plano realista.',
+        ],
+      },
+      {
+        heading: 'Qual rentabilidade real usar na simulação',
+        level: 'h3',
+        body: [
+          'O imposto de renda da renda fixa segue a tabela regressiva: 22,5% para aplicações de até 180 dias, 20% de 181 a 360 dias, 17,5% de 361 a 720 dias e 15% acima de 720 dias. Num plano de longo prazo vale a alíquota de 15%, mas com um detalhe que pouca gente percebe: o imposto incide sobre todo o ganho nominal, inclusive a parte que só repõe a inflação. Uma aplicação que rende 11% ao ano, com IPCA de 4,5%, entrega 9,35% líquidos depois dos 15% de IR, o que equivale a um ganho real de cerca de 4,6% ao ano.',
+          'Por isso, este guia usa como premissa central uma rentabilidade real líquida de 0,4% ao mês, aproximadamente 4,9% ao ano. É uma hipótese prudente para uma carteira de renda fixa diversificada, com Tesouro IPCA+, Tesouro Selic e CDBs de bons emissores, ao longo de décadas. Em períodos de juros muito altos, como quando a SELIC fica na casa dos dois dígitos, o ganho real pode ser bem maior, mas usar uma taxa conservadora evita que o plano dependa de um cenário favorável que pode não durar. Lembre também de custos como a taxa de custódia da B3 no Tesouro Direto, de 0,20% ao ano, e o come-cotas semestral dos fundos, que reduzem o retorno efetivo.',
+        ],
+      },
+      {
+        heading: 'Quanto aportar por mês em cada prazo',
+        level: 'h2',
+        body: [
+          'Com rentabilidade real de 0,4% ao mês, o aporte necessário para chegar a R$ 1 milhão em valores de hoje sai da fórmula do valor futuro de uma série de pagamentos: aporte = meta × taxa ÷ [(1 + taxa)^meses − 1]. A tabela abaixo mostra o resultado para quatro prazos, junto com o total que sai do seu bolso e a parte que é construída pelos juros.',
+          'O padrão é claro: com 10 anos, quase 80% do milhão vem dos seus aportes; com 40 anos, a proporção se inverte e dois terços do patrimônio são juros. O tempo é o ingrediente mais barato da receita, e é exatamente o que não se pode comprar depois.',
+        ],
+        table: {
+          headers: ['Prazo', 'Aporte mensal (reais de hoje)', 'Total aportado', 'Parte formada por juros'],
+          rows: [
+            ['10 anos', '≈ R$ 6.510', '≈ R$ 781.200', '≈ R$ 218.800 (22%)'],
+            ['20 anos', '≈ R$ 2.490', '≈ R$ 597.600', '≈ R$ 402.400 (40%)'],
+            ['30 anos', '≈ R$ 1.247', '≈ R$ 448.900', '≈ R$ 551.100 (55%)'],
+            ['40 anos', '≈ R$ 690', '≈ R$ 331.200', '≈ R$ 668.800 (67%)'],
+          ],
+          caption: 'Simulação com rentabilidade real líquida de 0,4% ao mês (≈ 4,9% ao ano), aportes no fim de cada mês, reajustados anualmente pela inflação.',
+        },
+      },
+      {
+        heading: 'Quanto custa começar dez anos depois',
+        level: 'h3',
+        body: [
+          'Compare duas pessoas que querem ter R$ 1 milhão aos 55 anos. A primeira começa aos 25 e precisa de R$ 1.247 por mês durante 30 anos. A segunda começa aos 35 e precisa de R$ 2.490 por mês durante 20 anos, praticamente o dobro. Somando tudo, a que começou cedo tira do bolso cerca de R$ 449 mil; a que adiou desembolsa quase R$ 598 mil. Os dez anos de atraso custam cerca de R$ 149 mil a mais em aportes, além de exigirem uma parcela mensal que muitas famílias não conseguem encaixar no orçamento.',
+          'A taxa também importa, mas menos do que parece. Em 20 anos, se a rentabilidade real for de 0,3% ao mês em vez de 0,4%, o aporte sobe para cerca de R$ 2.850; se for de 0,5%, cai para cerca de R$ 2.165. Ou seja, um ponto percentual a mais de ganho real ao ano reduz o aporte em pouco mais de 10%, enquanto dez anos a mais de prazo cortam o aporte pela metade.',
+        ],
+      },
+      {
+        heading: 'Como acelerar sem depender de rentabilidade milagrosa',
+        level: 'h2',
+        body: [
+          'O primeiro atalho é usar o que você já tem. Quem começa o plano de 20 anos com R$ 50 mil guardados vê esse valor crescer para cerca de R$ 130 mil em reais de hoje pela mesma taxa, e o aporte mensal necessário cai de R$ 2.490 para cerca de R$ 2.165. O segundo é direcionar dinheiro extraordinário, como 13º salário, restituição do imposto de renda, PLR e o terço de férias, para a carteira de longo prazo. Duas ou três entradas desse tipo por ano equivalem a vários meses de aporte.',
+          'O terceiro é eliminar o que corrói o patrimônio pelo outro lado. Não faz sentido aplicar a 5% reais ao ano enquanto se paga juros de rotativo do cartão ou de cheque especial, que passam de 100% ao ano. Quitar dívidas caras é o investimento com maior retorno garantido disponível. Por fim, para quem declara o IR no modelo completo, a previdência PGBL permite deduzir até 12% da renda tributável, o que transforma parte do imposto que seria pago em mais aporte, desde que o plano tenha taxas baixas e seja mantido até a aposentadoria.',
+        ],
+      },
+      {
+        heading: 'R$ 1 milhão é suficiente para se aposentar?',
+        level: 'h2',
+        body: [
+          'Depende da renda que você quer. Com o patrimônio investido a 0,4% ao mês acima da inflação, é possível retirar cerca de R$ 4.000 por mês, corrigidos pela inflação, sem consumir o principal. Uma abordagem mais conservadora, inspirada na chamada regra dos 4% ao ano, sugere retiradas em torno de R$ 3.300 por mês. Somada a um benefício do INSS, essa renda pode ser confortável para muitas famílias; sozinha, pode ficar abaixo do padrão de vida de quem hoje gasta R$ 8 mil ou R$ 10 mil por mês.',
+          'O caminho mais útil é inverter a pergunta: comece pela renda mensal desejada na aposentadoria, descubra o patrimônio necessário para sustentá-la e só então calcule o aporte. Para uma renda de R$ 6.000 mensais pela mesma lógica, por exemplo, a meta passa a ser de R$ 1,5 milhão, e o milhão vira apenas um marco no meio do caminho.',
+        ],
+      },
+      {
+        heading: 'Faça a sua simulação',
+        level: 'h2',
+        body: [
+          'Use a Calculadora de Juros Compostos para testar o seu prazo, o valor que você já tem guardado e diferentes taxas reais; a Calculadora de Aposentadoria para partir da renda desejada e chegar ao patrimônio necessário; e a Calculadora de Poupança para ver quanto tempo leva para atingir metas intermediárias. Refaça a conta uma vez por ano, reajuste o aporte pela inflação e acompanhe se a carteira está entregando o ganho real que o plano supõe. Um milhão deixa de ser um número mágico quando vira uma parcela mensal que cabe no orçamento.',
+        ],
+      },
+    ],
+    relatedCalculators: [
+      { label: 'Calculadora de Juros Compostos', href: '/pt-br/calculadoras/calculadora-de-juros-compostos' },
+      { label: 'Calculadora de Aposentadoria', href: '/pt-br/calculadoras/calculadora-de-aposentadoria' },
+      { label: 'Calculadora de Poupança', href: '/pt-br/calculadoras/calculadora-de-poupanca' },
+    ],
+  },
 ];
 
 export function getBlogPostBrBySlug(slug: string): BlogPostBr | undefined {
