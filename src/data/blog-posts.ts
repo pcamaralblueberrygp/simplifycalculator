@@ -1753,6 +1753,88 @@ export const BLOG_POSTS: BlogPost[] = [
       { label: 'ROI Calculator', href: '/calculators/roi-calculator' },
     ],
   },
+  {
+    slug: 'hourly-pay-vs-salary-how-to-compare-job-offers',
+    title: "$30 an Hour Isn't $62,400 a Year: How to Compare Hourly Pay and Salary Honestly",
+    metaDescription:
+      'Convert hourly pay to salary the honest way: unpaid time off, benefits, overtime and real hours worked, with a worked comparison of two job offers.',
+    publishDate: '2026-12-16',
+    category: 'Income',
+    image: {
+      src: '/blog/hourly-pay-vs-salary-how-to-compare-job-offers.svg',
+      alt: 'Hourly pay vs salary comparison banner showing a $30-an-hour offer adjusted from a $62,400 headline to $52,200 after unpaid time off and health premiums, next to a $60,000 salary worth $62,400 with a 401(k) match',
+    },
+    intro:
+      "Multiply by 2,080 and every hourly wage turns neatly into a salary: $30 an hour becomes $62,400 a year, which looks better than a $60,000 salaried offer. The trouble is that 2,080 assumes you are paid for every hour of every week of the year, including holidays, vacation and sick days, and that both jobs come with the same benefits and the same hours. They rarely do. Here is how to convert pay in both directions so two offers can be compared on equal terms, with a worked example where the job that looks $2,400 richer turns out to be worth about $10,000 less.",
+    sections: [
+      {
+        heading: 'Where 2,080 comes from, and what it quietly assumes',
+        level: 'h2',
+        body: [
+          "The standard conversion is hourly rate × 40 hours × 52 weeks, or hourly rate × 2,080. It is correct for a salaried employee, because a salary keeps arriving during paid holidays and vacation. For an hourly worker it is only correct if every day off is paid. If your holidays and vacation are unpaid, those hours simply never show up on a paycheck.",
+          "A popular shortcut, doubling the hourly rate and reading it in thousands ($30 an hour ≈ $60,000), uses 2,000 hours instead. That builds in two unpaid weeks, which is closer to reality for many hourly jobs but still too generous if you also lose holidays and sick days. The honest approach is to count the hours you will actually be paid for, then put a dollar value on everything else that differs between the jobs.",
+        ],
+      },
+      {
+        heading: 'Worked example: two offers that look almost identical',
+        level: 'h2',
+        body: [
+          "Offer A pays $30 an hour for a 40-hour week. Time off is unpaid, the health plan costs you $350 a month more than the other employer's plan, and there is no retirement match. Offer B is a $60,000 salary with 15 vacation days, 10 paid holidays and paid sick leave, plus a 401(k) match of 4% of salary. On the 2,080-hour headline, A pays $62,400 and B pays $60,000.",
+        ],
+      },
+      {
+        heading: 'Step 1: subtract the hours you will not be paid for',
+        level: 'h3',
+        body: [
+          "Assume you would take the same time off in either job: 10 holidays, 10 vacation days and 5 sick days, 25 days in all, or 200 hours. At Offer A those hours are unpaid, so you are paid for 2,080 − 200 = 1,880 hours. 1,880 × $30 = $56,400. The $2,400 head start has already become a $3,600 deficit before benefits enter the picture.",
+        ],
+      },
+      {
+        heading: 'Step 2: put a price on the benefits',
+        level: 'h3',
+        body: [
+          "The extra $350 a month in health premiums comes to $4,200 a year, which lowers Offer A to $52,200 in comparable terms. Offer B's 4% match adds $2,400 of retirement money you would not otherwise get, so B is worth $62,400. The job that looked $2,400 better on paper is roughly $10,200 a year worse.",
+          "Only count benefits that differ, and value them at what they would cost you to replace. A match is worth its full amount only if you contribute enough to collect it, and a health plan is worth comparing on premiums plus the deductible you realistically expect to hit, not on premiums alone.",
+        ],
+      },
+      {
+        heading: 'Where hourly pay wins: overtime',
+        level: 'h2',
+        body: [
+          "Most hourly employees are non-exempt under U.S. federal law, which means hours beyond 40 in a week are paid at 1.5 times the regular rate. Many salaried roles are exempt, so a 45- or 50-hour week pays exactly the same as a 40-hour one. That changes the comparison whenever the job reliably runs long.",
+          "Suppose both jobs actually require 45 hours a week. Over 47 working weeks, Offer A pays 235 overtime hours at $45, or $10,575 extra, bringing its comparable value to $62,775. Offer B still pays $62,400 for the same 2,115 hours. With steady overtime the hourly job edges ahead; without it, the salaried job wins by five figures. The right question at the interview is not just the rate but how many hours people in the role really work.",
+        ],
+      },
+      {
+        heading: 'Turning a salary into a real hourly rate',
+        level: 'h2',
+        body: [
+          "The reverse conversion, salary ÷ 2,080, gives $28.85 for a $60,000 salary. That figure counts paid time off as working hours. Divide instead by the hours you actually work: with five weeks off and 40-hour weeks, that is 1,880 hours and $31.91 an hour. At 45 hours a week it falls to $28.37, and at 50 hours to $25.53.",
+          "This is the number to use when weighing a side job, a freelance project or a promotion that comes with longer hours. A raise from $60,000 to $66,000 sounds like 10%, but if it moves you from 40 to 50 hours a week, your pay per hour worked falls from $31.91 to $28.09.",
+        ],
+      },
+      {
+        heading: 'Part-time and variable schedules',
+        level: 'h3',
+        body: [
+          "If your hours change from week to week, do not annualize your best week. Average the last three months of paychecks, or the hours you can reasonably count on, and multiply that by the number of weeks you expect to work. Someone earning $22 an hour for an average of 25 hours over 50 weeks makes $27,500, not the $45,760 that a full-time conversion would suggest. Budget from the low end of your range so a slow month does not become a shortfall.",
+        ],
+      },
+      {
+        heading: 'A checklist before you compare offers',
+        level: 'h2',
+        body: [
+          "For each job, write down the hours you will actually be paid for, the hours you will actually work, and the annual value of every benefit that differs: health premiums, retirement match, paid leave, bonuses and any commuting costs. Compare total value per year and value per hour worked, because a job can win on one and lose on the other.",
+          "Use the Hourly to Salary Calculator for the basic conversion in either direction, then the Paycheck Calculator to see what each offer leaves after taxes, and the Budget Calculator to check that the lower of the two still covers your fixed costs.",
+        ],
+      },
+    ],
+    relatedCalculators: [
+      { label: 'Hourly to Salary Calculator', href: '/calculators/hourly-to-salary-calculator' },
+      { label: 'Paycheck Calculator', href: '/calculators/paycheck-calculator' },
+      { label: 'Budget Calculator', href: '/calculators/budget-calculator' },
+    ],
+  },
 ];
 
 export function getBlogPostBySlug(slug: string): BlogPost | undefined {
