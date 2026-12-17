@@ -1835,6 +1835,81 @@ export const BLOG_POSTS: BlogPost[] = [
       { label: 'Budget Calculator', href: '/calculators/budget-calculator' },
     ],
   },
+  {
+    slug: 'how-much-to-save-for-college-one-third-rule',
+    title: "You Don't Need to Save $215,000 for College: The One-Third Rule, With the Math",
+    metaDescription:
+      'Project future college costs, see what saving one-third really takes per month at birth vs. age 8, and why the target matters less than when you start.',
+    publishDate: '2026-12-17',
+    category: 'Saving',
+    image: {
+      src: '/blog/how-much-to-save-for-college-one-third-rule.svg',
+      alt: 'College savings banner comparing a $215,000 projected four-year cost with a one-third savings goal of about $71,700, reached with $185 a month from birth versus $437 a month starting at age 8',
+    },
+    intro:
+      "Run today's college prices forward 18 years and the number is enough to make new parents close the tab: a four-year degree that costs $100,000 now projects to roughly $215,000 by the time a newborn enrolls. Saving all of it would take about $555 a month from the day they are born. Most families do not need to, and trying to can quietly wreck their retirement. A more workable target is to save about one-third of the projected cost, cover another third from income during the college years, and leave the last third to scholarships, aid and modest borrowing. Here is how to calculate each piece, and why starting early matters far more than hitting a perfect number.",
+    sections: [
+      {
+        heading: 'Step 1: project what college will cost when your child enrolls',
+        level: 'h2',
+        body: [
+          "Start from a realistic all-in yearly cost today, including tuition, fees, housing and food, not the sticker price of the most expensive school you can name. For the example here, assume $25,000 a year, which is in the range of an in-state public university once room and board are included. Four years at today's prices is $100,000.",
+          "College costs have historically risen faster than general inflation, so this example grows them at 4% a year. After 18 years, the first year of school costs about $50,600, and because prices keep rising while your child is enrolled, the four years cost about $50,600, $52,700, $54,800 and $57,000. That totals roughly $215,000. Change the assumption to 3% and the total drops to about $178,000; at 5% it climbs to nearly $260,000. The exact figure is uncertain, which is one more reason not to treat it as a bill you must prepay in full.",
+        ],
+      },
+      {
+        heading: 'Step 2: split the bill into thirds',
+        level: 'h2',
+        body: [
+          "The one-third rule is a planning shortcut, not a law. The idea is that families rarely pay for college from savings alone. A typical mix looks like this: savings built up before enrollment, cash flow from parents' income while the student is in school (money that used to go to childcare, activities and groceries for a teenager), and grants, scholarships, student work and loans.",
+          "On a $215,000 projection, each third is about $71,700. Covering the income third means setting aside around $17,900 a year, or roughly $1,500 a month, during the four years of school. If that is unrealistic for your budget, the savings third needs to be larger, not smaller. If it is easy, you can save less up front.",
+        ],
+      },
+      {
+        heading: 'Why the loan share should stay modest',
+        level: 'h3',
+        body: [
+          "Federal Direct Loans for a dependent undergraduate are capped at $31,000 in total, which is well under a third of this projection. Anything beyond that usually means parent or private loans, which carry higher rates and fewer protections. A sensible rule is to keep total student borrowing below what the student can expect to earn in their first year after graduating, so treat grants and scholarships as the bigger part of the final third and loans as the remainder.",
+        ],
+      },
+      {
+        heading: 'Step 3: what saving one-third takes per month',
+        level: 'h2',
+        body: [
+          "Assume the savings earn 6% a year, compounded monthly, which is a reasonable long-run figure for a diversified, age-based 529 portfolio that shifts toward bonds as enrollment approaches. To reach $71,700 by age 18, you need to save about $185 a month starting at birth. Your total contributions would be $39,960; investment growth supplies the other $31,700 or so.",
+          "Start when the child turns 8 and the same goal requires about $437 a month for 10 years, or $52,440 of your own money. Wait until age 13 and it is roughly $1,030 a month for five years, about $61,600 in contributions. The goal did not change; the cost of waiting comes entirely from losing years of compounding. If you happen to have a lump sum, about $24,400 invested at birth would grow to the same $71,700 with no further deposits.",
+        ],
+      },
+      {
+        heading: 'Use a tax-advantaged account, but know its rules',
+        level: 'h2',
+        body: [
+          "In the U.S., a 529 plan lets the money grow without federal tax, and withdrawals are tax-free when spent on qualified education expenses. Many states also give a deduction or credit for contributions to their own plan. Withdrawals used for something else pay income tax plus a 10% penalty on the earnings, not on what you contributed.",
+          "The main worry, saving too much for a child who skips college or wins a scholarship, is smaller than it used to be. You can change the beneficiary to a sibling or another relative, withdraw up to the amount of a scholarship without the penalty, and under current law roll up to $35,000 over the beneficiary's lifetime into their Roth IRA, provided the account has been open at least 15 years and the yearly Roth contribution limit is respected. That is another argument for opening the account early, even with small deposits.",
+        ],
+      },
+      {
+        heading: 'Retirement comes first',
+        level: 'h3',
+        body: [
+          "Students can borrow for college; nobody lends you money to retire. If saving $185 a month for college would mean skipping a 401(k) match or leaving you without an emergency fund, fix those first and accept a smaller college target. A child who graduates with a manageable loan is in a better position than one who later has to support parents who ran short in retirement.",
+        ],
+      },
+      {
+        heading: 'How to set your own number',
+        level: 'h2',
+        body: [
+          "Pick a realistic yearly cost for the kind of school you expect, project it forward with an inflation rate between 3% and 5%, and decide what share you plan to save: one-third if you can contribute from income during college, more if you cannot. Then work out the monthly amount for the years you have left, and revisit it every year or two as prices, your income and your child's plans change.",
+          "The College Savings Calculator projects the future cost and the monthly deposit in one step. The Savings Goal Calculator lets you test different return assumptions for a fixed target, and the Inflation Calculator shows how quickly today's prices grow over 10 or 18 years.",
+        ],
+      },
+    ],
+    relatedCalculators: [
+      { label: 'College Savings Calculator', href: '/calculators/college-savings-calculator' },
+      { label: 'Savings Goal Calculator', href: '/calculators/savings-goal-calculator' },
+      { label: 'Inflation Calculator', href: '/calculators/inflation-calculator' },
+    ],
+  },
 ];
 
 export function getBlogPostBySlug(slug: string): BlogPost | undefined {
