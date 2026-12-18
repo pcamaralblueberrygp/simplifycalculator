@@ -2069,6 +2069,89 @@ export const BLOG_POSTS_BR: BlogPostBr[] = [
       { label: 'Calculadora de Poupança', href: '/pt-br/calculadoras/calculadora-de-poupanca' },
     ],
   },
+  {
+    slug: 'regra-50-30-20-orcamento-salario-liquido-brasil',
+    title: 'Regra 50-30-20 no Brasil: Como Dividir o Salário Líquido (e O Que Fazer Quando a Conta Não Fecha)',
+    metaDescription:
+      'A regra 50-30-20 aplicada ao salário líquido brasileiro: exemplos com INSS e IRRF de 2026, onde entram dívidas, 13º e vale-transporte, e versões para PJ.',
+    publishDate: '2026-12-18',
+    category: 'Planejamento',
+    image: {
+      src: '/blog/regra-50-30-20-orcamento-salario-liquido-brasil.svg',
+      alt: 'Banner azul-marinho sobre a regra 50-30-20 de orçamento doméstico, mostrando a divisão do salário líquido entre gastos essenciais, desejos e reserva para o futuro no contexto brasileiro',
+    },
+    intro:
+      'A regra 50-30-20 é o método de orçamento mais repetido em livros e vídeos de finanças pessoais: metade da renda para necessidades, 30% para desejos e 20% para o futuro. Ela foi popularizada nos Estados Unidos, e quase sempre é apresentada sem adaptação para a realidade brasileira, onde o salário que cai na conta já passou pelo INSS e pelo IRRF, o aluguel pesa mais no orçamento das famílias de renda menor e parte da renda chega em parcelas anuais, como 13º e terço de férias. Este guia mostra como aplicar a regra ao salário líquido, com exemplos calculados pelas tabelas de 2026, onde encaixar dívidas e despesas que confundem, e o que fazer quando os 50% simplesmente não cobrem o básico.',
+    sections: [
+      {
+        heading: 'A regra vale sobre o líquido, não sobre o bruto',
+        level: 'h2',
+        body: [
+          'O primeiro ajuste é usar a renda que de fato chega à sua conta. Para quem é CLT, isso significa o salário bruto menos INSS, IRRF e outros descontos obrigatórios em folha, como a parte do vale-transporte, que pode chegar a 6% do salário-base. Planejar sobre o bruto cria um orçamento que já nasce estourado, porque os impostos consomem de 8% a mais de 25% da renda dependendo da faixa.',
+          'Pelas tabelas de 2026, um salário bruto de R$ 3.000 tem cerca de R$ 248,60 de INSS e nenhum IRRF, resultando em R$ 2.751,40 líquidos. Um bruto de R$ 5.000 paga R$ 501,51 de INSS e, graças à redução da Lei 15.270/2025, também fica isento de IR, com líquido de R$ 4.498,49. Já um bruto de R$ 10.000 paga o INSS máximo de R$ 988,09 e cerca de R$ 1.569,55 de IRRF, sobrando R$ 7.442,36. A tabela abaixo mostra como a regra divide cada um desses valores.',
+        ],
+        table: {
+          headers: ['Salário bruto', 'Salário líquido', '50% necessidades', '30% desejos', '20% futuro'],
+          rows: [
+            ['R$ 3.000', 'R$ 2.751,40', 'R$ 1.375,70', 'R$ 825,42', 'R$ 550,28'],
+            ['R$ 5.000', 'R$ 4.498,49', 'R$ 2.249,25', 'R$ 1.349,55', 'R$ 899,70'],
+            ['R$ 10.000', 'R$ 7.442,36', 'R$ 3.721,18', 'R$ 2.232,71', 'R$ 1.488,47'],
+          ],
+          caption: 'Salário líquido calculado com as tabelas de INSS e IRRF de 2026, sem dependentes, sem vale-transporte e com desconto simplificado quando mais vantajoso.',
+        },
+      },
+      {
+        heading: 'O que entra em cada fatia',
+        level: 'h2',
+        body: [
+          'Necessidades são os gastos que, se cortados, comprometem a moradia, a saúde, o trabalho ou a alimentação: aluguel ou parcela do financiamento imobiliário, condomínio, contas de luz, água, gás e internet, supermercado, transporte até o trabalho, plano de saúde, remédios de uso contínuo, mensalidade escolar dos filhos e o pagamento mínimo das dívidas. Desejos são tudo o que melhora a vida mas pode ser reduzido: restaurantes e delivery, streaming, viagens, roupas além do necessário, academia, presentes e a diferença entre o carro que você precisa e o carro que você escolheu.',
+          'Os 20% de futuro cobrem a reserva de emergência, os investimentos de longo prazo, a previdência e a amortização extra de dívidas, ou seja, qualquer pagamento acima do mínimo que acelera a quitação. Essa separação importa: o mínimo da fatura é obrigação; o valor que você paga a mais para se livrar da dívida é uma decisão de futuro, e costuma ser o melhor "investimento" disponível quando os juros passam de 100% ao ano.',
+        ],
+      },
+      {
+        heading: 'Casos que confundem: carro, plano de saúde e mensalidade',
+        level: 'h3',
+        body: [
+          'O carro é o exemplo clássico de despesa híbrida. Se você precisa dele para trabalhar, o custo de um veículo simples, com combustível, seguro e IPVA rateado por mês, é necessidade; a diferença para um modelo mais caro é desejo. O mesmo raciocínio vale para o plano de saúde (o básico com boa rede é necessidade, o upgrade de acomodação ou abrangência é desejo) e para a escola particular quando a pública da região atende bem. Não existe classificação certa para todo mundo, mas ser honesto nessa divisão é o que faz o método funcionar.',
+        ],
+      },
+      {
+        heading: 'Quando 50% não cobre o básico',
+        level: 'h2',
+        body: [
+          'Para muitas famílias brasileiras, a regra quebra logo na primeira fatia. Segundo a Pesquisa de Orçamentos Familiares (POF) do IBGE, habitação, transporte e alimentação somam mais de 70% das despesas de consumo das famílias, e essa proporção é ainda maior nas faixas de renda mais baixas. Com R$ 2.751,40 líquidos, sobram R$ 1.375,70 para necessidades, um valor que mal cobre o aluguel de um apartamento pequeno em muitas capitais.',
+          'Nesses casos, forçar a proporção original só gera frustração. Uma adaptação mais realista é a divisão 70-20-10: 70% para necessidades, 20% para desejos e 10% para o futuro. O ponto não negociável é manter alguma fatia de futuro, mesmo pequena, até formar a reserva de emergência. À medida que a renda sobe ou um custo fixo grande cai, como o fim de um financiamento, a fatia de necessidades encolhe e o excedente deve migrar para o futuro, não para desejos. Quem tem renda alta pode fazer o caminho inverso e adotar algo como 40-30-30.',
+        ],
+      },
+      {
+        heading: 'Dívidas: quando o orçamento precisa de outra prioridade',
+        level: 'h3',
+        body: [
+          'Se as parcelas de empréstimos, financiamentos e cartão já ocupam mais de 30% da renda líquida, o orçamento está comprometido e a fatia de desejos deve ser temporariamente redirecionada para a quitação, começando pelas dívidas de juros mais altos, como rotativo e cheque especial. Para quem chegou ao superendividamento, a Lei 14.181/2021 permite pedir a repactuação das dívidas de consumo com todos os credores ao mesmo tempo, preservando um mínimo existencial, hoje fixado em R$ 600 pelo Decreto 11.567/2023.',
+        ],
+      },
+      {
+        heading: '13º, férias e renda variável: o orçamento anual',
+        level: 'h2',
+        body: [
+          'O 13º salário e o terço de férias não devem entrar no orçamento mensal, mas também não podem ser tratados como dinheiro livre. A melhor prática é antecipar as despesas sazonais, como IPVA, IPTU, material escolar e seguro do carro, e destinar essas entradas extras a elas e à fatia de futuro. Quem recebe PLR ou restituição do imposto de renda pode aplicar a mesma lógica: definir a divisão antes de o dinheiro cair evita que ele desapareça em gastos não planejados.',
+          'Para quem é PJ ou MEI, a conta tem dois passos a mais. Primeiro, separe o imposto (o DAS do Simples Nacional ou do MEI) e custos como contador antes de aplicar qualquer percentual. Segundo, lembre que não há 13º, férias remuneradas nem FGTS: a fatia de futuro precisa ser maior, de 25% a 30%, para cobrir esses benefícios por conta própria. Com renda variável, faça o orçamento sobre a média dos últimos seis a doze meses, ou sobre o mês mais fraco, e guarde o excedente dos meses bons.',
+        ],
+      },
+      {
+        heading: 'Como colocar em prática',
+        level: 'h2',
+        body: [
+          'Comece levantando os gastos dos últimos três meses pelo extrato e pela fatura do cartão e classifique cada item nas três categorias. Use a Calculadora de Salário Líquido CLT para saber o valor exato que entra, e a Calculadora de Orçamento Mensal para comparar a sua divisão atual com a meta. Automatize a fatia de futuro com uma transferência programada para o dia do pagamento, de preferência para um investimento com liquidez diária como o Tesouro Selic ou um CDB que renda pelo menos 100% do CDI, e só depois distribua o restante. A regra 50-30-20 não precisa ser seguida à risca; ela é útil porque obriga a responder, todo mês, quanto do seu dinheiro está construindo o futuro.',
+        ],
+      },
+    ],
+    relatedCalculators: [
+      { label: 'Calculadora de Orçamento Mensal', href: '/pt-br/calculadoras/calculadora-de-orcamento-mensal' },
+      { label: 'Calculadora de Salário Líquido CLT', href: '/pt-br/calculadoras/calculadora-de-salario-liquido' },
+      { label: 'Calculadora de Quitação de Dívidas', href: '/pt-br/calculadoras/calculadora-de-quitacao-de-dividas' },
+    ],
+  },
 ];
 
 export function getBlogPostBrBySlug(slug: string): BlogPostBr | undefined {
