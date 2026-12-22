@@ -1910,6 +1910,96 @@ export const BLOG_POSTS: BlogPost[] = [
       { label: 'Inflation Calculator', href: '/calculators/inflation-calculator' },
     ],
   },
+  {
+    slug: 'is-a-balance-transfer-worth-the-fee',
+    title: 'Is a 0% Balance Transfer Worth the Fee? The Math on a $6,000 Credit Card Balance',
+    metaDescription:
+      'A 3% balance transfer fee can pay for itself in two months, or be wasted. See the math on a $6,000 balance, the payment you need and the traps to avoid.',
+    publishDate: '2026-12-22',
+    category: 'Debt',
+    image: {
+      src: '/blog/is-a-balance-transfer-worth-the-fee.svg',
+      alt: 'Balance transfer fee banner comparing the cost of paying off a $6,000 credit card balance at $412 a month: $1,044 in interest at 22% APR versus a $180 fee with a 3% transfer to a 0% card',
+    },
+    intro:
+      "A 0% balance transfer offer asks you to pay a fee today to avoid interest later. On a $6,000 balance, a 3% fee is $180, and that is real money added to a debt you are trying to shrink. It is also less than two months of interest at 22% APR. Whether the transfer is a bargain or a detour depends on three numbers: the fee, the length of the 0% period and the payment you can actually make every month. Here is how to run them before you apply.",
+    sections: [
+      {
+        heading: 'The fee is interest paid up front, so compare it in months',
+        level: 'h2',
+        body: [
+          "Balance transfer fees commonly run from 3% to 5% of the amount moved, and the fee is usually added to the new balance. To see what it really costs, divide it by your current monthly interest rate. A card at 22% APR charges about 1.83% a month, so a 3% fee equals roughly 1.6 months of interest and a 5% fee about 2.7 months.",
+          "That gives you a quick first test. If you would clear the balance within two or three months anyway, the transfer saves little or nothing. Someone who owes $1,500 and can pay $500 a month would pay about $57 in interest by staying put, against a fee of $45 at 3% or $75 at 5%. Opening a new account to save $12, or to lose $18, is not worth the effort.",
+        ],
+      },
+      {
+        heading: 'Worked example: $6,000 at 22% APR',
+        level: 'h2',
+        body: [
+          "Now take a balance that needs more than a year to pay off. You move $6,000 to a card with a 3% fee and 0% for 15 months, so you start at $6,180. Dividing by 15 gives the payment that clears it exactly on time: $412 a month. Total cost of the debt: the $180 fee.",
+          "Pay the same $412 a month on the original card and it takes 18 months and about $1,044 in interest. The transfer saves around $864 and finishes three months sooner, with no change to your monthly budget.",
+        ],
+      },
+      {
+        heading: 'What if you cannot pay it off in time?',
+        level: 'h3',
+        body: [
+          "Missing the deadline is less of a disaster than it is often made out to be. Suppose you can only manage $200 a month and the rate jumps to 24% after month 15. You would still owe $3,180 at that point, and finishing the job would take 35 months in total and cost about $866, including the fee. Staying on the 22% card at $200 a month takes 44 months and costs about $2,791.",
+          "This works because a true 0% credit card offer charges interest only on what is left when the promotion ends. Many store financing plans work differently: they advertise no interest if paid in full, and if any balance remains at the deadline they charge interest going back to the purchase date. That is deferred interest, and it is worth confirming in writing which kind of offer you have.",
+        ],
+      },
+      {
+        heading: 'Lower fee or longer 0% period?',
+        level: 'h2',
+        body: [
+          "Offers often force a choice between a cheaper fee and more time. Compare a 3% fee with 15 months at 0% against a 5% fee with 21 months, again on $6,000 and assuming 24% afterward. If you can pay $412 a month, the shorter offer wins: $180 against $300. At $300 a month the two are practically tied at about $300 each, because the short offer leaves $1,680 exposed to interest.",
+          "At $250 a month the longer offer pulls ahead, costing about $358 instead of $479. So choose the payment first and the card second. Divide the balance plus the fee by the number of 0% months, and if the result fits your budget without heroics, take the lower fee. If it does not, the extra months are worth paying for.",
+        ],
+      },
+      {
+        heading: 'Four ways a good transfer goes wrong',
+        level: 'h2',
+        body: [
+          "The arithmetic above assumes nothing else changes. In practice, these are the details that eat the savings.",
+        ],
+      },
+      {
+        heading: 'Spending on either card',
+        level: 'h3',
+        body: [
+          "The old card now shows a zero balance, which can feel like new money. Putting $150 a month on it without paying it off adds $2,250 of fresh debt over 15 months, before interest, more than twice what the transfer saved. New purchases on the transfer card are a problem too: unless the 0% rate also covers purchases, carrying a transferred balance usually means losing the grace period, so interest starts the day you buy. Keep the transfer card for the transfer only.",
+        ],
+      },
+      {
+        heading: 'Late payments, limits and deadlines',
+        level: 'h3',
+        body: [
+          "In the U.S., an issuer can end a promotional rate early if you fall more than 60 days behind, and a late fee can arrive much sooner than that. Set up autopay for your target payment, not just the minimum, on the day the account opens.",
+          "Your credit limit also has to hold both the balance and the fee. With a $4,000 limit and a 3% fee, the most you can move is about $3,880, and the rest stays at the old rate. Most issuers will not accept transfers from their own cards, and many require the transfer within the first few months to qualify for the promotion. Keep paying the old card until you see the transfer post.",
+        ],
+      },
+      {
+        heading: 'When a fixed-rate loan is the better tool',
+        level: 'h2',
+        body: [
+          "A 0% card needs good credit and self-discipline, since the required minimum is far below the payment that clears the debt. A personal loan removes that temptation. Borrowing $6,000 at 12% for 24 months with no origination fee costs $282 a month and about $779 in interest. That is more than a well-run transfer, but the end date is fixed and the payment is not optional. Check for an origination fee: borrowing enough to net $6,000 after a 5% fee raises the total cost to about $1,135.",
+        ],
+      },
+      {
+        heading: 'Run your own numbers in five minutes',
+        level: 'h2',
+        body: [
+          "First, enter your balance, APR and realistic payment in the Credit Card Payoff Calculator and note the total interest. Second, add the transfer fee to your balance and divide by the 0% months to get your target payment. Third, compare the fee, plus interest on anything left over, with the first figure. A gap of several hundred dollars justifies a transfer; a gap of $20 does not.",
+          "If the target payment looks tight, use the Budget Calculator to find the difference before you apply rather than after. The Debt Payoff Calculator can then show what happens to any balance that outlives the promotion.",
+        ],
+      },
+    ],
+    relatedCalculators: [
+      { label: 'Credit Card Payoff Calculator', href: '/calculators/credit-card-payoff-calculator' },
+      { label: 'Debt Payoff Calculator', href: '/calculators/debt-payoff-calculator' },
+      { label: 'Budget Calculator', href: '/calculators/budget-calculator' },
+    ],
+  },
 ];
 
 export function getBlogPostBySlug(slug: string): BlogPost | undefined {
