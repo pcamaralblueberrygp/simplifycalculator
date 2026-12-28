@@ -2152,6 +2152,100 @@ export const BLOG_POSTS_BR: BlogPostBr[] = [
       { label: 'Calculadora de Quitação de Dívidas', href: '/pt-br/calculadoras/calculadora-de-quitacao-de-dividas' },
     ],
   },
+  {
+    slug: 'alugar-ou-comprar-imovel-qual-compensa-simulacao',
+    title: 'Alugar ou Comprar Imóvel em 2027: A Simulação de 5 a 30 Anos que Mostra Quando Cada Um Compensa',
+    metaDescription:
+      'Alugar ou comprar? Simulamos um imóvel de R$ 500 mil financiado contra aluguel de R$ 2.550 com a diferença investida, em prazos de 5 a 30 anos. Veja a conta.',
+    publishDate: '2026-12-28',
+    category: 'Imóveis',
+    image: {
+      src: '/blog/alugar-ou-comprar-imovel-qual-compensa-simulacao.svg',
+      alt: 'Banner azul-marinho sobre alugar ou comprar imóvel, com o desenho de uma casa ao lado de um gráfico de barras que representa o patrimônio de quem aluga e investe a diferença do financiamento',
+    },
+    intro:
+      '"Aluguel é dinheiro jogado fora" e "financiar é pagar três imóveis e levar um" são as duas frases que dominam essa discussão, e as duas estão incompletas. Quem aluga paga para morar sem formar patrimônio no imóvel, mas quem financia também paga algo que não volta: juros, ITBI, cartório, seguros e manutenção. A pergunta útil é outra: depois de alguns anos, quem termina com mais dinheiro, a pessoa que comprou ou a que alugou um imóvel igual e investiu a diferença? Este guia faz essa conta com valores próximos dos praticados no fim de 2026 e mostra o que precisa mudar para o resultado virar.',
+    sections: [
+      {
+        heading: 'O que realmente se perde em cada opção',
+        level: 'h2',
+        body: [
+          'No aluguel, o custo irrecuperável é fácil de ver: é o próprio aluguel. Segundo o Índice FipeZAP, a rentabilidade bruta média do aluguel residencial estava em 6,13% ao ano em novembro de 2026. Na prática, um apartamento de R$ 500 mil é alugado, em média, por cerca de R$ 2.550 por mês, com variação grande entre cidades e tamanhos: imóveis de um dormitório tendem a ter aluguel proporcionalmente mais alto que os de quatro.',
+          'Na compra, o custo irrecuperável fica escondido dentro da parcela. Em um financiamento de R$ 400 mil com custo efetivo de 12% ao ano, os juros do primeiro mês somam cerca de R$ 3.800, contra apenas R$ 952 de amortização pelo SAC. Ou seja, no início, o comprador gasta mais com juros do que o inquilino gasta com aluguel. Soma-se a isso o custo de oportunidade da entrada: R$ 100 mil que deixam de render em um momento em que a SELIC está em 13,75% ao ano.',
+        ],
+      },
+      {
+        heading: 'As premissas da simulação',
+        level: 'h2',
+        body: [
+          'Comparamos duas pessoas com o mesmo dinheiro. A primeira compra um imóvel de R$ 500 mil, dá 20% de entrada, gasta 5% com ITBI, escritura e registro e financia R$ 400 mil em 420 meses pelo SAC, a 12% ao ano, algo como 11% mais uma TR próxima de 1%. A segunda aluga um imóvel idêntico por R$ 2.550, investe os R$ 125 mil que não gastou com entrada e taxas e, todo mês, aplica a diferença entre o custo do comprador e o aluguel.',
+          'As demais hipóteses são: imóvel e aluguel sobem 5% ao ano, os investimentos rendem 9% ao ano já líquidos de imposto, a manutenção paga pelo proprietário custa 0,5% do valor do imóvel por ano, seguros e tarifa do financiamento somam R$ 150 mensais e a venda consome 6% em corretagem. Condomínio ordinário e IPTU ficaram de fora porque, na maioria dos contratos, o inquilino também os paga. Os 9% líquidos são menores do que a renda fixa entrega hoje, de propósito: não é prudente supor que a SELIC fique em dois dígitos por 30 anos.',
+        ],
+      },
+      {
+        heading: 'O resultado: quem tem mais patrimônio em cada prazo',
+        level: 'h2',
+        body: [
+          'No primeiro mês, o comprador desembolsa cerca de R$ 5.107, entre parcela, seguros e manutenção, e o inquilino paga R$ 2.550. Essa sobra de R$ 2.557, somada à entrada que continuou aplicada, explica a vantagem inicial do aluguel. Com o tempo, a parcela do SAC cai e o aluguel sobe; por volta do décimo ano, o aluguel ultrapassa o custo mensal do comprador, e a partir daí o inquilino passa a usar parte dos rendimentos para pagar a moradia.',
+          'Nesse cenário, alugar e investir vence com folga em 5 e 10 anos, ainda vence por margem menor em 20 anos e perde em 30. Os valores são nominais, sem descontar a inflação, então servem para comparar as duas colunas, não para imaginar o poder de compra futuro.',
+        ],
+        table: {
+          headers: ['Prazo', 'Comprou (venda líquida menos dívida)', 'Alugou e investiu', 'Vantagem'],
+          rows: [
+            ['5 anos', '≈ R$ 257 mil', '≈ R$ 349 mil', 'Aluguel, R$ 92 mil'],
+            ['10 anos', '≈ R$ 480 mil', '≈ R$ 599 mil', 'Aluguel, R$ 119 mil'],
+            ['20 anos', '≈ R$ 1,08 milhão', '≈ R$ 1,18 milhão', 'Aluguel, R$ 102 mil'],
+            ['30 anos', '≈ R$ 1,97 milhão', '≈ R$ 1,79 milhão', 'Compra, R$ 186 mil'],
+          ],
+          caption: 'Simulação própria com imóvel de R$ 500 mil, financiamento SAC de 420 meses a 12% ao ano, aluguel inicial de R$ 2.550, valorização de 5% ao ano e investimento a 9% líquidos ao ano.',
+        },
+      },
+      {
+        heading: 'O que faz a conta virar a favor da compra',
+        level: 'h2',
+        body: [
+          'O resultado é sensível às premissas, e vale conhecer as que mais pesam. Se o imóvel se valorizar 7% ao ano em vez de 5%, a compra passa a vencer já em 10 anos, com cerca de R$ 639 mil contra R$ 604 mil. Se a valorização for de só 3%, o aluguel ganha até no prazo de 30 anos. A taxa do financiamento também muda o quadro: a 10% ao ano no total, a compra vence em 15 anos. Por isso, quem se enquadra no Minha Casa, Minha Vida, com juros bem menores e possível subsídio, costuma ter uma conta muito mais favorável à compra.',
+          'O tamanho da entrada age na mesma direção. Com 50% de entrada, a compra vence no horizonte de 20 anos; à vista, vence em 10. A razão é simples: cada real financiado custa 12% ao ano, enquanto o investimento supostamente rende 9%. Quanto menos dívida, menor a desvantagem do comprador.',
+        ],
+      },
+      {
+        heading: 'Um atalho: divida o aluguel pelo preço do imóvel',
+        level: 'h3',
+        body: [
+          'Para uma triagem rápida, divida o aluguel mensal pelo preço de venda de um imóvel equivalente. No nosso exemplo, R$ 2.550 sobre R$ 500 mil dá 0,51% ao mês. Mantidas as outras premissas, a compra só empata em 5 anos se o aluguel estiver perto de R$ 3.700 (0,74%), em 10 anos perto de R$ 3.100 (0,62%) e em 20 anos perto de R$ 2.700 (0,54%). Quanto mais baixo o percentual na sua cidade, mais tempo você precisa ficar no imóvel para a compra compensar.',
+        ],
+      },
+      {
+        heading: 'O ponto fraco do aluguel: investir a diferença de verdade',
+        level: 'h2',
+        body: [
+          'A vantagem do inquilino só existe se a sobra for investida todos os meses, por anos, sem virar viagem ou troca de carro. O financiamento funciona como uma poupança forçada: a parcela vence, e o patrimônio cresce mesmo para quem não tem disciplina. Se você aluga e gasta a diferença, a comparação deixa de ser "imóvel contra carteira" e passa a ser "imóvel contra nada". Uma transferência automática para Tesouro Selic, Tesouro IPCA+ ou CDB no dia do pagamento resolve boa parte do problema.',
+          'Há também custos que não cabem na planilha. O inquilino está sujeito a reajustes anuais e a ter de se mudar quando o proprietário pede o imóvel nas hipóteses da Lei do Inquilinato (Lei 8.245/1991). O comprador ganha estabilidade e liberdade para reformar, mas concentra o patrimônio em um único bem, difícil de vender com pressa, e assume uma dívida que continua existindo em caso de desemprego.',
+        ],
+      },
+      {
+        heading: 'FGTS, ITBI e imposto de renda: detalhes que mudam o valor',
+        level: 'h3',
+        body: [
+          'O FGTS favorece a compra. O saldo rende 3% ao ano mais TR e distribuição de resultados, bem menos que uma aplicação comum, então usá-lo como entrada tem custo de oportunidade baixo, desde que você e o imóvel cumpram as regras do fundo. Já o ITBI é municipal, em geral entre 2% e 3% do valor, e deve ser pago à parte. Na primeira aquisição residencial financiada pelo SFH, a Lei de Registros Públicos prevê desconto de 50% nos emolumentos do cartório, benefício que muitas vezes precisa ser solicitado.',
+          'Na venda, o ganho de capital é tributado a partir de 15%, mas há isenções relevantes, como usar o dinheiro da venda na compra de outro imóvel residencial no país em até 180 dias. Do lado dos investimentos, acompanhe as regras de LCI e LCA: em dezembro de 2026, o governo anunciou a intenção de cobrar IOF sobre novas aplicações, medida que o setor imobiliário diz que pode encarecer o crédito habitacional.',
+        ],
+      },
+      {
+        heading: 'Como decidir no seu caso',
+        level: 'h2',
+        body: [
+          'Comece pelo prazo. Se há chance real de mudar de cidade, de emprego ou de tamanho de família nos próximos cinco anos, os custos de entrada e saída, cerca de 11% do valor do imóvel no nosso exemplo, tornam a compra difícil de justificar. Se o plano é ficar 15 anos ou mais, a parcela cabe com folga na renda e a entrada não consome a reserva de emergência, comprar passa a ser uma escolha defensável mesmo quando a planilha mostra um empate.',
+          'Depois, refaça a conta com os seus números. Use a Calculadora de Financiamento Imobiliário para ver as parcelas e os juros totais no SAC e na Price, a Calculadora de Juros Compostos para projetar a entrada e a diferença mensal investidas, e a Calculadora de Orçamento Mensal para conferir se o custo completo da casa própria cabe no mês. Esta simulação é educativa e não substitui a análise da sua situação, mas troca a frase pronta por uma comparação que você pode verificar.',
+        ],
+      },
+    ],
+    relatedCalculators: [
+      { label: 'Calculadora de Financiamento Imobiliário', href: '/pt-br/calculadoras/calculadora-de-financiamento-imobiliario' },
+      { label: 'Calculadora de Juros Compostos', href: '/pt-br/calculadoras/calculadora-de-juros-compostos' },
+      { label: 'Calculadora de Orçamento Mensal', href: '/pt-br/calculadoras/calculadora-de-orcamento-mensal' },
+    ],
+  },
 ];
 
 export function getBlogPostBrBySlug(slug: string): BlogPostBr | undefined {
