@@ -2000,6 +2000,92 @@ export const BLOG_POSTS: BlogPost[] = [
       { label: 'Budget Calculator', href: '/calculators/budget-calculator' },
     ],
   },
+  {
+    slug: 'how-to-get-rid-of-pmi-early',
+    title: 'How to Get Rid of PMI Early: The 80%, 78% and 75% Rules on a $400,000 Home',
+    metaDescription:
+      'PMI on a 5% down loan can last 11 years if you wait for it to end by itself. See the 80%, 78% and 75% rules, a worked example and when to ask your servicer.',
+    publishDate: '2026-12-28',
+    category: 'Mortgages',
+    image: {
+      src: '/blog/how-to-get-rid-of-pmi-early.svg',
+      alt: 'PMI removal banner for a $400,000 home bought with 5% down, comparing $25,650 in private mortgage insurance when waiting for automatic removal with $10,450 when requesting cancellation at 75% of current value',
+    },
+    intro:
+      "Private mortgage insurance protects your lender, not you, and it does not leave as soon as it could. On a $400,000 home bought with 5% down, waiting for PMI to end by itself can take more than 11 years and cost about $25,650. The same homeowner might be able to cancel it in under five years by asking at the right moment. The catch is that there are three different thresholds, and they do not all measure the same thing. Here is how each one works on a conventional U.S. loan, and how to find your own date.",
+    sections: [
+      {
+        heading: 'The loan we will use as an example',
+        level: 'h2',
+        body: [
+          "You buy at $400,000, put $20,000 down and borrow $380,000 for 30 years at 6.5%. Principal and interest come to about $2,402 a month. PMI prices vary with your credit score and down payment; this example assumes 0.6% of the loan per year, or $190 a month.",
+          "Your loan-to-value ratio, or LTV, is the balance divided by the home's value. You start at 95%. Every PMI rule is a question about when that ratio falls far enough, and about which value goes on the bottom of the fraction.",
+        ],
+      },
+      {
+        heading: 'Rules 1 and 2: 78% happens by itself, 80% only if you ask',
+        level: 'h2',
+        body: [
+          "Under the federal Homeowners Protection Act, the servicer must end PMI on most conventional loans when the balance is scheduled to reach 78% of the original value, as long as you are current. Original value generally means the purchase price or the appraisal at closing, whichever was lower. In our example that is a balance of $312,000, which the schedule reaches in month 135, after $25,650 in premiums.",
+          "You can request cancellation earlier, at 80% of original value. That is a $320,000 balance, reached in month 124. A written request on that date saves 11 payments, or $2,090. The servicer can require a good payment history and evidence that the home has not lost value.",
+        ],
+      },
+      {
+        heading: 'Extra payments move the 80% date, not the 78% date',
+        level: 'h3',
+        body: [
+          "Add $200 a month to principal from the start and the balance reaches $320,000 in month 87 instead of month 124. That removes 37 months of PMI, worth $7,030, on top of the mortgage interest saved.",
+          "But automatic termination follows the original payment schedule, not your actual balance. If you prepay and never ask, the insurance can keep running until month 135 anyway. People who pay extra are the ones who most need to send the letter.",
+        ],
+      },
+      {
+        heading: "Rule 3: 75% of today's value, if your home has gained",
+        level: 'h2',
+        body: [
+          "The first two rules ignore appreciation. Investor rules may not. For a one-unit primary residence, Fannie Mae's servicing guide allows cancellation based on current value when the LTV is 75% or less and the loan is between two and five years old, or 80% or less once it is more than five years old. Other investors and lenders can set different terms, so ask your servicer which ones apply to your loan.",
+          "Suppose the home gains 4% a year. After 55 months it is worth about $478,800 and you owe about $358,100, an LTV of 74.8%. Cancelling then means you paid $10,450 in PMI instead of $25,650, a difference of $15,200 without a single extra payment.",
+          "Slower growth still helps. At 3% a year you would be at about 76.7% after five years: too high for the 75% test, but comfortably inside the 80% limit that applies just after the five-year mark. In that situation, asking a few months too early gets you a refusal, and possibly a valuation fee, for nothing.",
+        ],
+      },
+      {
+        heading: 'What about renovations?',
+        level: 'h3',
+        body: [
+          "Under the same Fannie Mae guide, the two-year wait can be waived if improvements you made raised the home's value, with an 80% LTV limit. Think of a renovated kitchen or added square footage, not a new water heater or routine repairs. Keep invoices and photos, because you will have to describe the work.",
+        ],
+      },
+      {
+        heading: 'Should you pay a lump sum to reach the threshold?',
+        level: 'h2',
+        body: [
+          "Count the months of PMI you would actually skip. With 4% growth, after 48 months you would owe about $361,200 on a home worth $467,900, and it would take roughly $10,300 to get to 75%. That ends a $190 charge, but waiting only seven more months would do the same for free. The payment buys about $1,330 of avoided PMI, plus the interest saved on the principal.",
+          "That can still be a decent use of spare cash. It is a poor use of your emergency fund, since money sent to the mortgage is hard to get back. The case is stronger when your home's value is flat and the wait would be measured in years.",
+        ],
+      },
+      {
+        heading: 'When asking will not work',
+        level: 'h2',
+        body: [
+          "FHA loans follow separate rules. With less than 10% down, the annual premium on most FHA loans made since mid-2013 lasts for the life of the loan, so the usual exit is refinancing into a conventional mortgage. Lender-paid mortgage insurance cannot be cancelled either, because its cost is built into your interest rate.",
+          "Refinancing only to drop PMI needs its own break-even test. If closing costs are $8,000 and the only saving is $190 a month, it takes 42 months to recover them, and a higher rate on the new loan can erase the benefit completely.",
+        ],
+      },
+      {
+        heading: 'How to make the request',
+        level: 'h2',
+        body: [
+          "First, find your current balance, original value and PMI charge on your mortgage statement and closing documents. Second, call the servicer and ask three things: which LTV limit applies to your loan, whether it uses original or current value, and what valuation it accepts. Do not order your own appraisal first, since the servicer usually has to arrange it. Third, put the request in writing.",
+          "Payment history matters. Fannie Mae's standard is no payment 30 or more days late in the past 12 months and none 60 or more days late in the past 24. If you are close to clearing an old late payment, wait until it drops out of that window.",
+          "To find your dates, multiply your original value by 0.80 and 0.78, then use the Amortization Schedule Calculator to see in which year the balance gets there. The Mortgage Calculator gives your principal and interest payment; add PMI separately. If you have not bought yet, the Home Affordability Calculator can help you compare a smaller down payment now with waiting to reach 20%.",
+        ],
+      },
+    ],
+    relatedCalculators: [
+      { label: 'Amortization Schedule Calculator', href: '/calculators/amortization-schedule-calculator' },
+      { label: 'Mortgage Calculator', href: '/calculators/mortgage-calculator' },
+      { label: 'Home Affordability Calculator', href: '/calculators/home-affordability-calculator' },
+    ],
+  },
 ];
 
 export function getBlogPostBySlug(slug: string): BlogPost | undefined {
