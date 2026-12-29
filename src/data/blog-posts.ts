@@ -2086,6 +2086,100 @@ export const BLOG_POSTS: BlogPost[] = [
       { label: 'Home Affordability Calculator', href: '/calculators/home-affordability-calculator' },
     ],
   },
+  {
+    slug: 'pay-off-mortgage-early-or-invest',
+    title: 'Pay Off Your Mortgage Early or Invest? The Math on an Extra $500 a Month',
+    metaDescription:
+      'Should an extra $500 a month go to your mortgage or into investments? See both paths on a $300,000 loan at 6.5% and at 3%, plus the break-even return.',
+    publishDate: '2026-12-29',
+    category: 'Mortgages',
+    image: {
+      src: '/blog/pay-off-mortgage-early-or-invest.svg',
+      alt: 'Pay off mortgage early or invest banner showing the 25-year result of an extra $500 a month on a $300,000 mortgage at 6.5%: $383,778 when prepaying first versus $405,036 when investing at a 7% return',
+    },
+    intro:
+      "You have $500 a month left over and a mortgage with 25 years to go. Send it to the lender and you save $125,588 in interest. Invest it at 7% and you end up with $405,036. The second number looks like an easy win, but the two are not measuring the same thing. Compared fairly, the gap shrinks to about $21,000 over 25 years, and it can reverse with a slightly lower return. Here is how to make the comparison properly, and what should decide it when the numbers are close.",
+    sections: [
+      {
+        heading: 'The comparison most people get wrong',
+        level: 'h2',
+        body: [
+          "Take a $300,000 balance at 6.5% with 25 years left. Principal and interest come to $2,026 a month. Adding $500 to every payment clears the loan in 191 months instead of 300, just over nine years early, and cuts total interest from $307,686 to $182,098.",
+          "The mistake is to set that $125,588 of saved interest against a $405,036 portfolio. Someone who prepays has no mortgage after month 191, so they can invest the full $2,526 a month for the nine years that remain. To be fair, both paths must cost the same every month and end on the same date.",
+        ],
+      },
+      {
+        heading: 'Both paths over the same 25 years',
+        level: 'h2',
+        body: [
+          "On path A, you prepay until the loan is gone, then invest $2,526 a month. On path B, you invest $500 a month from day one and pay the mortgage on schedule. Both leave you with a paid-off house after 25 years, so only the portfolios differ.",
+          "If investments return 5% a year, path A finishes with $348,016 and path B with $297,755, so prepaying wins by about $50,000. At 6.5% they tie at $374,418. At 7%, investing wins by $21,258, and at 8% by $72,119.",
+        ],
+      },
+      {
+        heading: 'Your mortgage rate is the break-even return',
+        level: 'h3',
+        body: [
+          "The tie at 6.5% is not a coincidence. Each extra dollar of principal stops costing you 6.5% a year, so prepaying behaves like an investment that earns exactly your mortgage rate. Investing has to beat that rate after taxes and fees, not before them.",
+          "The mortgage return is also certain, while a 7% stock return is only an assumption. Half a point of expected advantage is thin pay for 25 years of market risk. A larger expected gap makes a stronger case.",
+        ],
+      },
+      {
+        heading: 'The same $500 on a 3% mortgage',
+        level: 'h2',
+        body: [
+          "Now give the same $300,000 balance a 3% rate. Prepaying $500 a month still ends the loan early, in 199 months, but saves only $46,061. At a 5% return, investing comes out $54,080 ahead after 25 years. At 7% the lead is $138,183.",
+          "With a rate this low, even cautious savings can compete. An account paying 4.5%, taxed at 22%, leaves you about 3.5% after tax. That beats a 3% mortgage and loses badly to a 6.5% one. This is why advice from a friend who bought in 2021 may be right for them and wrong for you.",
+        ],
+      },
+      {
+        heading: 'Does the mortgage interest deduction change the answer?',
+        level: 'h3',
+        body: [
+          "For many households, no. First-year interest on the 6.5% loan is about $19,350. The federal standard deduction for a married couple filing jointly is $33,200 for 2027, so they would need roughly $13,850 in other deductions, such as state taxes and charitable gifts, before itemizing helped at all. If you do itemize, part of your interest is effectively cheaper, and your break-even return drops a little.",
+        ],
+      },
+      {
+        heading: 'What the 25-year totals hide: access to your money',
+        level: 'h2',
+        body: [
+          "Look at year five instead of year 25. On the 6.5% loan, the investor has about $35,800 in an account if returns average 7%. The prepayer owes about $35,300 less on the house. On paper they are almost level.",
+          "Then one of them loses a job. The investor's account could cover more than 17 mortgage payments, provided the market has not just fallen. The prepayer still owes $2,026 next month, because extra principal shortens the loan but does not normally lower or pause the required payment. Getting that money back means selling, or borrowing against the house at a time when income is hardest to prove.",
+          "So prepaying is safe in one sense and risky in another. It removes market risk and adds cash-flow risk until the day the loan is actually gone.",
+        ],
+      },
+      {
+        heading: 'What to fund before either option',
+        level: 'h2',
+        body: [
+          "Some uses of $500 beat both paths. If your employer matches 50% of retirement contributions, putting in $2,400 a year brings $1,200 immediately. The same $2,400 of principal saves about $156 in interest over the following year at 6.5%. Take the full match first.",
+          "Next, clear credit cards, since a 22% APR costs more than three times a 6.5% mortgage. Then build an emergency fund of several months' expenses. Only money left after those three steps belongs in this debate.",
+        ],
+      },
+      {
+        heading: 'A simple rule, and the case for splitting',
+        level: 'h2',
+        body: [
+          "Compare your mortgage rate with the after-tax return you can realistically expect. If the mortgage rate is at least as high, prepay. If your expected return is two or more points higher and you will not touch the money for a decade or longer, investing has the better odds. In between, let your circumstances decide: retiring within ten years or losing sleep over debt favors the mortgage, while unstable income or unused tax-advantaged retirement space favors investing.",
+          "Splitting is a reasonable answer too. On the 6.5% loan, $250 a month in extra principal ends it in 232 months and saves $80,245. That is 64% of the full savings for half the money, because the first extra dollars do the most work. The other $250, invested at 7%, grows to about $202,500 over the 25 years.",
+        ],
+      },
+      {
+        heading: 'Test it with your own loan',
+        level: 'h2',
+        body: [
+          "Enter your balance, rate and current principal-and-interest payment in the [Debt Payoff Calculator](/calculators/debt-payoff-calculator/), then run it again with the extra amount added. Leave out taxes and insurance, which do not reduce the balance. The difference in total interest is what prepaying saves.",
+          "Then put the extra amount into the [Compound Interest Calculator](/calculators/compound-interest-calculator/) as a monthly contribution over your remaining term. Try a return two points below the one you hope for. If investing only wins with the optimistic figure, you have learned something useful. If you choose to prepay, check for a prepayment penalty and tell your servicer in writing to apply the extra to principal, not to future payments.",
+          "These examples assume steady returns and ignore investment taxes and fees. They illustrate the trade-off and are not personal financial advice.",
+        ],
+      },
+    ],
+    relatedCalculators: [
+      { label: 'Debt Payoff Calculator', href: '/calculators/debt-payoff-calculator' },
+      { label: 'Compound Interest Calculator', href: '/calculators/compound-interest-calculator' },
+      { label: 'Mortgage Calculator', href: '/calculators/mortgage-calculator' },
+    ],
+  },
 ];
 
 export function getBlogPostBySlug(slug: string): BlogPost | undefined {
