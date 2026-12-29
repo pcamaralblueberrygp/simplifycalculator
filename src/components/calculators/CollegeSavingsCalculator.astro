@@ -1,41 +1,129 @@
 ---
+// 529 / college savings: projected cost of college, what the current balance
+// grows to, the monthly contribution needed, and (optionally) how far a planned
+// contribution gets you. Ids are cs- prefixed and the script only runs when
+// #cs-form exists, because all calculator scripts share one bundle.
 ---
-<div class="calc-widget">
-  <form id="cs-form" novalidate>
-    <label>Current College Cost per Year ($) <input type="number" id="cost" min="0" step="1000" value="30000" /></label>
-    <label>Years Until College <input type="number" id="years" min="1" max="20" step="1" value="10" /></label>
-    <label>Years in College <input type="number" id="colYears" min="1" max="6" step="1" value="4" /></label>
-    <label>College Cost Inflation Rate (%) <input type="number" id="inflation" min="0" step="0.1" value="5" /></label>
-    <label>Expected Annual Return on 529 (%) <input type="number" id="returnRate" min="0" step="0.1" value="6" /></label>
-    <label>Current 529 Balance ($) <input type="number" id="current" min="0" step="500" value="5000" /></label>
-    <button type="submit">Calculate</button>
-  </form>
-  <div id="cs-result" class="result-box" hidden></div>
+<form class="calc-form" id="cs-form" novalidate>
+  <div class="field">
+    <label for="cs-cost">College cost per year today ($)</label>
+    <input type="number" id="cs-cost" min="0" step="500" value="30000" />
+    <p class="hint">Tuition, fees, housing and food. Use the school's "cost of attendance".</p>
+  </div>
+  <div class="field">
+    <label for="cs-years">Years until college starts</label>
+    <input type="number" id="cs-years" min="1" max="25" step="1" value="10" />
+  </div>
+  <div class="field">
+    <label for="cs-colyears">Years in college</label>
+    <input type="number" id="cs-colyears" min="1" max="6" step="1" value="4" />
+  </div>
+  <div class="field">
+    <label for="cs-inflation">College cost increase per year (%)</label>
+    <input type="number" id="cs-inflation" min="0" step="0.1" value="4" />
+  </div>
+  <div class="field">
+    <label for="cs-return">Expected annual return in the 529 (%)</label>
+    <input type="number" id="cs-return" min="0" step="0.1" value="6" />
+  </div>
+  <div class="field">
+    <label for="cs-current">Current 529 balance ($)</label>
+    <input type="number" id="cs-current" min="0" step="100" value="5000" />
+  </div>
+  <div class="field">
+    <label for="cs-plan">Monthly amount you plan to save ($, optional)</label>
+    <input type="number" id="cs-plan" min="0" step="10" value="" placeholder="e.g. 300" />
+    <p class="hint">Leave blank to see only the amount needed.</p>
+  </div>
+  <button type="submit">Calculate</button>
+</form>
+
+<div class="result-box" id="cs-result">
+  <div class="headline" id="cs-headline"></div>
+  <div class="row"><span>Projected total cost of college</span><span id="cs-r-total"></span></div>
+  <div class="row"><span>Current balance grows to</span><span id="cs-r-fv"></span></div>
+  <div class="row"><span>Still needed when college starts</span><span id="cs-r-gap"></span></div>
+  <div class="row" id="cs-plan-row" hidden><span id="cs-plan-label"></span><span id="cs-r-plan"></span></div>
+  <div class="calc-steps">
+    <div class="calc-steps-title">Show the work</div>
+    <ol id="cs-steps"></ol>
+  </div>
 </div>
+
 <script>
-  document.getElementById('cs-form')?.addEventListener('submit', (e) => {
-    e.preventDefault();
+  const csForm = document.getElementById('cs-form') as HTMLFormElement | null;
+
+  if (csForm) {
+    const money = (n: number) =>
+      new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(n);
+    const num = (n: number, max = 4) =>
+      new Intl.NumberFormat('en-US', { maximumFractionDigits: max }).format(n);
     const get = (id: string) => parseFloat((document.getElementById(id) as HTMLInputElement).value) || 0;
-    const cost = get('cost'), years = get('years'), colYears = get('colYears');
-    const inflation = get('inflation') / 100, returnRate = get('returnRate') / 100 / 12;
-    const current = get('current');
-    const fmt = (n: number) => n.toLocaleString('en-US', {minimumFractionDigits: 0, maximumFractionDigits: 0});
-    // Total future college cost
-    let totalCost = 0;
-    for (let y = 0; y < colYears; y++) totalCost += cost * Math.pow(1 + inflation, years + y);
-    // Future value of current balance
-    const fvCurrent = current * Math.pow(1 + returnRate * 12, years);
-    const remaining = Math.max(0, totalCost - fvCurrent);
-    // Monthly contribution needed
-    const n = years * 12;
-    const monthlyNeeded = returnRate > 0 ? remaining * returnRate / (Math.pow(1 + returnRate, n) - 1) : remaining / n;
-    const box = document.getElementById('cs-result')!;
-    box.hidden = false;
-    box.innerHTML = `
-      <p><strong>Projected Total College Cost (${colYears} years):</strong> $${fmt(totalCost)}</p>
-      <p><strong>Future Value of Current 529 Balance:</strong> $${fmt(fvCurrent)}</p>
-      <p><strong>Additional Amount Needed:</strong> $${fmt(remaining)}</p>
-      <p><strong>Required Monthly Contribution:</strong> $${fmt(monthlyNeeded)}/month for ${years} years</p>
-    `;
-  });
+    const set = (id: string, text: string) => ((document.getElementById(id) as HTMLElement).textContent = text);
+
+    csForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const cost = get('cs-cost');
+      const years = Math.max(1, Math.round(get('cs-years')));
+      const colYears = Math.max(1, Math.round(get('cs-colyears')));
+      const inflation = get('cs-inflation') / 100;
+      const annualReturn = get('cs-return') / 100;
+      const r = annualReturn / 12;
+      const current = get('cs-current');
+      const plan = get('cs-plan');
+      const n = years * 12;
+      const steps: string[] = [];
+
+      // Cost of each college year, grown by college inflation.
+      const yearCosts: number[] = [];
+      for (let y = 0; y < colYears; y++) yearCosts.push(cost * Math.pow(1 + inflation, years + y));
+      const totalCost = yearCosts.reduce((a, b) => a + b, 0);
+      steps.push(
+        `Each college year costs today's ${money(cost)} grown by ${num(inflation * 100)}% a year: first year <code>${money(cost)} × ${num(1 + inflation)}^${years} = ${money(yearCosts[0])}</code>` +
+          (colYears > 1 ? `, last year <code>${money(yearCosts[colYears - 1])}</code>` : '') +
+          `. Total for ${colYears} ${colYears === 1 ? 'year' : 'years'}: <strong>${money(totalCost)}</strong>.`,
+      );
+
+      const growth = Math.pow(1 + r, n);
+      const fvCurrent = current * growth;
+      if (current > 0) {
+        steps.push(
+          `Your ${money(current)} grows for ${n} months at ${num(annualReturn * 100)}% a year (${num(r * 100)}% a month): <code>${money(current)} × ${num(1 + r, 6)}^${n} = ${money(fvCurrent)}</code>.`,
+        );
+      }
+
+      const gap = Math.max(0, totalCost - fvCurrent);
+      const needed = gap === 0 ? 0 : r > 0 ? (gap * r) / (growth - 1) : gap / n;
+      if (gap === 0) {
+        steps.push('Your current balance already covers the projected cost, so no more contributions are needed at these assumptions.');
+      } else {
+        steps.push(
+          r > 0
+            ? `Monthly saving needed: <code>gap × r ÷ ((1 + r)^n − 1) = ${money(gap)} × ${num(r, 6)} ÷ (${num(growth)} − 1) = ${money(needed)}</code>.`
+            : `With no investment return: <code>${money(gap)} ÷ ${n} months = ${money(needed)}</code>.`,
+        );
+      }
+
+      const planRow = document.getElementById('cs-plan-row') as HTMLElement;
+      if (plan > 0) {
+        const fvPlan = r > 0 ? (plan * (growth - 1)) / r : plan * n;
+        const covered = Math.min(1, (fvCurrent + fvPlan) / totalCost);
+        set('cs-plan-label', `Saving ${money(plan)}/month covers`);
+        set('cs-r-plan', `${num(covered * 100, 0)}% (${money(fvCurrent + fvPlan)})`);
+        steps.push(
+          `${money(plan)} a month grows to <code>${money(plan)} × ((1 + r)^n − 1) ÷ r = ${money(fvPlan)}</code>. With your current balance that is ${money(fvCurrent + fvPlan)}, or ${num(covered * 100, 0)}% of the projected cost.`,
+        );
+        planRow.hidden = false;
+      } else {
+        planRow.hidden = true;
+      }
+
+      set('cs-headline', gap === 0 ? 'Already on track' : `${money(needed)} a month to cover it`);
+      set('cs-r-total', money(totalCost));
+      set('cs-r-fv', money(fvCurrent));
+      set('cs-r-gap', money(gap));
+      (document.getElementById('cs-steps') as HTMLElement).innerHTML = steps.map((s) => `<li>${s}</li>`).join('');
+      (document.getElementById('cs-result') as HTMLElement).classList.add('visible');
+    });
+  }
 </script>

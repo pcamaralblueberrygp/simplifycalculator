@@ -1,77 +1,234 @@
 ---
-// Months to payoff + total interest for a credit card at a fixed payment.
+// Credit card payoff: how long a fixed payment takes, or what payment clears
+// the card by a target date. Compares with paying only the minimum and shows
+// the work and a month-by-month schedule.
+//
+// All calculator scripts ship in one shared bundle, so this one uses its own
+// form id (ccp-form) and ccp- prefixed ids, and only runs when #ccp-form exists.
 ---
-<form class="calc-form" id="calc-form">
+<form class="calc-form" id="ccp-form">
   <div class="field">
-    <label for="balance">Current balance ($)</label>
-    <input type="number" id="balance" min="0" step="0.01" value="4500" required />
+    <label for="ccp-mode">What do you want to know?</label>
+    <select id="ccp-mode">
+      <option value="payment">How long will my payment take?</option>
+      <option value="date">What payment clears it by a date?</option>
+    </select>
   </div>
   <div class="field">
-    <label for="apr">APR (%)</label>
-    <input type="number" id="apr" min="0" step="0.01" value="24.99" required />
+    <label for="ccp-balance">Card balance ($)</label>
+    <input type="number" id="ccp-balance" min="0" step="0.01" value="6000" required />
   </div>
   <div class="field">
-    <label for="payment">Fixed monthly payment ($)</label>
-    <input type="number" id="payment" min="0" step="0.01" value="200" required />
+    <label for="ccp-apr">APR (%)</label>
+    <input type="number" id="ccp-apr" min="0" step="0.01" value="22" required />
+    <p class="hint">Find it on your statement, under "Interest charge calculation".</p>
   </div>
-  <button type="submit">Calculate payoff time</button>
+  <div class="field" data-cc="payment">
+    <label for="ccp-payment">Monthly payment ($)</label>
+    <input type="number" id="ccp-payment" min="0" step="0.01" value="250" />
+  </div>
+  <div class="field" data-cc="date" hidden>
+    <label for="ccp-months">Months to be debt-free</label>
+    <input type="number" id="ccp-months" min="1" max="360" step="1" value="24" />
+    <p class="hint">12 = one year, 24 = two years, 36 = three years.</p>
+  </div>
+  <button type="submit">Calculate payoff</button>
 </form>
 
-<div class="warning-box" id="warning-box">
-  This payment does not cover the monthly interest charge, so the balance will keep growing.
-  Increase your monthly payment and try again.
-</div>
+<div class="warning-box" id="ccp-warning"></div>
 
-<div class="result-box" id="result-box">
-  <div class="headline" id="r-months"></div>
-  <div class="row"><span>Total paid</span><span id="r-total"></span></div>
-  <div class="row"><span>Total interest paid</span><span id="r-interest"></span></div>
+<div class="result-box" id="ccp-result">
+  <div class="headline" id="ccp-headline"></div>
+  <div class="row"><span>Monthly payment</span><span id="ccp-r-payment"></span></div>
+  <div class="row"><span>Months to pay off</span><span id="ccp-r-months"></span></div>
+  <div class="row"><span>Debt-free by</span><span id="ccp-r-date"></span></div>
+  <div class="row"><span>Total interest</span><span id="ccp-r-interest"></span></div>
+  <div class="row"><span>Total paid</span><span id="ccp-r-total"></span></div>
+
+  <div class="calc-steps">
+    <div class="calc-steps-title">Compared with paying only the minimum</div>
+    <p id="ccp-minimum" style="margin: 0 0 4px; font-size: 14.5px"></p>
+  </div>
+
+  <div class="calc-steps">
+    <div class="calc-steps-title">Payment needed for other deadlines</div>
+    <div class="schedule-wrap" style="max-height: none">
+      <table class="schedule">
+        <thead><tr><th>Debt-free in</th><th>Monthly payment</th><th>Total interest</th></tr></thead>
+        <tbody id="ccp-targets"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="calc-steps">
+    <div class="calc-steps-title">Show the work</div>
+    <ol id="ccp-steps"></ol>
+  </div>
+
+  <div class="calc-steps">
+    <div class="calc-steps-title">Month-by-month schedule</div>
+    <div class="schedule-wrap">
+      <table class="schedule">
+        <thead><tr><th>Month</th><th>Payment</th><th>Interest</th><th>Principal</th><th>Balance</th></tr></thead>
+        <tbody id="ccp-schedule"></tbody>
+      </table>
+    </div>
+  </div>
 </div>
 
 <script>
-  const fmt = (n: number) =>
-    new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(n);
+  const ccForm = document.getElementById('ccp-form') as HTMLFormElement | null;
 
-  const form = document.getElementById('calc-form') as HTMLFormElement;
-  const resultBox = document.getElementById('result-box') as HTMLDivElement;
-  const warningBox = document.getElementById('warning-box') as HTMLDivElement;
-
-  form?.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const startBalance = parseFloat(
-      (document.getElementById('balance') as HTMLInputElement).value
-    );
-    const apr = parseFloat((document.getElementById('apr') as HTMLInputElement).value);
-    const payment = parseFloat((document.getElementById('payment') as HTMLInputElement).value);
-
-    const r = apr / 100 / 12;
-
-    if (payment <= startBalance * r) {
-      warningBox.classList.add('visible');
-      resultBox.classList.remove('visible');
-      return;
-    }
-    warningBox.classList.remove('visible');
-
-    let balance = startBalance;
-    let totalInterest = 0;
-    let monthsCount = 0;
+  if (ccForm) {
+    const money = (n: number) =>
+      new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(n);
+    const num = (n: number, max = 6) =>
+      new Intl.NumberFormat('en-US', { maximumFractionDigits: max }).format(n);
+    const el = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+    const val = (id: string) => parseFloat(el<HTMLInputElement>(id).value);
+    const mode = el<HTMLSelectElement>('ccp-mode');
+    const result = el<HTMLDivElement>('ccp-result');
+    const warning = el<HTMLDivElement>('ccp-warning');
     const MAX_MONTHS = 600;
 
-    while (balance > 0 && monthsCount < MAX_MONTHS) {
-      const interestThisMonth = balance * r;
-      totalInterest += interestThisMonth;
-      balance = balance + interestThisMonth - payment;
-      monthsCount++;
-      if (balance < 0) balance = 0;
-    }
+    const syncFields = () => {
+      ccForm.querySelectorAll<HTMLDivElement>('.field[data-cc]').forEach((f) => {
+        f.hidden = f.dataset.cc !== mode.value;
+      });
+      result.classList.remove('visible');
+      warning.classList.remove('visible');
+    };
+    mode.addEventListener('change', syncFields);
+    syncFields();
 
-    const totalPaid = startBalance + totalInterest;
+    type Row = { month: number; payment: number; interest: number; principal: number; balance: number };
 
-    (document.getElementById('r-months') as HTMLDivElement).textContent =
-      monthsCount + ' months to pay off';
-    (document.getElementById('r-total') as HTMLSpanElement).textContent = fmt(totalPaid);
-    (document.getElementById('r-interest') as HTMLSpanElement).textContent = fmt(totalInterest);
-    resultBox.classList.add('visible');
-  });
+    // Pay a fixed amount each month until the balance is zero.
+    const simulate = (balance: number, r: number, payment: number) => {
+      const rows: Row[] = [];
+      let b = balance;
+      let interestTotal = 0;
+      while (b > 0.005 && rows.length < MAX_MONTHS) {
+        const interest = b * r;
+        const pay = Math.min(payment, b + interest);
+        b = b + interest - pay;
+        interestTotal += interest;
+        rows.push({ month: rows.length + 1, payment: pay, interest, principal: pay - interest, balance: Math.max(b, 0) });
+      }
+      return { rows, interestTotal, paidOff: b <= 0.005 };
+    };
+
+    // Typical card minimum: 1% of the balance plus that month's interest, at least $25.
+    const simulateMinimum = (balance: number, r: number) => {
+      let b = balance;
+      let months = 0;
+      let interestTotal = 0;
+      while (b > 0.005 && months < MAX_MONTHS) {
+        const interest = b * r;
+        const pay = Math.min(Math.max(b * 0.01 + interest, 25), b + interest);
+        b = b + interest - pay;
+        interestTotal += interest;
+        months++;
+      }
+      return { months, interestTotal };
+    };
+
+    // Level payment that clears the balance in n months.
+    const paymentFor = (balance: number, r: number, n: number) =>
+      r === 0 ? balance / n : (balance * r) / (1 - Math.pow(1 + r, -n));
+
+    const monthsLabel = (m: number) => {
+      const y = Math.floor(m / 12);
+      const rest = m % 12;
+      const parts = [];
+      if (y) parts.push(`${y} ${y === 1 ? 'year' : 'years'}`);
+      if (rest) parts.push(`${rest} ${rest === 1 ? 'month' : 'months'}`);
+      return `${m} months${y ? ` (${parts.join(' ')})` : ''}`;
+    };
+
+    const payoffDate = (m: number) => {
+      const d = new Date();
+      d.setDate(1);
+      d.setMonth(d.getMonth() + m);
+      return d.toLocaleString('en-US', { month: 'long', year: 'numeric' });
+    };
+
+    const showWarning = (text: string) => {
+      warning.textContent = text;
+      warning.classList.add('visible');
+      result.classList.remove('visible');
+    };
+
+    ccForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const balance = val('ccp-balance');
+      const apr = val('ccp-apr');
+      if (!(balance > 0) || !(apr >= 0)) return showWarning('Enter a balance above zero and the card\'s APR.');
+      const r = apr / 100 / 12;
+      const firstInterest = balance * r;
+      const steps: string[] = [];
+      steps.push(`Monthly rate: <code>${num(apr)}% ÷ 12 = ${num(r * 100, 4)}%</code> per month`);
+      steps.push(`Interest in the first month: <code>${money(balance)} × ${num(r, 6)} = ${money(firstInterest)}</code>`);
+
+      let payment: number;
+      if (mode.value === 'date') {
+        const n = Math.round(val('ccp-months'));
+        if (!(n >= 1)) return showWarning('Enter how many months you want to take, at least 1.');
+        payment = paymentFor(balance, r, n);
+        steps.push(
+          r === 0
+            ? `With no interest: <code>${money(balance)} ÷ ${n} = ${money(payment)}</code> a month`
+            : `Payment to clear it in ${n} months: <code>P = B × r ÷ (1 − (1 + r)^−n) = ${money(balance)} × ${num(r, 6)} ÷ (1 − ${num(1 + r, 6)}^−${n}) = ${money(payment)}</code>`,
+        );
+      } else {
+        payment = val('ccp-payment');
+        if (!(payment > 0)) return showWarning('Enter the amount you plan to pay each month.');
+        if (payment <= firstInterest) {
+          return showWarning(
+            `A ${money(payment)} payment does not cover the ${money(firstInterest)} of interest charged each month, so the balance would never go down. Pay at least ${money(Math.ceil((firstInterest + 1) * 100) / 100)} a month, or try "What payment clears it by a date?".`,
+          );
+        }
+        steps.push(`Of your first ${money(payment)} payment, ${money(firstInterest)} goes to interest and ${money(payment - firstInterest)} reduces the balance. Each month the interest shrinks a little, so more of the payment goes to the balance.`);
+      }
+
+      const sim = simulate(balance, r, payment);
+      if (!sim.paidOff) return showWarning('At this payment the card takes more than 50 years to pay off. Raise the monthly payment.');
+      const months = sim.rows.length;
+      steps.push(`Repeating that month by month clears the card in ${months} months, with ${money(sim.interestTotal)} of interest in total.`);
+
+      const min = simulateMinimum(balance, r);
+      const firstMin = Math.max(balance * 0.01 + firstInterest, 25);
+      el('ccp-minimum').innerHTML =
+        min.months >= MAX_MONTHS
+          ? `Paying only a typical minimum (1% of the balance plus interest, at least $25) would take more than 50 years.`
+          : `Paying only a typical minimum (1% of the balance plus interest, at least $25, starting at ${money(firstMin)}) takes <strong>${monthsLabel(min.months)}</strong> and costs <strong>${money(min.interestTotal)}</strong> in interest. Your plan saves <strong>${money(Math.max(min.interestTotal - sim.interestTotal, 0))}</strong> and finishes ${Math.max(min.months - months, 0)} months sooner.`;
+
+      el('ccp-targets').innerHTML = [12, 18, 24, 36, 48, 60]
+        .map((n) => {
+          const p = paymentFor(balance, r, n);
+          const interest = p * n - balance;
+          return `<tr><td>${n} months</td><td>${money(p)}</td><td>${money(Math.max(interest, 0))}</td></tr>`;
+        })
+        .join('');
+
+      el('ccp-headline').textContent =
+        mode.value === 'date'
+          ? `${money(payment)} a month clears it in ${months} months`
+          : `Debt-free in ${monthsLabel(months)}`;
+      el('ccp-r-payment').textContent = money(payment);
+      el('ccp-r-months').textContent = String(months);
+      el('ccp-r-date').textContent = payoffDate(months);
+      el('ccp-r-interest').textContent = money(sim.interestTotal);
+      el('ccp-r-total').textContent = money(balance + sim.interestTotal);
+      el('ccp-steps').innerHTML = steps.map((s) => `<li>${s}</li>`).join('');
+      el('ccp-schedule').innerHTML = sim.rows
+        .map(
+          (row) =>
+            `<tr><td>${row.month}</td><td>${money(row.payment)}</td><td>${money(row.interest)}</td><td>${money(row.principal)}</td><td>${money(row.balance)}</td></tr>`,
+        )
+        .join('');
+      warning.classList.remove('visible');
+      result.classList.add('visible');
+    });
+  }
 </script>

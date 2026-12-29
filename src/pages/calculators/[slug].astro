@@ -2,6 +2,7 @@
 import EmbedCode from '../../components/EmbedCode.astro';
 import { EN_CALC_COMPONENTS } from '../../data/calc-components';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { inlineLinks } from '../../lib/inline-links';
 import { CALCULATORS, type CalcType } from '../../data/calculators';
 
 
@@ -77,6 +78,13 @@ const faqJsonLd = {
       <div class="lp-section-label" style="margin-top: 32px">Example</div>
       <h2>Worked example</h2>
       <p>{calc.example}</p>
+
+      {calc.guide && calc.guide.map((g: { heading: string; body: string[] }) => (
+        <>
+          <h2>{g.heading}</h2>
+          {g.body.map((para: string) => <p set:html={inlineLinks(para)} />)}
+        </>
+      ))}
 
       <!-- FAQ -->
       <div class="lp-section-label" style="margin-top: 32px">FAQ</div>
